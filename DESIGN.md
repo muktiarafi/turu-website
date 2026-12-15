@@ -12,6 +12,16 @@ colors:
   go: "#ff4b1f"
   go-over: "#e73a10"
   go-down: "#cf310a"
+  dark-ink: "#b9aeff"
+  dark-line: "#6a5ad6"
+  dark-frame: "#8f80f0"
+  dark-text: "#cdc6f2"
+  dark-paper: "#1b1446"
+  dark-pale: "#2a2068"
+  dark-wash: "#241b59"
+  dark-thin: "#3f3391"
+  dark-hint: "#9d90f2"
+  dark-deep: "#120c33"
 typography:
   display:
     fontFamily: "Familjen Grotesk Variable, Trebuchet MS, sans-serif"
@@ -156,6 +166,7 @@ Motion is small and says something: an arrow moves toward its page, a tick draws
 - One typeface, 700 and tight for headings.
 - Drawings from one round-capped pen, which take the colour and ground they stand on.
 - No shadows.
+- Two themes, one sheet: white paper, or the same sheet with the lights off.
 
 ## Colors
 
@@ -173,11 +184,34 @@ One ink on paper, its tints, and a single hot colour. Use the custom properties 
 
 - **Deep Violet** (`text`): running text and descriptions. There is no black or grey.
 - **Paper** (`paper`): the default ground, and text on violet and orange.
-- **Pale Violet** (`pale`): title bands, the step you're on, alternate cells, hover on quiet items, empty progress, and the thin dividers inside lists.
+- **Pale Violet** (`pale`): title bands, the step you're on, alternate cells and hover on quiet items. Empty progress and the thin dividers inside lists are the same tint, as `--thin`.
 - **Wash** (`wash`): code, quotes and other small fills inside running text.
 - **Hint Violet** (`hint`): placeholder text in a search field, on paper only.
 
+### Dark theme
+
+The same sheet with the lights off, for reading in bed. Only colours change: no size, drawing or word does. `src/styles/dark.css` holds the dark values under the same property names. On white paper one violet does every job; on a dark sheet each job needs its own:
+
+| Property  | Job                                                   | Light     | Dark      |
+| --------- | ----------------------------------------------------- | --------- | --------- |
+| `--ink`   | headings, links, drawings, focus ring                 | `#4a31e0` | `#b9aeff` |
+| `--line`  | rules between cells                                   | `#4a31e0` | `#6a5ad6` |
+| `--frame` | borders of fields, buttons, tick boxes, demo windows  | `#4a31e0` | `#8f80f0` |
+| `--fill`  | violet under white words                              | `#4a31e0` | `#4a31e0` |
+| `--text`  | running text                                          | `#21165f` | `#cdc6f2` |
+| `--paper` | the sheet                                             | `#ffffff` | `#1b1446` |
+| `--pale`  | title bands, the current step, alternate cells        | `#dcd6ff` | `#2a2068` |
+| `--wash`  | code and quotes                                       | `#f2efff` | `#241b59` |
+| `--thin`  | dividers inside a list, progress not made yet         | `#dcd6ff` | `#3f3391` |
+| `--hint`  | placeholder text                                      | `#6f5be8` | `#9d90f2` |
+| `--deep`  | the night scene, the drawn Android screen, the footer | `#4a31e0` | `#120c33` |
+| `--dawn`  | the night scene at 07.00                              | `#dcd6ff` | `#4a31e0` |
+
+Orange is the same in both, and in dark never stands on violet (2.2:1). On a dark sheet the night and the footer get a rule, since their ground is close to the page's.
+
 ### Named Rules
+
+**The Right Violet Rule.** Choose a violet by its job, not its looks: in light they're the same colour, so a wrong one only shows in dark. A new part uses the properties and never a colour of its own.
 
 **The One Press Rule.** An orange fill means "press this", on a real button or on the button in a drawing. Other actions are violet or outlined.
 
@@ -223,7 +257,7 @@ The header sticks at 60px, 72px from 900px (`--head`). Sticky parts and full-scr
 
 ## Elevation & Depth
 
-Flat. There are no shadows. Separation comes from rules and from the four grounds: paper, wash, pale and violet. Fixed and sticky parts get a full rule on the side where content passes under them.
+Flat. There are no shadows. Separation comes from rules and from the four grounds: paper, wash, pale and violet. Dark adds a fifth, the night (`--deep`). Fixed and sticky parts get a full rule on the side where content passes under them.
 
 ### Named Rules
 
@@ -237,8 +271,8 @@ Rule weight gives rank:
 
 - **5px, 6px from 900px** (`--rule`): between cells, under the header, around search fields and notices.
 - **4px**: demo windows, outlined buttons, table heads.
-- **3px**: between rows of a list on the page, in ink or pale.
-- **2px pale**: between rows inside a demo window or a table.
+- **3px**: between rows of a list on the page, in `--line` or `--thin`.
+- **2px, `--thin`**: between rows inside a demo window or a table.
 - **Dashed**: a fold in the sheet, and the timeline of the night.
 
 Drawings live in `src/lib/draw.ts` and are placed with `Art.astro`. The pen is 5px with round caps and joins, in the text colour. Build new drawings from the same helpers. Raise `--pen` where a drawing shows small (the build uses 1.15 to 2.2), so its lines stay as strong as the rules beside it. Solid violet is for Turu's tile and small marks.
@@ -266,11 +300,12 @@ Drawings live in `src/lib/draw.ts` and are placed with `Art.astro`. The pen is 5
 ### Navigation
 
 - **Header:** bold links over the full height; pale on hover, violet with white text for the current page. Below 900px they move into a menu of 64px rows.
+- **Theme switch:** a 44px button before the languages, with a moon in light and a sun in dark. It starts from the device's setting; a press overrides it, and pressing back follows the device again. Hidden without JavaScript, where the device decides.
 - **Page list:** rows with 8px corners, same hover and current states. Folded above the article on a phone. Rows are at least 44px high, and 34px in the desktop list when the pointer is fine.
 
 ### Demo window
 
-A small working copy of one of Turu's windows, used instead of a screenshot. Paper ground, 4px violet frame, 14px corners, a title bar closed by a 4px rule with "Example" at its right, then rows on 2px pale dividers. Made-up player names only.
+A small working copy of one of Turu's windows, used instead of a screenshot. Paper ground, 4px violet frame, 14px corners, a title bar closed by a 4px rule with "Example" at its right, then rows on thin 2px dividers. In dark the window goes dark with the page. Made-up player names only.
 
 ### Notice
 
@@ -297,7 +332,7 @@ Bullets are small violet rounded squares and numbers are bold violet. Bold text 
 - **Do** divide a page with full-width rules and grounds.
 - **Do** show how something works with a drawing or a working demo window.
 - **Do** keep one main orange button in a group.
-- **Do** set `--ground` with every new background, and check drawings on paper, pale and violet.
+- **Do** set `--ground` with every new background, and check drawings on paper, pale and violet, in both themes.
 - **Do** keep controls at least 44px high on touch screens.
 - **Do** keep the ink violet focus ring, and make it white on violet.
 

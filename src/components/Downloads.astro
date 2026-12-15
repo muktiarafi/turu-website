@@ -59,7 +59,7 @@ const packages = Object.keys(release.assets) as Package[];
     padding: 20px 0;
   }
   li + li {
-    border-top: 3px solid var(--ink);
+    border-top: 3px solid var(--line);
   }
   li > div {
     grid-column: 1/-1;
@@ -86,7 +86,7 @@ const packages = Object.keys(release.assets) as Package[];
     gap: 10px;
     min-height: 52px;
     padding: 13px 20px;
-    border: 4px solid var(--ink);
+    border: 4px solid var(--frame);
     border-radius: var(--radius);
     font-weight: 700;
     font-size: 1.1875rem;
@@ -98,7 +98,7 @@ const packages = Object.keys(release.assets) as Package[];
     font-size: 0.9375rem;
   }
   .take:hover {
-    background: var(--ink);
+    background: var(--fill);
     color: #fff;
   }
   [data-mine] .take {

@@ -21,6 +21,7 @@ export const en = {
     search: "Search the docs",
     skip: "Skip to the content",
     language: "Language",
+    dark: "Dark theme",
     main: "Main",
   },
   get: {

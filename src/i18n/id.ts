@@ -22,6 +22,7 @@ export const id: Strings = {
     search: "Cari di panduan",
     skip: "Langsung ke isi",
     language: "Bahasa",
+    dark: "Tema gelap",
     main: "Utama",
   },
   get: {

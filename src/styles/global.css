@@ -1,11 +1,18 @@
 @layer base, parts;
 
 :root {
+  /* Violet has a name for each of its jobs, since a dark sheet needs a different one for each:
+     words and drawings, the rules between cells, the frames of things you hold, and fills. */
   --ink: #4a31e0;
+  --line: #4a31e0;
+  --frame: #4a31e0;
+  --fill: #4a31e0;
   --text: #21165f;
   --paper: #fff;
   --pale: #dcd6ff;
   --wash: #f2efff;
+  /* Thin dividers inside a list, and progress not made yet. */
+  --thin: #dcd6ff;
   --go: #ff4b1f;
   /* Under a pointer, and pressed. */
   --go-over: #e73a10;
@@ -13,6 +20,20 @@
   --ink-over: #3a22c9;
   /* A placeholder. */
   --hint: #6f5be8;
+  --code-string: #a3310f;
+  --code-comment: #655b94;
+  --code-function: #2c1bab;
+  --code-punctuation: #54498c;
+  /* The night: its ground, the rule around it where the sheet is dark, and the morning. */
+  --deep: #4a31e0;
+  --on-deep: #fff;
+  --deep-line: transparent;
+  --note: #fff;
+  --dawn: #dcd6ff;
+  --on-dawn: #4a31e0;
+  /* What only one of the themes shows: `display: var(--in-dark)`. */
+  --in-light: block;
+  --in-dark: none;
   --rule: 5px;
   --edge: 18px;
   --head: 60px;
@@ -189,12 +210,19 @@
   }
 
   .violet {
-    --ground: var(--ink);
-    background: var(--ink);
+    --ground: var(--fill);
+    background: var(--fill);
     color: #fff;
   }
 
-  .violet :focus-visible {
+  .deep {
+    --ground: var(--deep);
+    background: var(--deep);
+    color: var(--on-deep);
+  }
+
+  .violet :focus-visible,
+  .deep :focus-visible {
     outline-color: #fff;
   }
 
@@ -211,6 +239,14 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* Every ground changes theme at once. */
+[data-switching],
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

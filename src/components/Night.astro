@@ -96,8 +96,9 @@ const phases = ["play", "drop", "back", "morning"];
 </style>
 <style>
   .night {
-    --night: #4a31e0;
-    --light: #fff;
+    --night: var(--deep);
+    --light: var(--on-deep);
+    position: relative;
     --ground: var(--night);
     background: var(--night);
     color: var(--light);
@@ -106,8 +107,20 @@ const phases = ["play", "drop", "back", "morning"];
       --light 0.9s var(--ease);
   }
   .night[data-phase="morning"] {
-    --night: #dcd6ff;
-    --light: #4a31e0;
+    --night: var(--dawn);
+    --light: var(--on-dawn);
+  }
+  /* On a dark sheet the night needs its rules; on a light one its violet is enough. */
+  .night::before,
+  .night::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--rule);
+    background: var(--deep-line);
+  }
+  .night::after {
+    inset: auto 0 0;
   }
   .night[data-pinned] {
     height: 270svh;

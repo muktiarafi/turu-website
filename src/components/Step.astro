@@ -30,7 +30,7 @@ const id = `step-${title
   li {
     --ground: var(--paper);
     padding: 14px var(--edge) 24px;
-    border-bottom: var(--rule) solid var(--ink);
+    border-bottom: var(--rule) solid var(--line);
     background: var(--ground);
     transition: background-color 0.4s var(--ease);
   }
@@ -58,7 +58,7 @@ const id = `step-${title
     place-items: center;
     width: 44px;
     height: 44px;
-    border: 5px solid var(--ink);
+    border: 5px solid var(--frame);
     border-radius: 10px;
     background: var(--paper);
     color: #fff;
@@ -73,7 +73,7 @@ const id = `step-${title
     transition: stroke-dashoffset 0.3s var(--ease);
   }
   .box:checked + .mark {
-    background: var(--ink);
+    background: var(--fill);
   }
   .box:checked + .mark :global(path) {
     stroke-dashoffset: 0;

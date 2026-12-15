@@ -5,7 +5,7 @@ import { ui, type Lang } from "@/i18n";
 const { lang } = Astro.props as { lang: Lang };
 ---
 
-<figure class="violet" aria-label={ui[lang].demo.note}>
+<figure class="deep" aria-label={ui[lang].demo.note}>
   <figcaption>{ui[lang].demo.note}</figcaption>
   <p class="clock">{ui[lang].time("03", "13")}</p>
   <div class="note">
@@ -30,6 +30,8 @@ const { lang } = Astro.props as { lang: Lang };
     max-width: 24rem;
     padding: 16px 16px 26px;
     border-radius: 28px;
+    outline: 4px solid var(--deep-line);
+    outline-offset: -4px;
     line-height: 1.25;
   }
   figcaption {
@@ -44,15 +46,15 @@ const { lang } = Astro.props as { lang: Lang };
     text-align: center;
   }
   .note {
-    --ground: #fff;
+    --ground: var(--note);
     display: grid;
     grid-template-columns: 44px 1fr;
     align-items: center;
     gap: 6px 12px;
     padding: 14px 16px;
     border-radius: 18px;
-    background: #fff;
-    color: #4a31e0;
+    background: var(--note);
+    color: var(--ink);
   }
   .note p {
     margin: 0;

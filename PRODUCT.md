@@ -34,7 +34,8 @@ and a server without a screen.
 - All user pages in both languages. Developer pages in English, with a notice in Indonesian.
 - Served under a base path (`/turu-website/`) until there is a custom domain.
 - Works without JavaScript: every download, every tutorial step and every page is reachable.
-- No analytics, no cookies. Ticks in a tutorial are kept in the visitor's browser only.
+- No analytics, no cookies. Ticks in a tutorial and the
+  chosen theme are kept in the visitor's browser only.
 - Version and downloads come from the latest GitHub release; names carry the version, so they're
   never written by hand.
 

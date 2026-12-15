@@ -33,7 +33,7 @@ const pages = (await pagesOf(lang)).filter((p) => p.group === "tutorials");
 <style>
   header {
     padding: 28px var(--edge) 30px;
-    border-bottom: var(--rule) solid var(--ink);
+    border-bottom: var(--rule) solid var(--line);
   }
   h1 {
     max-width: 14ch;
@@ -84,7 +84,7 @@ const pages = (await pagesOf(lang)).filter((p) => p.group === "tutorials");
     line-height: 1.35;
   }
   li + li {
-    border-top: var(--rule) solid var(--ink);
+    border-top: var(--rule) solid var(--line);
   }
   @media (min-width: 900px) {
     header {
@@ -98,7 +98,7 @@ const pages = (await pagesOf(lang)).filter((p) => p.group === "tutorials");
       border-top: 0;
     }
     li:nth-child(even) {
-      border-left: var(--rule) solid var(--ink);
+      border-left: var(--rule) solid var(--line);
     }
     a {
       grid-template-columns: minmax(110px, 0.7fr) 1fr;

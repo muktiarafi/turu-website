@@ -342,6 +342,16 @@ const ART = {
   fold: [24, 24, line("M5 9 l7 7 l7 -7", 3)],
   out: [24, 24, line("M8 5 H19 V16 M19 5 L5 19", 2.6)],
   tick: [40, 40, tick(17, 21, 1)],
+  moon: [24, 24, path("M20 14.6 A8.6 8.6 0 1 1 9.4 4 A7 7 0 0 0 20 14.6Z", 2.6)],
+  sun: [
+    24,
+    24,
+    dot(12, 12, 4.6) +
+      line(
+        "M12 4v-2.4M12 20v2.4M4 12h-2.4M20 12h2.4M6.3 6.3l-1.7 -1.7M17.7 17.7l1.7 1.7M6.3 17.7l-1.7 1.7M17.7 6.3l1.7 -1.7",
+        2.2,
+      ),
+  ],
   menu: [28, 28, line("M3 8h22M3 20h22", 3.4)],
   warn: [88, 88, path("M44 10 L82 76 H6Z", 5.5, GROUND) + line("M44 34 V53", 6.5) + dot(44, 65, 4.2)],
 } satisfies Record<string, [number, number, string]>;

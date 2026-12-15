@@ -2,6 +2,7 @@
 import "@fontsource-variable/familjen-grotesk";
 import font from "@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url";
 import "@/styles/global.css";
+import dark from "@/styles/dark.css?raw";
 import Art from "@/components/Art.astro";
 import Logo from "@/components/Logo.astro";
 import { asset, langs, link, ui, type Lang } from "@/i18n";
@@ -60,11 +61,78 @@ const packages = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme="light" />
+    <meta name="theme-color" content="#1b1446" media="(prefers-color-scheme: dark)" data-theme="dark" />
     <link rel="icon" href={asset("/favicon.svg")} type="image/svg+xml" />
     <link rel="sitemap" href={asset("/sitemap-index.xml")} />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
+    <style is:inline media="screen and (prefers-color-scheme: dark)" data-theme="dark" set:html={dark} />
+    <noscript>
+      <style is:inline>
+        .theme {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    {/* Before the first paint, so a chosen theme never flashes the other one. */}
+    <script is:inline>
+      (() => {
+        const key = "turu:theme";
+        const device = matchMedia("(prefers-color-scheme: dark)");
+        const parts = [...document.querySelectorAll("[data-theme]")];
+        const own = parts.map((part) => part.media);
+        // The visitor's choice: "dark", "light", or null to follow the device.
+        let choice = null;
+        const read = () => {
+          try {
+            choice = localStorage.getItem(key);
+          } catch {
+            // Not allowed to store: the choice lasts as long as the page.
+          }
+          if (choice !== "dark" && choice !== "light") choice = null;
+        };
+        const isDark = () => (choice ? choice === "dark" : device.matches);
+        const show = () => {
+          const root = document.documentElement;
+          root.toggleAttribute("data-switching", true);
+          parts.forEach((part, i) => {
+            part.media = !choice ? own[i] : part.dataset.theme === choice ? "screen" : "not all";
+          });
+          document.querySelector(".theme")?.setAttribute("aria-pressed", String(isDark()));
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => root.toggleAttribute("data-switching", false)),
+          );
+        };
+        read();
+        show();
+        document.addEventListener("DOMContentLoaded", show);
+        device.addEventListener("change", show);
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".theme")) return;
+          const next = isDark() ? "light" : "dark";
+          // Back to what the device says: follow it again.
+          choice = next === (device.matches ? "dark" : "light") ? null : next;
+          try {
+            choice ? localStorage.setItem(key, choice) : localStorage.removeItem(key);
+          } catch {
+            // As above.
+          }
+          show();
+        });
+        // The other open tabs, and a page the back button brings back.
+        addEventListener("storage", (e) => {
+          if (e.key !== key && e.key !== null) return;
+          read();
+          show();
+        });
+        addEventListener("pageshow", (e) => {
+          if (!e.persisted) return;
+          read();
+          show();
+        });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">
@@ -81,6 +149,10 @@ const packages = {
           </a>
         ))}
       </nav>
+      <button class="theme" type="button" aria-label={t.nav.dark} aria-pressed="false">
+        <Art name="moon" class="to-dark" />
+        <Art name="sun" class="to-light" />
+      </button>
       <nav class="lang" aria-label={t.nav.language}>
         {langs.map((l) => (
           <a
@@ -111,7 +183,7 @@ const packages = {
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="foot violet" data-pagefind-ignore>
+    <footer class="foot deep" data-pagefind-ignore>
       <p class="line">{t.footer.line}</p>
       <nav aria-label={t.footer.code}>
         <a href={REPO}>{t.footer.code}</a>
@@ -152,7 +224,7 @@ const packages = {
     left: 8px;
     padding: 12px 18px;
     border-radius: var(--radius);
-    background: var(--ink);
+    background: var(--fill);
     color: #fff;
     font-weight: 700;
     transform: translateY(-200%);
@@ -168,7 +240,7 @@ const packages = {
     align-items: center;
     height: var(--head);
     padding: 0 8px 0 var(--edge);
-    border-bottom: var(--rule) solid var(--ink);
+    border-bottom: var(--rule) solid var(--line);
     background: var(--paper);
     font-weight: 700;
   }
@@ -180,6 +252,32 @@ const packages = {
   }
   .wide {
     display: none;
+  }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    cursor: pointer;
+  }
+  .theme:hover {
+    background: var(--pale);
+  }
+  .theme:focus-visible {
+    outline-offset: -4px;
+  }
+  .theme :global(svg) {
+    width: 24px;
+  }
+  .theme :global(.to-dark) {
+    display: var(--in-light);
+  }
+  .theme :global(.to-light) {
+    display: var(--in-dark);
   }
   .lang {
     display: flex;
@@ -197,7 +295,7 @@ const packages = {
     border-radius: 7px;
   }
   .lang a[aria-current] span {
-    background: var(--ink);
+    background: var(--fill);
     color: #fff;
   }
   .lang a:hover:not([aria-current]) span {
@@ -219,7 +317,7 @@ const packages = {
     left: 0;
     right: 0;
     background: var(--paper);
-    border-bottom: var(--rule) solid var(--ink);
+    border-bottom: var(--rule) solid var(--line);
   }
   .menu nav a {
     display: flex;
@@ -232,7 +330,7 @@ const packages = {
     text-decoration: none;
   }
   .menu nav a + a {
-    border-top: 3px solid var(--pale);
+    border-top: 3px solid var(--thin);
   }
   .menu nav a[aria-current] {
     background: var(--pale);
@@ -240,7 +338,15 @@ const packages = {
   .menu nav svg {
     width: 26px;
   }
+  .foot::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--rule);
+    background: var(--deep-line);
+  }
   .foot {
+    position: relative;
     display: grid;
     gap: 28px;
     padding: 40px var(--edge) calc(40px + env(safe-area-inset-bottom));
@@ -289,7 +395,7 @@ const packages = {
       background: var(--pale);
     }
     .wide a[aria-current] {
-      background: var(--ink);
+      background: var(--fill);
       color: #fff;
     }
     .menu {

@@ -153,6 +153,156 @@
           "oklch(83.6% 0.084 284.3)",
           "oklch(95.0% 0.024 284.3)"
         ]
+      },
+      "dark-ink": {
+        "role": "primary",
+        "displayName": "Ink, lights off",
+        "canonical": "#b9aeff",
+        "tonalRamp": [
+          "oklch(15.0% 0.092 289.7)",
+          "oklch(26.4% 0.114 289.7)",
+          "oklch(37.9% 0.114 289.7)",
+          "oklch(49.3% 0.114 289.7)",
+          "oklch(60.7% 0.114 289.7)",
+          "oklch(72.1% 0.114 289.7)",
+          "oklch(83.6% 0.087 289.7)",
+          "oklch(95.0% 0.025 289.7)"
+        ]
+      },
+      "dark-line": {
+        "role": "primary",
+        "displayName": "Cell rule, lights off",
+        "canonical": "#6a5ad6",
+        "tonalRamp": [
+          "oklch(15.0% 0.094 284.5)",
+          "oklch(26.4% 0.157 284.5)",
+          "oklch(37.9% 0.183 284.5)",
+          "oklch(49.3% 0.183 284.5)",
+          "oklch(60.7% 0.183 284.5)",
+          "oklch(72.1% 0.150 284.5)",
+          "oklch(83.6% 0.084 284.5)",
+          "oklch(95.0% 0.024 284.5)"
+        ]
+      },
+      "dark-frame": {
+        "role": "primary",
+        "displayName": "Frame, lights off",
+        "canonical": "#8f80f0",
+        "tonalRamp": [
+          "oklch(15.0% 0.093 287.3)",
+          "oklch(26.4% 0.154 287.3)",
+          "oklch(37.9% 0.162 287.3)",
+          "oklch(49.3% 0.162 287.3)",
+          "oklch(60.7% 0.162 287.3)",
+          "oklch(72.1% 0.153 287.3)",
+          "oklch(83.6% 0.086 287.3)",
+          "oklch(95.0% 0.025 287.3)"
+        ]
+      },
+      "dark-text": {
+        "role": "neutral",
+        "displayName": "Text, lights off",
+        "canonical": "#cdc6f2",
+        "tonalRamp": [
+          "oklch(15.0% 0.061 292.3)",
+          "oklch(26.4% 0.061 292.3)",
+          "oklch(37.9% 0.061 292.3)",
+          "oklch(49.3% 0.061 292.3)",
+          "oklch(60.7% 0.061 292.3)",
+          "oklch(72.1% 0.061 292.3)",
+          "oklch(83.6% 0.061 292.3)",
+          "oklch(95.0% 0.025 292.3)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Sheet, lights off",
+        "canonical": "#1b1446",
+        "tonalRamp": [
+          "oklch(15.0% 0.090 283.5)",
+          "oklch(26.4% 0.090 283.5)",
+          "oklch(37.9% 0.090 283.5)",
+          "oklch(49.3% 0.090 283.5)",
+          "oklch(60.7% 0.090 283.5)",
+          "oklch(72.1% 0.090 283.5)",
+          "oklch(83.6% 0.084 283.5)",
+          "oklch(95.0% 0.025 283.5)"
+        ]
+      },
+      "dark-pale": {
+        "role": "neutral",
+        "displayName": "Pale cell, lights off",
+        "canonical": "#2a2068",
+        "tonalRamp": [
+          "oklch(15.0% 0.095 282.9)",
+          "oklch(26.4% 0.120 282.9)",
+          "oklch(37.9% 0.120 282.9)",
+          "oklch(49.3% 0.120 282.9)",
+          "oklch(60.7% 0.120 282.9)",
+          "oklch(72.1% 0.120 282.9)",
+          "oklch(83.6% 0.083 282.9)",
+          "oklch(95.0% 0.024 282.9)"
+        ]
+      },
+      "dark-wash": {
+        "role": "neutral",
+        "displayName": "Wash, lights off",
+        "canonical": "#241b59",
+        "tonalRamp": [
+          "oklch(15.0% 0.094 283.5)",
+          "oklch(26.4% 0.106 283.5)",
+          "oklch(37.9% 0.106 283.5)",
+          "oklch(49.3% 0.106 283.5)",
+          "oklch(60.7% 0.106 283.5)",
+          "oklch(72.1% 0.106 283.5)",
+          "oklch(83.6% 0.083 283.5)",
+          "oklch(95.0% 0.024 283.5)"
+        ]
+      },
+      "dark-thin": {
+        "role": "neutral",
+        "displayName": "Thin divider, lights off",
+        "canonical": "#3f3391",
+        "tonalRamp": [
+          "oklch(15.0% 0.095 283.0)",
+          "oklch(26.4% 0.148 283.0)",
+          "oklch(37.9% 0.148 283.0)",
+          "oklch(49.3% 0.148 283.0)",
+          "oklch(60.7% 0.148 283.0)",
+          "oklch(72.1% 0.148 283.0)",
+          "oklch(83.6% 0.083 283.0)",
+          "oklch(95.0% 0.024 283.0)"
+        ]
+      },
+      "dark-hint": {
+        "role": "neutral",
+        "displayName": "Hint, lights off",
+        "canonical": "#9d90f2",
+        "tonalRamp": [
+          "oklch(15.0% 0.093 288.3)",
+          "oklch(26.4% 0.141 288.3)",
+          "oklch(37.9% 0.141 288.3)",
+          "oklch(49.3% 0.141 288.3)",
+          "oklch(60.7% 0.141 288.3)",
+          "oklch(72.1% 0.141 288.3)",
+          "oklch(83.6% 0.086 288.3)",
+          "oklch(95.0% 0.025 288.3)"
+        ]
+      },
+      "dark-deep": {
+        "role": "neutral",
+        "displayName": "The night",
+        "canonical": "#120c33",
+        "tonalRamp": [
+          "oklch(15.0% 0.073 284.1)",
+          "oklch(26.4% 0.073 284.1)",
+          "oklch(37.9% 0.073 284.1)",
+          "oklch(49.3% 0.073 284.1)",
+          "oklch(60.7% 0.073 284.1)",
+          "oklch(72.1% 0.073 284.1)",
+          "oklch(83.6% 0.073 284.1)",
+          "oklch(95.0% 0.024 284.1)"
+        ]
       }
     },
     "typographyMeta": {
@@ -267,7 +417,7 @@
       {
         "name": "hairline",
         "value": "2px",
-        "purpose": "Pale, between rows in a demo window or table."
+        "purpose": "Thin violet, between rows in a demo window or table."
       }
     ]
   },
@@ -345,9 +495,15 @@
       "Full-bleed cells divided by 5 to 6px rules.",
       "One typeface, 700 and tight for headings.",
       "Drawings from one round-capped pen, which take the colour and ground they stand on.",
-      "No shadows."
+      "No shadows.",
+      "Two themes, one sheet: white paper, or the same sheet with the lights off."
     ],
     "rules": [
+      {
+        "name": "The Right Violet Rule",
+        "body": "Choose a violet by its job, not its looks: in light they're the same colour, so a wrong one only shows in dark. A new part uses the properties and never a colour of its own.",
+        "section": "colors"
+      },
       {
         "name": "The One Press Rule",
         "body": "An orange fill means \"press this\", on a real button or on the button in a drawing. Other actions are violet or outlined.",
@@ -383,7 +539,7 @@
       "**Do** divide a page with full-width rules and grounds.",
       "**Do** show how something works with a drawing or a working demo window.",
       "**Do** keep one main orange button in a group.",
-      "**Do** set `--ground` with every new background, and check drawings on paper, pale and violet.",
+      "**Do** set `--ground` with every new background, and check drawings on paper, pale and violet, in both themes.",
       "**Do** keep controls at least 44px high on touch screens.",
       "**Do** keep the ink violet focus ring, and make it white on violet."
     ],

@@ -85,17 +85,17 @@
   max-width: none;
 }
 .prose pre {
-  --astro-code-foreground: #21165f;
+  --astro-code-foreground: var(--text);
   --astro-code-background: transparent;
-  --astro-code-token-constant: #4a31e0;
-  --astro-code-token-string: #a3310f;
-  --astro-code-token-string-expression: #a3310f;
-  --astro-code-token-comment: #655b94;
-  --astro-code-token-keyword: #4a31e0;
-  --astro-code-token-parameter: #21165f;
-  --astro-code-token-function: #2c1bab;
-  --astro-code-token-punctuation: #54498c;
-  --astro-code-token-link: #4a31e0;
+  --astro-code-token-constant: var(--ink);
+  --astro-code-token-string: var(--code-string);
+  --astro-code-token-string-expression: var(--code-string);
+  --astro-code-token-comment: var(--code-comment);
+  --astro-code-token-keyword: var(--ink);
+  --astro-code-token-parameter: var(--text);
+  --astro-code-token-function: var(--code-function);
+  --astro-code-token-punctuation: var(--code-punctuation);
+  --astro-code-token-link: var(--ink);
   overflow-x: auto;
   padding: 16px 18px;
   border-radius: var(--radius);
@@ -138,7 +138,7 @@
 }
 .prose th {
   padding: 8px 14px 8px 0;
-  border-bottom: 4px solid var(--ink);
+  border-bottom: 4px solid var(--line);
   color: var(--ink);
   font-weight: 700;
   text-align: left;
@@ -146,7 +146,7 @@
 .prose td {
   min-width: 8em;
   padding: 10px 14px 10px 0;
-  border-bottom: 2px solid var(--pale);
+  border-bottom: 2px solid var(--thin);
   vertical-align: top;
 }
 .prose blockquote {

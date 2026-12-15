@@ -1,0 +1,27 @@
+/* The sheet with the lights off. `Base.astro` puts this in the page in a <style> of its own, whose
+   `media` is the device's setting until the visitor chooses. Only colours: nothing moves. */
+html:root {
+  --ink: #b9aeff;
+  --line: #6a5ad6;
+  --frame: #8f80f0;
+  --text: #cdc6f2;
+  --paper: #1b1446;
+  --pale: #2a2068;
+  --wash: #241b59;
+  --thin: #3f3391;
+  --hint: #9d90f2;
+  --code-string: #ffa98c;
+  --code-comment: #a197d6;
+  --code-function: #ded8ff;
+  --code-punctuation: #a99fdc;
+  --deep: #120c33;
+  --on-deep: #cdc6f2;
+  --deep-line: var(--line);
+  --note: var(--pale);
+  --dawn: #4a31e0;
+  --on-dawn: #fff;
+  --in-light: none;
+  --in-dark: block;
+  color-scheme: dark;
+  scrollbar-color: var(--line) transparent;
+}
