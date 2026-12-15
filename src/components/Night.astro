@@ -96,8 +96,9 @@ const phases = ["play", "drop", "back", "morning"];
 </style>
 <style>
   .night {
-    --night: var(--deep);
-    --light: var(--on-deep);
+    --night: var(--fill);
+    --light: #fff;
+    --title: currentColor;
     position: relative;
     --ground: var(--night);
     background: var(--night);
@@ -110,7 +111,7 @@ const phases = ["play", "drop", "back", "morning"];
     --night: var(--dawn);
     --light: var(--on-dawn);
   }
-  /* On a dark sheet the night needs its rules; on a light one its violet is enough. */
+  /* On a dark sheet the night has rules like every cell; on a light one its violet is enough. */
   .night::before,
   .night::after {
     content: "";

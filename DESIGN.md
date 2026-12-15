@@ -13,15 +13,16 @@ colors:
   go-over: "#e73a10"
   go-down: "#cf310a"
   dark-ink: "#b9aeff"
+  dark-heading: "#f4f1ff"
   dark-line: "#6a5ad6"
   dark-frame: "#8f80f0"
   dark-text: "#cdc6f2"
-  dark-paper: "#1b1446"
-  dark-pale: "#2a2068"
-  dark-wash: "#241b59"
-  dark-thin: "#3f3391"
+  dark-paper: "#130c36"
+  dark-pale: "#31258a"
+  dark-wash: "#21185a"
+  dark-thin: "#4a3ca6"
   dark-hint: "#9d90f2"
-  dark-deep: "#120c33"
+  dark-deep: "#0b0722"
 typography:
   display:
     fontFamily: "Familjen Grotesk Variable, Trebuchet MS, sans-serif"
@@ -190,24 +191,26 @@ One ink on paper, its tints, and a single hot colour. Use the custom properties 
 
 ### Dark theme
 
-The same sheet with the lights off, for reading in bed. Only colours change: no size, drawing or word does. `src/styles/dark.css` holds the dark values under the same property names. On white paper one violet does every job; on a dark sheet each job needs its own:
+The same sheet with the lights off. Long text stays soft for reading in bed; everything around it is bold, with large areas of full violet and headings that are almost white. Only colours change: no size, drawing or word does. `src/styles/dark.css` holds the dark values under the same property names. On white paper one violet does every job; on a dark sheet each job needs its own:
 
-| Property  | Job                                                   | Light     | Dark      |
-| --------- | ----------------------------------------------------- | --------- | --------- |
-| `--ink`   | headings, links, drawings, focus ring                 | `#4a31e0` | `#b9aeff` |
-| `--line`  | rules between cells                                   | `#4a31e0` | `#6a5ad6` |
-| `--frame` | borders of fields, buttons, tick boxes, demo windows  | `#4a31e0` | `#8f80f0` |
-| `--fill`  | violet under white words                              | `#4a31e0` | `#4a31e0` |
-| `--text`  | running text                                          | `#21165f` | `#cdc6f2` |
-| `--paper` | the sheet                                             | `#ffffff` | `#1b1446` |
-| `--pale`  | title bands, the current step, alternate cells        | `#dcd6ff` | `#2a2068` |
-| `--wash`  | code and quotes                                       | `#f2efff` | `#241b59` |
-| `--thin`  | dividers inside a list, progress not made yet         | `#dcd6ff` | `#3f3391` |
-| `--hint`  | placeholder text                                      | `#6f5be8` | `#9d90f2` |
-| `--deep`  | the night scene, the drawn Android screen, the footer | `#4a31e0` | `#120c33` |
-| `--dawn`  | the night scene at 07.00                              | `#dcd6ff` | `#4a31e0` |
+| Property    | Job                                                              | Light     | Dark      |
+| ----------- | ---------------------------------------------------------------- | --------- | --------- |
+| `--heading` | headings                                                         | `#4a31e0` | `#f4f1ff` |
+| `--ink`     | links, drawings, labels, focus ring                              | `#4a31e0` | `#b9aeff` |
+| `--line`    | rules between cells                                              | `#4a31e0` | `#6a5ad6` |
+| `--frame`   | borders of fields, buttons, tick boxes, demo windows             | `#4a31e0` | `#8f80f0` |
+| `--fill`    | violet under white words                                         | `#4a31e0` | `#4a31e0` |
+| `--text`    | running text                                                     | `#21165f` | `#cdc6f2` |
+| `--paper`   | the sheet                                                        | `#ffffff` | `#130c36` |
+| `--pale`    | the current step, alternate cells                                | `#dcd6ff` | `#31258a` |
+| `--band`    | the title band of a guide or tutorial, the download page's panel | `#dcd6ff` | `#4a31e0` |
+| `--wash`    | code and quotes                                                  | `#f2efff` | `#21185a` |
+| `--thin`    | dividers inside a list, progress not made yet                    | `#dcd6ff` | `#4a3ca6` |
+| `--hint`    | placeholder text                                                 | `#6f5be8` | `#9d90f2` |
+| `--deep`    | the drawn Android screen, the footer                             | `#4a31e0` | `#0b0722` |
+| `--dawn`    | the night scene at 07.00                                         | `#dcd6ff` | `#b9aeff` |
 
-Orange is the same in both, and in dark never stands on violet (2.2:1). On a dark sheet the night and the footer get a rule, since their ground is close to the page's.
+Orange is the same in both, and in dark never stands on violet (2.2:1). The night scene is full violet in both. On a dark sheet it and the footer get a rule. On violet and on the darkest ground a heading takes the colour around it (`--title`).
 
 ### Named Rules
 
@@ -257,7 +260,7 @@ The header sticks at 60px, 72px from 900px (`--head`). Sticky parts and full-scr
 
 ## Elevation & Depth
 
-Flat. There are no shadows. Separation comes from rules and from the four grounds: paper, wash, pale and violet. Dark adds a fifth, the night (`--deep`). Fixed and sticky parts get a full rule on the side where content passes under them.
+Flat. There are no shadows. Separation comes from rules and from the four grounds: paper, wash, pale and violet. Dark adds a fifth, darker than the page (`--deep`). Fixed and sticky parts get a full rule on the side where content passes under them.
 
 ### Named Rules
 

@@ -10,7 +10,7 @@
   margin-top: 1em;
 }
 .prose :is(h2, h3) {
-  color: var(--ink);
+  color: var(--heading);
 }
 .prose > h2 {
   margin-top: 1.9em;

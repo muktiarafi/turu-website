@@ -36,7 +36,7 @@ FORM: Folded leaflet that unfolds into one sheet. World: Instruction Sheet, a gr
 seed:5f8e4aaba3a03624. Structure: Folded leaflet, dealt third, seed:510ad7c0ba7d9b83. Signature
 interaction: the night. Its four times (23.40, 03.12, 03.13, 07.00) are controls; scrolling plays
 them on a phone, time plays them once on a desktop. The slimes smile when the line drops; at 07.00
-the violet turns pale and the sleeper wakes. In the dark theme the night is darker than the
-page and 07.00 turns it violet, so no bright panel flashes at someone in bed. Reduced motion: still, the times still work.
+the violet turns pale and the sleeper wakes. In the dark theme the night is the same
+violet, and 07.00 turns it lavender with dark drawings, not near-white. Reduced motion: still, the times still work.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

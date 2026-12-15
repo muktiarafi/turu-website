@@ -2,24 +2,28 @@
    `media` is the device's setting until the visitor chooses. Only colours: nothing moves. */
 html:root {
   --ink: #b9aeff;
+  --heading: #f4f1ff;
   --line: #6a5ad6;
   --frame: #8f80f0;
   --text: #cdc6f2;
-  --paper: #1b1446;
-  --pale: #2a2068;
-  --wash: #241b59;
-  --thin: #3f3391;
+  --paper: #130c36;
+  --pale: #31258a;
+  --wash: #21185a;
+  --thin: #4a3ca6;
   --hint: #9d90f2;
   --code-string: #ffa98c;
   --code-comment: #a197d6;
   --code-function: #ded8ff;
   --code-punctuation: #a99fdc;
-  --deep: #120c33;
+  --deep: #0b0722;
   --on-deep: #cdc6f2;
   --deep-line: var(--line);
   --note: var(--pale);
-  --dawn: #4a31e0;
-  --on-dawn: #fff;
+  --band: var(--fill);
+  --on-band: #fff;
+  --band-text: #fff;
+  --dawn: #b9aeff;
+  --on-dawn: #130c36;
   --in-light: none;
   --in-dark: block;
   color-scheme: dark;

@@ -4,6 +4,7 @@
   /* Violet has a name for each of its jobs, since a dark sheet needs a different one for each:
      words and drawings, the rules between cells, the frames of things you hold, and fills. */
   --ink: #4a31e0;
+  --heading: #4a31e0;
   --line: #4a31e0;
   --frame: #4a31e0;
   --fill: #4a31e0;
@@ -24,7 +25,11 @@
   --code-comment: #655b94;
   --code-function: #2c1bab;
   --code-punctuation: #54498c;
-  /* The night: its ground, the rule around it where the sheet is dark, and the morning. */
+  /* A page's title band: pale on a light sheet, violet on a dark one. */
+  --band: var(--pale);
+  --on-band: var(--ink);
+  --band-text: var(--text);
+  /* The darkest ground, the rule around it where the sheet is dark, and the night's morning. */
   --deep: #4a31e0;
   --on-deep: #fff;
   --deep-line: transparent;
@@ -40,6 +45,8 @@
   --radius: 10px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ground: var(--paper);
+  /* A heading here: on violet it takes the colour around it. */
+  --title: var(--heading);
   color-scheme: light;
 }
 
@@ -78,6 +85,7 @@
   h1,
   h2,
   h3 {
+    color: var(--title);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -211,14 +219,27 @@
 
   .violet {
     --ground: var(--fill);
+    --title: currentColor;
     background: var(--fill);
     color: #fff;
   }
 
   .deep {
     --ground: var(--deep);
+    --title: currentColor;
     background: var(--deep);
     color: var(--on-deep);
+  }
+
+  .band {
+    --ground: var(--band);
+    --title: currentColor;
+    background: var(--band);
+    color: var(--on-band);
+  }
+
+  .band :focus-visible {
+    outline-color: var(--on-band);
   }
 
   .violet :focus-visible,

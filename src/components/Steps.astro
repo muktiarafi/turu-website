@@ -153,6 +153,9 @@ const t = ui[lang].steps;
     background: var(--pale);
     color: var(--ink);
   }
+  .steps:not([data-done]) .end p {
+    color: var(--heading);
+  }
   .end p {
     max-width: 12ch;
     font-weight: 700;
