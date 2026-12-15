@@ -1,0 +1,114 @@
+---
+import { ui, type Lang } from "@/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].demo;
+const quests = [
+  ["Mine Crafting", true],
+  ["Elders’ Blood", true],
+  ["Sparrow’s Blood", false],
+  ["Shadow Shield", false],
+  ["Doom Free Weekly Spin", false],
+] as const;
+---
+
+<div class="demo" data-demo-daily>
+  <div class="bar">
+    <b>Daily Tracker</b>
+    <small>{t.note}</small>
+  </div>
+  <ul>
+    {quests.map(([name, done]) => (
+      <li class:list={{ done }}>
+        <span>{name}</span>
+        <em data-left={done ? undefined : ""}>{done ? t.daily.done : t.daily.todo}</em>
+      </li>
+    ))}
+  </ul>
+  <button type="button" data-queued={t.scheduler.queued} data-left={t.daily.todo} aria-pressed="false">
+    {t.daily.queue}
+  </button>
+</div>
+
+<script>
+  for (const demo of document.querySelectorAll("[data-demo-daily]")) {
+    const button = demo.querySelector("button")!;
+    button.addEventListener("click", () => {
+      const queue = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(queue));
+      demo.querySelectorAll("em[data-left]").forEach((state, i) => {
+        state.textContent = queue ? `${button.dataset.queued} ${i + 1}` : button.dataset.left!;
+        state.toggleAttribute("data-queued", queue);
+      });
+    });
+  }
+</script>
+
+<style>
+  .demo {
+    overflow: hidden;
+    border: 4px solid var(--ink);
+    border-radius: 14px;
+    background: var(--paper);
+    font-size: 1.0625rem;
+  }
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 4px solid var(--ink);
+  }
+  .bar b {
+    font-size: 1.1875rem;
+  }
+  small {
+    font-size: 0.875rem;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  li + li {
+    border-top: 2px solid var(--pale);
+  }
+  li.done span {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+  li.done {
+    font-weight: 500;
+  }
+  em {
+    flex: none;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+  em[data-queued] {
+    margin: -2px -8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--pale);
+  }
+  button {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--ink-over);
+  }
+  button:focus-visible {
+    outline-offset: -7px;
+    outline-color: #fff;
+  }
+</style>

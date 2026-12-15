@@ -1,0 +1,120 @@
+---
+import Art from "@/components/Art.astro";
+import Downloads from "@/components/Downloads.astro";
+import Risk from "@/components/Risk.astro";
+import Base from "@/layouts/Base.astro";
+import { langPaths, link, ui, type Lang } from "@/i18n";
+import { release, REPO } from "@/lib/site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const [before, after] = t.home.get.version("|", t.date(release.date)).split("|");
+---
+
+<Base
+  lang={lang}
+  path="/download/"
+  title={t.download.title}
+  description={t.download.description}
+  section="download"
+>
+  <div class="page">
+    <section class="say pale">
+      <h1>{t.download.title}</h1>
+      <p>
+        {before}
+        <span data-version>{release.version}</span>
+        {after}
+      </p>
+      <a class="go-on" href={release.page}>
+        {t.home.get.notes}
+        <Art name="out" />
+      </a>
+      <Risk lang={lang} />
+      <Art name="bedtime" class="rest" />
+    </section>
+    <section class="list">
+      <Downloads lang={lang} level="h2" />
+      <div class="more">
+        <p>{t.download.after}</p>
+        <ul>
+          <li>
+            <a href={`${REPO}/releases/latest/download/SHA256SUMS.txt`}>{t.download.sums}</a>
+          </li>
+          <li>
+            <a href={`${REPO}/releases/tag/nightly`}>{t.download.nightly}</a>
+          </li>
+          <li>
+            <a href={link(lang, "/developers/build/")}>{t.download.source}</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .say {
+    padding: 24px var(--edge) 26px;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+  h1 {
+    font-size: clamp(3rem, 1.9rem + 4.6vw, 6rem);
+    letter-spacing: -0.035em;
+    line-height: 0.94;
+  }
+  .say > p {
+    margin-top: 14px;
+    color: var(--text);
+  }
+  .say :global(.risk) {
+    margin-top: 14px;
+  }
+  .say :global(.rest) {
+    display: none;
+  }
+  .list {
+    padding: 10px var(--edge) 40px;
+  }
+  .more {
+    padding-top: 26px;
+    border-top: 3px solid var(--ink);
+  }
+  .more p {
+    color: var(--text);
+  }
+  .more li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .page {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      min-height: calc(100svh - var(--head));
+    }
+    .say {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      padding-block: 48px;
+      border-bottom: 0;
+      border-right: var(--rule) solid var(--ink);
+    }
+    .say :global(.risk) {
+      margin-top: 40px;
+    }
+    .say :global(.rest) {
+      display: block;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 48px;
+    }
+    .list {
+      padding: 32px 56px 56px;
+    }
+  }
+</style>

@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T18:54:57Z",
+  "title": "Design System: Turu",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink Violet",
+        "canonical": "#4a31e0",
+        "tonalRamp": [
+          "oklch(15.0% 0.093 278.0)",
+          "oklch(26.4% 0.161 278.0)",
+          "oklch(37.9% 0.223 278.0)",
+          "oklch(49.3% 0.243 278.0)",
+          "oklch(60.7% 0.215 278.0)",
+          "oklch(72.1% 0.145 278.0)",
+          "oklch(83.6% 0.081 278.0)",
+          "oklch(95.0% 0.023 278.0)"
+        ]
+      },
+      "ink-over": {
+        "role": "primary",
+        "displayName": "Ink Violet, hover",
+        "canonical": "#3a22c9",
+        "tonalRamp": [
+          "oklch(15.0% 0.094 276.1)",
+          "oklch(26.4% 0.165 276.1)",
+          "oklch(37.9% 0.214 276.1)",
+          "oklch(49.3% 0.232 276.1)",
+          "oklch(60.7% 0.214 276.1)",
+          "oklch(72.1% 0.144 276.1)",
+          "oklch(83.6% 0.081 276.1)",
+          "oklch(95.0% 0.024 276.1)"
+        ]
+      },
+      "go": {
+        "role": "secondary",
+        "displayName": "Press Orange",
+        "canonical": "#ff4b1f",
+        "tonalRamp": [
+          "oklch(15.0% 0.056 34.2)",
+          "oklch(26.4% 0.094 34.2)",
+          "oklch(37.9% 0.135 34.2)",
+          "oklch(49.3% 0.176 34.2)",
+          "oklch(60.7% 0.216 34.2)",
+          "oklch(72.1% 0.175 34.2)",
+          "oklch(83.6% 0.092 34.2)",
+          "oklch(95.0% 0.024 34.2)"
+        ]
+      },
+      "go-over": {
+        "role": "secondary",
+        "displayName": "Press Orange, hover",
+        "canonical": "#e73a10",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 33.5)",
+          "oklch(26.4% 0.096 33.5)",
+          "oklch(37.9% 0.137 33.5)",
+          "oklch(49.3% 0.178 33.5)",
+          "oklch(60.7% 0.212 33.5)",
+          "oklch(72.1% 0.173 33.5)",
+          "oklch(83.6% 0.092 33.5)",
+          "oklch(95.0% 0.023 33.5)"
+        ]
+      },
+      "go-down": {
+        "role": "secondary",
+        "displayName": "Press Orange, pressed",
+        "canonical": "#cf310a",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 33.4)",
+          "oklch(26.4% 0.096 33.4)",
+          "oklch(37.9% 0.137 33.4)",
+          "oklch(49.3% 0.179 33.4)",
+          "oklch(60.7% 0.197 33.4)",
+          "oklch(72.1% 0.173 33.4)",
+          "oklch(83.6% 0.090 33.4)",
+          "oklch(95.0% 0.023 33.4)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Deep Violet",
+        "canonical": "#21165f",
+        "tonalRamp": [
+          "oklch(15.0% 0.063 281.3)",
+          "oklch(26.4% 0.092 281.3)",
+          "oklch(37.9% 0.111 281.3)",
+          "oklch(49.3% 0.121 281.3)",
+          "oklch(60.7% 0.121 281.3)",
+          "oklch(72.1% 0.111 281.3)",
+          "oklch(83.6% 0.082 281.3)",
+          "oklch(95.0% 0.023 281.3)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0.0)",
+          "oklch(26.4% 0.000 0.0)",
+          "oklch(37.9% 0.000 0.0)",
+          "oklch(49.3% 0.000 0.0)",
+          "oklch(60.7% 0.000 0.0)",
+          "oklch(72.1% 0.000 0.0)",
+          "oklch(83.6% 0.000 0.0)",
+          "oklch(95.0% 0.000 0.0)"
+        ]
+      },
+      "pale": {
+        "role": "neutral",
+        "displayName": "Pale Violet",
+        "canonical": "#dcd6ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 291.9)",
+          "oklch(26.4% 0.042 291.9)",
+          "oklch(37.9% 0.051 291.9)",
+          "oklch(49.3% 0.056 291.9)",
+          "oklch(60.7% 0.056 291.9)",
+          "oklch(72.1% 0.051 291.9)",
+          "oklch(83.6% 0.042 291.9)",
+          "oklch(95.0% 0.025 291.9)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f2efff",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 294.6)",
+          "oklch(26.4% 0.016 294.6)",
+          "oklch(37.9% 0.020 294.6)",
+          "oklch(49.3% 0.021 294.6)",
+          "oklch(60.7% 0.021 294.6)",
+          "oklch(72.1% 0.020 294.6)",
+          "oklch(83.6% 0.016 294.6)",
+          "oklch(95.0% 0.011 294.6)"
+        ]
+      },
+      "hint": {
+        "role": "neutral",
+        "displayName": "Hint Violet",
+        "canonical": "#6f5be8",
+        "tonalRamp": [
+          "oklch(15.0% 0.088 284.3)",
+          "oklch(26.4% 0.154 284.3)",
+          "oklch(37.9% 0.186 284.3)",
+          "oklch(49.3% 0.202 284.3)",
+          "oklch(60.7% 0.202 284.3)",
+          "oklch(72.1% 0.150 284.3)",
+          "oklch(83.6% 0.084 284.3)",
+          "oklch(95.0% 0.024 284.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Title of an index page or the download page."
+      },
+      "doc-title": {
+        "displayName": "Doc title",
+        "purpose": "Title band of a guide or tutorial."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "A section of a landing page."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "A tutorial step and a guide's h2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A guide's h3, a notice, a search result."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The paragraph under a title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface text."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Running text in guides and steps."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "The main button and search fields."
+      },
+      "link": {
+        "displayName": "Link",
+        "purpose": "Going-on links and outlined buttons."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Notes, file sizes, folders."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks and logs."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The easing for movement and changes of ground."
+      },
+      {
+        "name": "press",
+        "value": "background-color 0.15s",
+        "purpose": "Hover and press on the main button and the tick box."
+      },
+      {
+        "name": "arrow",
+        "value": "transform 0.25s var(--ease)",
+        "purpose": "The arrow of a going-on link moves 4px."
+      },
+      {
+        "name": "tick",
+        "value": "stroke-dashoffset 0.3s var(--ease)",
+        "purpose": "A tick draws itself."
+      },
+      {
+        "name": "ground",
+        "value": "background-color 0.4s var(--ease)",
+        "purpose": "The pale ground moves to the next step."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "unfold",
+        "value": "900px"
+      },
+      {
+        "name": "contents",
+        "value": "1240px"
+      }
+    ],
+    "borders": [
+      {
+        "name": "rule",
+        "value": "5px",
+        "purpose": "Between cells, around search fields and notices."
+      },
+      {
+        "name": "rule-wide",
+        "value": "6px",
+        "purpose": "The same rule from 900px."
+      },
+      {
+        "name": "frame",
+        "value": "4px",
+        "purpose": "Demo windows, outlined buttons, table heads."
+      },
+      {
+        "name": "row",
+        "value": "3px",
+        "purpose": "Between rows of a list on the page."
+      },
+      {
+        "name": "hairline",
+        "value": "2px",
+        "purpose": "Pale, between rows in a demo window or table."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button-get",
+      "description": "The one thing to press.",
+      "html": "<button class=\"ds-get\">Download for macOS</button>",
+      "css": ".ds-get { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 10px 22px; border: 0; border-radius: var(--radius); background: var(--go); color: #fff; font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.15; cursor: pointer; transition: background-color 0.15s; } .ds-get:hover { background: var(--go-over); } .ds-get:active { background: var(--go-down); } .ds-get:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outlined button",
+      "kind": "button",
+      "refersTo": "button-take",
+      "description": "A download that is not for the visitor's own device.",
+      "html": "<a class=\"ds-take\" href=\"#\"><span>Download</span> <small>23 MB</small></a>",
+      "css": ".ds-take { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 52px; min-width: 190px; padding: 13px 20px; box-sizing: border-box; border: 4px solid var(--ink); border-radius: var(--radius); color: var(--ink); font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-weight: 700; font-size: 1.1875rem; line-height: 1; text-decoration: none; } .ds-take small { font-weight: 500; font-size: 0.9375rem; } .ds-take:hover { background: var(--ink); color: #fff; } .ds-take:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Going-on link",
+      "kind": "custom",
+      "refersTo": "link-go-on",
+      "description": "A link that goes on to a page; its arrow moves.",
+      "html": "<a class=\"ds-go-on\" href=\"#\">How scripts work <svg viewBox=\"0 0 24 24\" width=\"22\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"2.8\" d=\"M4 12 H20 m-7 -7 l7 7 l-7 7\"/></svg></a>",
+      "css": ".ds-go-on { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-weight: 700; font-size: 1.1875rem; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } .ds-go-on svg { flex: none; transition: transform 0.25s var(--ease); } .ds-go-on:hover { text-decoration-thickness: 4px; } .ds-go-on:hover svg { transform: translateX(4px); } .ds-go-on:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Search over the docs or the scripts.",
+      "html": "<form class=\"ds-search\" role=\"search\"><svg viewBox=\"0 0 24 24\" width=\"28\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"10\" r=\"7\" stroke-width=\"2.6\"/><path stroke-width=\"2.6\" d=\"M15.5 15.5 l6 6\"/></svg><input type=\"search\" aria-label=\"Search\" placeholder=\"void highlord\"></form>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 12px; padding-left: 16px; border: var(--rule) solid var(--ink); border-radius: 14px; background: var(--paper); color: var(--ink); } .ds-search svg { flex: none; } .ds-search:focus-within { outline: 4px solid var(--ink); outline-offset: 2px; } .ds-search input { width: 100%; min-width: 0; height: 62px; border: 0; outline: 0; background: none; color: inherit; font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-weight: 700; font-size: 1.375rem; } .ds-search input::placeholder { color: var(--hint); opacity: 1; } .ds-search input::-webkit-search-cancel-button { appearance: none; width: 44px; height: 44px; margin-right: 8px; background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M14 14l16 16M30 14l-16 16'/%3E%3C/svg%3E\"); cursor: pointer; }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "The wide header's links; the current page is filled.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\">Features</a><a href=\"#\" aria-current=\"page\">Tutorials</a><a href=\"#\">Docs</a></nav>",
+      "css": ".ds-nav { display: flex; height: 72px; border-bottom: var(--rule) solid var(--ink); background: var(--paper); font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-weight: 700; font-size: 1.0625rem; } .ds-nav a { display: flex; align-items: center; padding: 0 16px; color: var(--ink); text-decoration: none; } .ds-nav a:hover { background: var(--pale); } .ds-nav a[aria-current] { background: var(--ink); color: #fff; } .ds-nav a:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Demo window",
+      "kind": "card",
+      "refersTo": "demo-window",
+      "description": "A small working copy of one of Turu's windows.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-demo-bar\"><b>Daily Tracker</b><small>Example</small></div><ul><li><span>Sparrow's Blood</span><em>Left</em></li><li><span>Shadow Shield</span><em>Left</em></li></ul><button>Queue remaining</button></div>",
+      "css": ".ds-demo { overflow: hidden; border: 4px solid var(--ink); border-radius: 14px; background: var(--paper); color: var(--ink); font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-size: 1.0625rem; line-height: 1.25; } .ds-demo-bar { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 16px; border-bottom: 4px solid var(--ink); } .ds-demo-bar b { font-size: 1.1875rem; } .ds-demo-bar small { font-size: 0.9375rem; } .ds-demo ul { list-style: none; margin: 0; padding: 0; } .ds-demo li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; font-weight: 700; } .ds-demo li + li { border-top: 2px solid var(--pale); } .ds-demo em { font-style: normal; } .ds-demo button { display: block; width: 100%; min-height: 52px; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 700; font-size: 1.125rem; cursor: pointer; } .ds-demo button:hover { background: var(--ink-over); } .ds-demo button:focus-visible { outline: 4px solid #fff; outline-offset: -7px; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "risk-notice",
+      "description": "The ban warning.",
+      "html": "<div class=\"ds-risk\"><svg viewBox=\"0 0 88 88\" width=\"52\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"5.5\" fill=\"var(--ground, #fff)\" d=\"M44 10 L82 76 H6Z\"/><path stroke-width=\"6.5\" d=\"M44 34 V53\"/><circle cx=\"44\" cy=\"65\" r=\"4.2\" fill=\"currentColor\" stroke=\"none\"/></svg><div><p class=\"ds-risk-t\">Bots get accounts banned</p><p>Use an account you can afford to lose.</p></div></div>",
+      "css": ".ds-risk { --ground: var(--paper); display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; padding: 18px; border: var(--rule) solid var(--ink); border-radius: 14px; background: var(--paper); color: var(--text); font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; font-weight: 500; font-size: 1.0625rem; line-height: 1.4; } .ds-risk svg { color: var(--ink); } .ds-risk p { margin: 0; } .ds-risk .ds-risk-t { margin-bottom: 4px; color: var(--ink); font-weight: 700; font-size: 1.375rem; line-height: 1.1; letter-spacing: -0.02em; }"
+    },
+    {
+      "name": "Checklist step",
+      "kind": "custom",
+      "refersTo": "tick-box",
+      "description": "A tutorial step with its box to tick; the current step stands on pale.",
+      "html": "<label class=\"ds-step\"><input type=\"checkbox\"><span class=\"ds-mark\"><svg viewBox=\"0 0 40 40\" width=\"32\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"5\" d=\"M4 21 l9 10 l18 -21\"/></svg></span><b>Download Turu</b></label>",
+      "css": ".ds-step { position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 14px; min-height: 76px; padding: 14px var(--edge); border-bottom: var(--rule) solid var(--ink); background: var(--pale); color: var(--ink); cursor: pointer; font-family: \"Familjen Grotesk Variable\", \"Trebuchet MS\", sans-serif; } .ds-step b { font-weight: 700; font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); line-height: 1; letter-spacing: -0.03em; } .ds-step input { position: absolute; width: 44px; height: 44px; opacity: 0; } .ds-mark { display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; border: 5px solid var(--ink); border-radius: 10px; background: var(--paper); color: #fff; transition: background-color 0.15s; } .ds-mark path { stroke-dasharray: 46; stroke-dashoffset: 46; transition: stroke-dashoffset 0.3s var(--ease); } .ds-step:hover input:not(:checked) + .ds-mark { background: var(--wash); } .ds-step input:checked + .ds-mark { background: var(--ink); } .ds-step input:checked + .ds-mark path { stroke-dashoffset: 0; } .ds-step input:focus-visible + .ds-mark { outline: 4px solid var(--ink); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instruction Sheet",
+    "overview": "The site looks like the folded sheet that comes in the box: one violet ink on white paper, thick rules that divide the sheet into cells, and plain line drawings that show what to do. Headings are large, bold and tight. Sentences are short.\n\nEverything is flat and printed. A cell is separated from the next by a rule or by a change of ground, never by a floating card. Orange is the one other ink, and it shows where to press.\n\nMotion is small and says something: an arrow moves toward its page, a tick draws itself, the ground changes as a step is done.",
+    "keyCharacteristics": [
+      "One violet, its two tints and white; orange for the press.",
+      "Full-bleed cells divided by 5 to 6px rules.",
+      "One typeface, 700 and tight for headings.",
+      "Drawings from one round-capped pen, which take the colour and ground they stand on.",
+      "No shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Press Rule",
+        "body": "An orange fill means \"press this\", on a real button or on the button in a drawing. Other actions are violet or outlined.",
+        "section": "colors"
+      },
+      {
+        "name": "The Large White Rule",
+        "body": "White on orange is 3.3:1, so text there is at least 1.1875rem at weight 700.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ground Rule",
+        "body": "A part that changes its background also sets `--ground` to the same colour. Drawings fill their shapes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All text is in sentence case, buttons and navigation included. Nothing is set in capitals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Languages Rule",
+        "body": "Every heading must hold in English and Indonesian. Where the longer Indonesian breaks the layout, give `:lang(id)` its own size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule, Not Shadow Rule",
+        "body": "If two things need separating, draw a rule or change the ground.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** divide a page with full-width rules and grounds.",
+      "**Do** show how something works with a drawing or a working demo window.",
+      "**Do** keep one main orange button in a group.",
+      "**Do** set `--ground` with every new background, and check drawings on paper, pale and violet.",
+      "**Do** keep controls at least 44px high on touch screens.",
+      "**Do** keep the ink violet focus ring, and make it white on violet."
+    ],
+    "donts": [
+      "**Don't** add shadows.",
+      "**Don't** add another hue, black or grey.",
+      "**Don't** set small or regular-weight text on orange.",
+      "**Don't** put a section's content in floating cards; give it a cell.",
+      "**Don't** use an icon set beside the drawings.",
+      "**Don't** use screenshots of accounts or AdventureQuest Worlds art."
+    ]
+  }
+}

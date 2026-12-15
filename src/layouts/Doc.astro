@@ -1,0 +1,383 @@
+---
+import "@/styles/prose.css";
+import { render } from "astro:content";
+import Art from "@/components/Art.astro";
+import Curl from "@/components/Curl.astro";
+import DemoLoader from "@/components/DemoLoader.astro";
+import DemoNote from "@/components/DemoNote.astro";
+import DemoSearch from "@/components/DemoSearch.astro";
+import DemoDaily from "@/components/DemoDaily.astro";
+import DemoMonitor from "@/components/DemoMonitor.astro";
+import DemoQueue from "@/components/DemoQueue.astro";
+import Get from "@/components/Get.astro";
+import Os from "@/components/Os.astro";
+import Pages from "@/components/Pages.astro";
+import Risk from "@/components/Risk.astro";
+import Step from "@/components/Step.astro";
+import Steps from "@/components/Steps.astro";
+import { link, ui, type Lang } from "@/i18n";
+import type { Page } from "@/lib/docs";
+import type { ArtName } from "@/lib/draw";
+import { SITE_REPO } from "@/lib/site";
+import Base from "./Base.astro";
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  pages: Page[];
+  previous?: Page;
+  next?: Page;
+  translated: boolean;
+}
+const { lang, page, pages, previous, next, translated } = Astro.props;
+const t = ui[lang].docs;
+const { data, body, filePath } = page.entry;
+const { Content, headings } = await render(page.entry);
+const contents = headings.filter((h) => h.depth === 2);
+const steps = body?.match(/<Step\b/g)?.length ?? 0;
+const other = page.written !== lang;
+const name = (p: Page) => p.entry.data.short ?? p.entry.data.title;
+const components = {
+  Art,
+  Curl,
+  DemoDaily,
+  DemoLoader,
+  DemoMonitor,
+  DemoNote,
+  DemoQueue,
+  DemoSearch,
+  Get,
+  Os,
+  Step,
+};
+---
+
+<Base
+  lang={lang}
+  path={page.path}
+  title={data.title}
+  description={data.description}
+  translated={translated || page.written === lang}
+  section={page.group === "tutorials" ? "tutorials" : "docs"}
+>
+  <div class="doc">
+    <aside class="rail" data-pagefind-ignore>
+      <a class="find" href={link(lang, "/docs/")}>
+        <Art name="search" />
+        {ui[lang].nav.search}
+      </a>
+      <Pages lang={lang} pages={pages} path={page.path} />
+    </aside>
+    <details class="fold" data-pagefind-ignore>
+      <summary>
+        <span>{t.all}</span>
+        <Art name="fold" />
+      </summary>
+      <Pages lang={lang} pages={pages} path={page.path} />
+    </details>
+    <article class:list={{ plain: !steps }} data-pagefind-body lang={page.written}>
+      <header class="pale">
+        <div>
+          <h1>{data.title}</h1>
+          <p>{data.description}</p>
+        </div>
+        <Art name={data.art as ArtName} />
+      </header>
+      {other && (
+        <p class="english" lang={lang} data-pagefind-ignore>
+          {t.english}
+        </p>
+      )}
+      {data.risk && (
+        <div class="warn" data-pagefind-ignore>
+          <Risk lang={lang} />
+        </div>
+      )}
+      {steps ? (
+        <Steps lang={lang} id={page.slug} total={steps}>
+          <Content components={components} lang={lang} />
+        </Steps>
+      ) : (
+        <div class="read">
+          <div class="prose">
+            <Content components={components} lang={lang} />
+          </div>
+          {contents.length > 2 && (
+            <nav class="contents" aria-label={t.onPage} data-pagefind-ignore>
+              <p>{t.onPage}</p>
+              <ul>
+                {contents.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      )}
+      <nav class="turn" aria-label={t.all} lang={lang} data-pagefind-ignore>
+        {previous && (
+          <a rel="prev" href={link(lang, previous.path)}>
+            <Art name="back" />
+            <span>
+              <small>{t.previous}</small>
+              <b>{name(previous)}</b>
+            </span>
+          </a>
+        )}
+        {next && (
+          <a rel="next" href={link(lang, next.path)}>
+            <span>
+              <small>{t.next}</small>
+              <b>{name(next)}</b>
+            </span>
+            <Art name="arrow" />
+          </a>
+        )}
+      </nav>
+      <p class="edit" lang={lang} data-pagefind-ignore>
+        <a href={`${SITE_REPO}/edit/main/${filePath}`}>{t.edit}</a>
+      </p>
+    </article>
+  </div>
+</Base>
+
+<template id="copy" data-copy={t.copy} data-copied={t.copied}></template>
+<script>
+  const words = document.querySelector<HTMLElement>("#copy")!.dataset;
+  for (const pre of document.querySelectorAll<HTMLElement>(".prose pre")) {
+    const wrap = document.createElement("div");
+    wrap.className = "code";
+    pre.replaceWith(wrap);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = words.copy!;
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(pre.textContent!.trimEnd());
+      button.textContent = words.copied!;
+      setTimeout(() => (button.textContent = words.copy!), 1600);
+    });
+    wrap.append(pre, button);
+  }
+  // On a low screen the list of pages scrolls: start where this page is.
+  const rail = document.querySelector<HTMLElement>(".rail");
+  const here = rail?.querySelector<HTMLElement>("[aria-current]");
+  if (rail && here)
+    rail.scrollTop += here.getBoundingClientRect().bottom - rail.getBoundingClientRect().bottom + 24;
+
+  for (const table of document.querySelectorAll(".prose table")) {
+    const wrap = document.createElement("div");
+    wrap.className = "table";
+    table.replaceWith(wrap);
+    wrap.append(table);
+  }
+</script>
+
+<style>
+  .rail {
+    display: none;
+  }
+  .fold {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+  .fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 var(--edge);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .fold summary :global(svg) {
+    width: 26px;
+    transition: rotate 0.25s var(--ease);
+  }
+  .fold[open] summary :global(svg) {
+    rotate: 180deg;
+  }
+  .fold > :global(.pages) {
+    padding: 8px calc(var(--edge) - 12px) 22px;
+  }
+  article > header {
+    display: grid;
+    gap: 8px;
+    padding: 22px var(--edge) 24px;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem);
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+  }
+  header p {
+    max-width: 46ch;
+    margin-top: 12px;
+    color: var(--text);
+    font-size: 1.1875rem;
+    line-height: 1.4;
+  }
+  header > :global(svg) {
+    --pen: 1.5;
+    width: min(58%, 240px);
+    justify-self: end;
+  }
+  .english {
+    padding: 14px var(--edge);
+    border-bottom: var(--rule) solid var(--ink);
+    font-weight: 700;
+  }
+  .warn {
+    padding: 18px var(--edge);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+  .warn :global(.risk) {
+    padding: 0;
+    border: 0;
+  }
+  .read {
+    display: grid;
+    padding: 30px var(--edge) 44px;
+  }
+  .prose {
+    min-width: 0;
+  }
+  .contents {
+    display: none;
+  }
+  .turn {
+    display: grid;
+    border-top: var(--rule) solid var(--ink);
+  }
+  .turn a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 84px;
+    padding: 14px var(--edge);
+    text-decoration: none;
+  }
+  .turn a[rel="prev"] {
+    justify-content: flex-start;
+  }
+  .turn a + a {
+    border-top: var(--rule) solid var(--ink);
+  }
+  .turn a:hover {
+    background: var(--pale);
+  }
+  .turn :global(svg) {
+    flex: none;
+    width: 34px;
+  }
+  .turn small {
+    display: block;
+    font-size: 1rem;
+  }
+  .turn b {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .edit {
+    padding: 14px var(--edge);
+    border-top: var(--rule) solid var(--ink);
+  }
+  .edit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .doc {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+    .fold {
+      display: none;
+    }
+    .rail {
+      display: block;
+      position: sticky;
+      top: var(--head);
+      align-self: start;
+      overflow-y: auto;
+      height: calc(100svh - var(--head));
+      padding: 20px 22px 20px calc(var(--edge) - 12px);
+    }
+    .find {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      margin: 0 0 16px 12px;
+      padding: 0 14px;
+      border: 4px solid var(--ink);
+      border-radius: var(--radius);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .find:hover {
+      background: var(--pale);
+    }
+    .find :global(svg) {
+      width: 22px;
+    }
+    article {
+      min-width: 0;
+      border-left: var(--rule) solid var(--ink);
+    }
+    article > header {
+      grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+      align-items: end;
+      gap: 32px;
+      padding-block: 36px 32px;
+    }
+    header > :global(svg) {
+      --pen: 1;
+      width: 100%;
+    }
+    .read {
+      padding-block: 44px 64px;
+    }
+    .turn {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+    .turn a + a {
+      border-top: 0;
+      border-left: var(--rule) solid var(--ink);
+    }
+  }
+  @media (min-width: 1240px) {
+    .read {
+      grid-template-columns: minmax(0, 68ch) 220px;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .contents {
+      display: block;
+      position: sticky;
+      top: calc(var(--head) + 32px);
+      align-self: start;
+      line-height: 1.25;
+    }
+    .contents p {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.01em;
+    }
+    .contents a {
+      display: block;
+      padding: 8px 0;
+      text-decoration: none;
+    }
+    .contents a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+</style>

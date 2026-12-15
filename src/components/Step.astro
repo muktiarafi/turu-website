@@ -1,0 +1,103 @@
+---
+import Art from "./Art.astro";
+import type { ArtName } from "@/lib/draw";
+interface Props {
+  title: string;
+  art: ArtName;
+}
+const { title, art } = Astro.props;
+const id = `step-${title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "")}`;
+---
+
+<li>
+  <label>
+    <input class="box" type="checkbox" autocomplete="off" aria-labelledby={id} />
+    <span class="mark" aria-hidden="true">
+      <Art name="tick" />
+    </span>
+    <h2 id={id}>{title}</h2>
+    <Art name={art} class="icon" />
+  </label>
+  <div class="what prose">
+    <slot />
+  </div>
+</li>
+
+<style>
+  li {
+    --ground: var(--paper);
+    padding: 14px var(--edge) 24px;
+    border-bottom: var(--rule) solid var(--ink);
+    background: var(--ground);
+    transition: background-color 0.4s var(--ease);
+  }
+  li[data-now] {
+    --ground: var(--pale);
+  }
+  label {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 62px;
+    align-items: center;
+    gap: 14px;
+    min-height: 76px;
+    cursor: pointer;
+  }
+  .box {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 5px solid var(--ink);
+    border-radius: 10px;
+    background: var(--paper);
+    color: #fff;
+    transition: background-color 0.15s;
+  }
+  .mark :global(svg) {
+    width: 32px;
+  }
+  .mark :global(path) {
+    stroke-dasharray: 46;
+    stroke-dashoffset: 46;
+    transition: stroke-dashoffset 0.3s var(--ease);
+  }
+  .box:checked + .mark {
+    background: var(--ink);
+  }
+  .box:checked + .mark :global(path) {
+    stroke-dashoffset: 0;
+  }
+  label:hover .box:not(:checked) + .mark {
+    background: var(--pale);
+  }
+  li[data-now] label:hover .box:not(:checked) + .mark {
+    background: var(--wash);
+  }
+  .box:focus-visible + .mark {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    overflow-wrap: break-word;
+  }
+  .icon {
+    width: 62px;
+  }
+  @media (min-width: 900px) {
+    .what {
+      margin-left: 58px;
+    }
+  }
+</style>

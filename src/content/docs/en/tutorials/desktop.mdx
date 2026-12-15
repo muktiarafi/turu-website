@@ -1,0 +1,70 @@
+---
+title: Set up Turu on a PC
+short: Windows, macOS, Linux
+description: Six steps, from the download to a script that runs all night.
+order: 1
+art: desktop
+risk: true
+---
+
+<Step title="Download Turu" art="markLaptop">
+<Get lang={props.lang} for="match" pc />
+
+Another system? [All downloads](../../download/) are on one page.
+</Step>
+
+<Step title="Open it" art="markOpen">
+<Os lang={props.lang} on="windows" name="Windows">
+Unpack the zip into a folder you’ll keep, then open **turu.exe**. Turu updates itself in that folder.
+
+If Windows says it doesn’t know the app, choose **More info**, then **Run anyway**.
+</Os>
+<Os lang={props.lang} on="macos" name="macOS">
+Unpack the zip and move **Turu** to Applications. Open it once: macOS blocks it, because Turu isn’t registered with Apple. Go to **System Settings > Privacy & Security** and choose **Open Anyway**.
+
+Or remove the block in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Turu.app
+```
+</Os>
+<Os lang={props.lang} on="linux" name="Linux">
+Unpack it into a folder of its own and start it:
+
+```bash
+mkdir -p ~/turu
+tar -xzf turu-*-linux-x86_64.tar.gz -C ~/turu
+~/turu/turu
+```
+
+It needs ALSA, udev, OpenSSL 3, Fontconfig and FreeType. Most desktops have them.
+</Os>
+
+The first time, Turu asks whether it may send crash reports. Both answers are fine: [what’s in them](../../guides/privacy/).
+</Step>
+
+<Step title="Log in" art="markLogin">
+The game opens inside Turu. Log in with its own login screen, as you always do.
+
+With several accounts, save them in **Army > Accounts** instead. Turu then logs each one in for you, and keeps the passwords in your system’s keychain.
+</Step>
+
+<Step title="Find a script" art="markFind">
+Open **Scripts > Search Scripts** and type what you want, for example `gold`. Press **Load**: Turu downloads the script and everything it needs.
+
+<DemoSearch lang={props.lang} press="Load" />
+</Step>
+
+<Step title="Press Start" art="markStart">
+In **Scripts > Script Loader**, press **Start Script** (or F10). Some scripts ask for their options first. Choose, then save.
+
+**SCRIPT LOG** shows what the script is doing. **Pause** and **Stop** are beside the script’s name at the top right.
+
+<DemoLoader lang={props.lang} />
+</Step>
+
+<Step title="Get ready for the night" art="markLoop">
+- In **Options > Game**, pick a quiet **Relogin Server**, such as Yorumi. After the connection drops, Turu logs back in there, and a full server would keep it waiting.
+- Check that **Auto Relogin** is on there too. Many scripts turn it on themselves.
+- Let the screen turn off, but don’t let the computer go to sleep. When it sleeps, Turu does too.
+</Step>

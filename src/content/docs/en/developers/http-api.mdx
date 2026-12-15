@@ -1,0 +1,81 @@
+---
+title: HTTP API
+description: Control a running Turu from a program of your own.
+order: 2
+art: api
+---
+
+Start Turu with `--api`. It listens on `127.0.0.1:9091` unless you say otherwise, with or without a window.
+
+```bash
+turu --headless --user Questwalker --server Yorumi --api
+```
+
+Every request needs the token from `api-token` in the data folder, or the one you set in `TURU_API_TOKEN` (32 characters or more):
+
+```bash
+T="Authorization: Bearer $TURU_API_TOKEN"
+curl -H "$T" localhost:9091/status
+curl -H "$T" -X POST "localhost:9091/script/start?path=farm/GoldFarm"
+curl -H "$T" -X POST localhost:9091/script/stop
+```
+
+The API is plain HTTP. To reach it from another machine, use an SSH tunnel.
+
+## The routes you’ll use most
+
+| Route | What it does |
+|---|---|
+| `GET /status` | The character, the map, the script and the run’s counts |
+| `GET /log?since=0` | Log lines, and the number to ask from next |
+| `GET /events` | Server-sent events: log lines, deaths, quests, items, levels |
+| `POST /script/start?path=` | Starts a script that’s already downloaded |
+| `POST /script/stop`, `/pause`, `/resume` | Controls it |
+| `GET` or `POST /script/options` | The loaded script’s options |
+| `POST /login`, `/relogin`, `/logout` | With `?server=` for a server |
+| `POST /map/join?map=` | Also takes `cell` and `pad` |
+| `GET /inventory`, `/character`, `/quests` | What the character has and does |
+| `POST /scheduler/load`, `/scheduler/start` | Playlists |
+| `GET /tabs`, `/tabs/<n>/…` | With a window: the same routes for one tab |
+
+To download a script first, send JSON instead:
+
+```bash
+curl -H "$T" -X POST localhost:9091/script/start \
+  -d '{"path": "farm/GoldFarm", "download": true}'
+```
+
+## When it says no
+
+A failure is `{"error": "…", "code": "…"}`. Check `code`, not the sentence.
+
+| Status | Meaning |
+|---|---|
+| 409 | Refused right now, for example because a script is running |
+| 503 | The game isn’t running yet |
+| 504 | The game didn’t answer in time |
+
+## Follow a run without missing anything
+
+Starting a script answers with a `cursor`. Open the events from there, and you get everything the run did, even if it already ended:
+
+```bash
+c=$(curl -s -H "$T" -X POST "localhost:9091/script/start?path=farm/GoldFarm" | jq -r .cursor)
+curl -N -H "$T" "localhost:9091/events?since_log=$(jq -r .log <<<"$c")&since_news=$(jq -r .news <<<"$c")"
+```
+
+## Start flags
+
+| Flag | What it does |
+|---|---|
+| `--headless` | No window |
+| `--backend=protocol` | Headless Lite: the game’s protocol, without the game |
+| `--user`, `--server` | Logs in. The password goes in `TURU_PASSWORD` |
+| `--run-script`, `--load-script` | Starts a script after the login, or only loads it |
+| `--run-playlist`, `--load-playlist` | The same for a Scheduler file |
+| `--exit-on-script-stop` | Logs out and quits when the script ends |
+| `--api[=address]` | This API |
+| `--monitor[=address]` | Turu Monitor |
+| `--report-to <url>` | Reports to another machine’s monitor |
+
+The [headless reference](https://github.com/muktiarafi/turu/blob/main/docs/HEADLESS.md) has every route, variable and event.

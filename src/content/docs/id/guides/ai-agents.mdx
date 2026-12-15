@@ -1,0 +1,59 @@
+---
+title: Sambungkan agen AI
+short: Agen AI
+description: Biarkan Claude Code, Gemini CLI, atau klien MCP lain melihat karaktermu dan bermain lewat Turu.
+order: 7
+art: agent
+risk: true
+---
+
+Turu membawa program kecil, `turu-mcp`, yang dijalankan sendiri oleh agen AI. Letaknya di samping `turu` di dalam unduhan. Di macOS ada di `Turu.app/Contents/MacOS/`.
+
+## 1. Jalankan Turu dengan API menyala
+
+```bash
+turu --api=127.0.0.1:9091
+```
+
+Di **Options > Game**, pilih **Relogin Server** yang sepi, misalnya Yorumi. Agen tidak mau mulai kalau isinya masih Twilly, Artix, atau Alteon.
+
+## 2. Cari token untuk agen
+
+Turu membuat berkas bernama `agent-token` di folder datanya saat pertama kali:
+
+| Sistem | Folder data |
+|---|---|
+| Windows | `%APPDATA%\Turu` |
+| macOS | `~/Library/Application Support/Turu` |
+| Linux | `~/.local/share/Turu` |
+
+Di sana juga ada `api-token`. Yang itu boleh melakukan apa saja: jangan berikan ke agen.
+
+## 3. Tambahkan ke klienmu
+
+Untuk Claude Code di macOS:
+
+```bash
+claude mcp add turu \
+  --env TURU_AGENT_TOKEN="$(cat "$HOME/Library/Application Support/Turu/agent-token")" \
+  -- /Applications/Turu.app/Contents/MacOS/turu-mcp
+```
+
+Gemini CLI memakai perintah dan variabel yang sama lewat `agy mcp add`. Klien MCP lain cukup menjalankan `turu-mcp` lewat stdio dengan `TURU_AGENT_TOKEN` terisi.
+
+## Lalu minta saja
+
+- “Apa yang kurang untuk Void Highlord?”
+- “Naikkan rank Shaman sampai 10.”
+- “Kerjakan daily, lalu simpan yang tidak perlu ke bank.”
+
+Untuk target yang lama, agen memilih script, menjalankannya, dan mengikutinya. Ia juga bisa berpindah map, mengambil quest, bertarung, dan memakai bank sendiri.
+
+## Yang tidak bisa dilakukannya
+
+- Ia tidak pernah mengganggu kamu: selama script milikmu jalan, perubahan darinya ditolak.
+- Paling banyak 20 perubahan per menit, dan ada jeda antara pindah map.
+- Ia tidak bisa memakai Adventure Coins, menjual atau membuang item, ganti server, atau mengirim paket mentah, kecuali kamu mengizinkannya satu per satu di dua tempat. Setelah itu pun ia bertanya setiap kali.
+- Ia tidak membaca chat gim, kecuali kamu menyalakannya. Siapa pun di gim bisa menulis di sana, dan bisa mencoba membujuk agenmu.
+
+[Referensi MCP](https://github.com/muktiarafi/turu/blob/main/docs/MCP.md) (bahasa Inggris) memuat semua alat dan setelan untuk beberapa akun.

@@ -1,0 +1,106 @@
+---
+import Art from "@/components/Art.astro";
+import Downloads from "@/components/Downloads.astro";
+import Features from "@/components/Features.astro";
+import Get from "@/components/Get.astro";
+import Library from "@/components/Library.astro";
+import Risk from "@/components/Risk.astro";
+import Sheet from "@/components/Sheet.astro";
+import Base from "@/layouts/Base.astro";
+import { langPaths, ui, type Lang } from "@/i18n";
+import { release } from "@/lib/site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const [before, after] = t.home.get.version("|", t.date(release.date)).split("|");
+---
+
+<Base lang={lang} path="/" title={t.home.title} description={t.home.description}>
+  <Sheet lang={lang} />
+  <Library lang={lang} />
+  <Features lang={lang} />
+  <section class="take pale" id="get" data-no-bar>
+    <div class="say">
+      <h2>{t.home.get.title}</h2>
+      <p>
+        {before}
+        <span data-version>{release.version}</span>
+        {after}
+      </p>
+      <a class="go-on" href={release.page}>
+        {t.home.get.notes}
+        <Art name="out" />
+      </a>
+      <Risk lang={lang} />
+    </div>
+    <Downloads lang={lang} />
+  </section>
+  <div class="pinned" data-pagefind-ignore>
+    <Get lang={lang} for="match" />
+  </div>
+</Base>
+
+<script>
+  // On a phone the download button stays at the thumb, but not over a place that has its own.
+  const bar = document.querySelector(".pinned")!;
+  const seen = new Set<Element>();
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    bar.toggleAttribute("data-on", seen.size === 0);
+  });
+  for (const el of document.querySelectorAll("[data-no-bar], .night, .foot")) watch.observe(el);
+</script>
+
+<style>
+  .take {
+    display: grid;
+    gap: 14px;
+    padding: 44px var(--edge) 34px;
+    border-top: var(--rule) solid var(--ink);
+  }
+  h2 {
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  }
+  .say > p {
+    margin-top: 14px;
+    color: var(--text);
+  }
+  .say :global(.risk) {
+    margin-top: 14px;
+  }
+  .pinned {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    padding: 10px var(--edge) calc(10px + env(safe-area-inset-bottom));
+    border-top: var(--rule) solid var(--ink);
+    background: var(--paper);
+    translate: 0 110%;
+    visibility: hidden;
+    transition:
+      translate 0.3s var(--ease),
+      visibility 0s 0.3s;
+  }
+  .pinned[data-on] {
+    translate: 0;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .pinned :global(.get) {
+    min-height: 54px;
+  }
+  @media (min-width: 900px) {
+    .take {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 72px;
+      padding-block: 80px;
+    }
+    .say :global(.risk) {
+      margin-top: 40px;
+    }
+    .pinned {
+      display: none;
+    }
+  }
+</style>

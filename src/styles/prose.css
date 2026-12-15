@@ -1,0 +1,160 @@
+/** Running text: guides, and the inside of a tutorial's steps. */
+.prose {
+  max-width: 68ch;
+  color: var(--text);
+  font-weight: 450;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.prose > * + * {
+  margin-top: 1em;
+}
+.prose :is(h2, h3) {
+  color: var(--ink);
+}
+.prose > h2 {
+  margin-top: 1.9em;
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+}
+.prose > h3 {
+  margin-top: 1.7em;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.prose > :is(h2, h3) + * {
+  margin-top: 0.6em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.prose a:not(.get, .go-on) {
+  color: var(--ink);
+  font-weight: 700;
+}
+.prose > ul > li,
+.prose > ol > li {
+  position: relative;
+  padding-left: 1.6em;
+}
+.prose li + li {
+  margin-top: 0.5em;
+}
+.prose > ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.15em;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 0.16em;
+  background: var(--ink);
+}
+.prose > ol {
+  counter-reset: item;
+}
+.prose > ol > li {
+  counter-increment: item;
+}
+.prose > ol > li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--wash);
+  color: var(--ink);
+  font:
+    500 0.9em/1.3 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.prose .code {
+  position: relative;
+  max-width: none;
+}
+.prose pre {
+  --astro-code-foreground: #21165f;
+  --astro-code-background: transparent;
+  --astro-code-token-constant: #4a31e0;
+  --astro-code-token-string: #a3310f;
+  --astro-code-token-string-expression: #a3310f;
+  --astro-code-token-comment: #655b94;
+  --astro-code-token-keyword: #4a31e0;
+  --astro-code-token-parameter: #21165f;
+  --astro-code-token-function: #2c1bab;
+  --astro-code-token-punctuation: #54498c;
+  --astro-code-token-link: #4a31e0;
+  overflow-x: auto;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--wash) !important;
+  font:
+    500 0.875rem/1.6 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  tab-size: 4;
+}
+.prose .code button {
+  display: block;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.prose td {
+  overflow-wrap: anywhere;
+}
+.prose .table {
+  min-width: 0;
+  overflow-x: auto;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.prose th {
+  padding: 8px 14px 8px 0;
+  border-bottom: 4px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+}
+.prose td {
+  min-width: 8em;
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--pale);
+  vertical-align: top;
+}
+.prose blockquote {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--wash);
+}
+/* On the step you're on, the ground is already violet. */
+li[data-now] .prose > :is(pre, .code) {
+  --wash: var(--paper);
+}

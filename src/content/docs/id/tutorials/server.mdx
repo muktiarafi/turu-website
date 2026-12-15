@@ -1,0 +1,111 @@
+---
+title: Pasang Turu di server
+short: Server
+description: Tanpa layar, tanpa kartu grafis. Turu masuk, menjalankan script, dan kamu memantaunya dari browser.
+order: 4
+art: server
+risk: true
+---
+
+<Step title="Taruh Turu di server" art="markTerminal">
+Kamu butuh server Linux 64-bit (x86_64). Di Debian atau Ubuntu:
+
+<Curl of="linux" />
+
+```bash
+sudo mkdir -p /opt/turu
+sudo tar -xzf turu-*-linux-x86_64.tar.gz -C /opt/turu
+sudo apt install libasound2 libudev1 libssl3 libfontconfig1 libfreetype6
+```
+
+Di Ubuntu 24.04, pustaka pertama bernama `libasound2t64`. Lalu pastikan tidak ada yang kurang. Perintah ini seharusnya tidak menampilkan apa-apa:
+
+```bash
+ldd /opt/turu/turu | grep "not found"
+```
+</Step>
+
+<Step title="Jalankan script sekali" art="markStart">
+Taruh kata sandi di variabel, jangan di perintahnya: pengguna lain di server bisa membaca perintah.
+
+```bash
+read -rs TURU_PASSWORD && export TURU_PASSWORD
+/opt/turu/turu --headless --backend=protocol \
+  --user Questwalker --server Yorumi --run-script farm/GoldFarm
+```
+
+Turu masuk, mengunduh script, lalu menjalankannya. Ctrl+C menghentikan script, logout, dan keluar.
+
+`--backend=protocol` adalah **Headless Lite**: ia berbicara langsung dengan server gim tanpa menjalankan gimnya. Kalau script macet di sebuah map, hapus flag itu. Turu lalu menjalankan gim utuh tanpa menggambarnya, dan butuh lebih banyak memori.
+
+`--server` juga menentukan ke mana Turu masuk lagi setelah koneksi putus, jadi pilih yang sepi.
+</Step>
+
+<Step title="Pantau dari browser" art="markWatch">
+Tambahkan `--monitor=127.0.0.1:9021` ke perintahnya. Di komputermu sendiri, buka tunnel:
+
+```bash
+ssh -L 9021:127.0.0.1:9021 kamu@server
+```
+
+Lalu buka `http://localhost:9021`. [Turu Monitor](../../guides/turu-monitor/) menunjukkan bot sedang apa, log-nya, dan tombol Stop.
+</Step>
+
+<Step title="Buat tetap menyala" art="markLoop">
+Sebuah service menyalakan Turu bersama server, dan menyalakannya lagi setelah crash. Buat pengguna untuknya:
+
+```bash
+sudo useradd -r -m -d /var/lib/turu turu
+sudo mkdir -p /etc/turu
+sudo install -m 600 /dev/null /etc/turu/main.env
+```
+
+Simpan ini sebagai `/etc/systemd/system/turu@.service`:
+
+```ini
+[Unit]
+Description=Turu (%i)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=turu
+EnvironmentFile=/etc/turu/%i.env
+StateDirectory=turu
+Environment=TURU_DATA_DIR=/var/lib/turu
+ExecStart=/opt/turu/turu --headless --backend=protocol \
+    --user ${TURU_USER} --server ${TURU_SERVER} \
+    --run-script ${TURU_SCRIPT} $TURU_ARGS
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Lalu ini di `/etc/turu/main.env`, dengan isianmu sendiri:
+
+```bash
+TURU_USER=Questwalker
+TURU_PASSWORD=kata sandimu
+TURU_SERVER=Yorumi
+TURU_SCRIPT=farm/GoldFarm
+TURU_ARGS=--monitor=127.0.0.1:9021
+```
+</Step>
+
+<Step title="Nyalakan, lalu logout" art="markBattery">
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now turu@main
+journalctl -u turu@main -f
+```
+
+Perintah terakhir mengikuti log. Ctrl+C menutup log, bukan bot-nya.
+
+Untuk akun kedua, buat berkas `.env` lain, misalnya `alt.env`, lalu nyalakan `turu@alt`. Supaya keduanya terlihat di satu halaman, biarkan ia melapor ke yang pertama:
+
+```bash
+TURU_ARGS=--report-to http://127.0.0.1:9021
+```
+</Step>

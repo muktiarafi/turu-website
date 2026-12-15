@@ -1,0 +1,58 @@
+---
+title: Docker
+description: Jalankan Turu di dalam container, satu untuk tiap akun.
+order: 8
+art: lite
+risk: true
+---
+
+Belum ada image siap pakai: kamu membuatnya dari kode sumber. Kamu butuh Git dan Docker dengan Compose.
+
+```bash
+git clone https://github.com/muktiarafi/turu.git
+cd turu
+git submodule update --init ruffle
+cp docker/turu.env.example docker/main.env
+```
+
+Isi `docker/main.env`: akun, kata sandinya, server yang sepi, dan script-nya. Lalu:
+
+```bash
+docker compose up -d --build
+docker compose logs -f main
+```
+
+Build pertama agak lama. Berikutnya lebih cepat.
+
+## Image yang kecil
+
+Untuk membuat Headless Lite saja, tanpa pemutar Flash:
+
+```bash
+docker build --target protocol -t turu-headless .
+```
+
+Pustaka yang dibutuhkan jauh lebih sedikit. Kalau script macet di sebuah map, pakai image lengkapnya.
+
+## Buka monitornya
+
+Isi `TURU_MONITOR` di berkas env, lalu ambil kuncinya:
+
+```bash
+docker compose exec main cat /data/monitor-key
+```
+
+Buka `http://localhost:9021/#key=` dengan kunci itu setelah tanda `=`. Compose hanya membuka port di mesin itu sendiri.
+
+## Tambah akun
+
+Tambahkan satu service untuk tiap akun di `compose.yaml`. Contohnya sudah ada di berkas itu, dalam bentuk komentar. Beri masing-masing berkas env dan port sendiri, dan simpan semuanya di volume `turu-data`: dari situlah Butler dan monitor menemukan mereka.
+
+## Perbarui
+
+Ambil kode terbaru, lalu build lagi:
+
+```bash
+git pull && git submodule update --init ruffle
+docker compose up -d --build
+```

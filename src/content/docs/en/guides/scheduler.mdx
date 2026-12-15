@@ -1,0 +1,35 @@
+---
+title: Scheduler
+description: Put scripts in a row. When one ends, the next one starts.
+order: 2
+art: scheduler
+---
+
+Open **Scripts > Scheduler**, press **+ Add scripts** and choose **Queue** beside each script you want. Press **Start queue**, and go to bed.
+
+<DemoQueue lang={props.lang} />
+
+## Put the long one last
+
+The next script starts when the one before it *ends*. Scripts that farm until they have enough end by themselves. A script without a goal, such as one that farms gold until you stop it, never lets the next one start. Put it last.
+
+Change the order with **Move up** and **Move down** in a script’s menu (⋮).
+
+## Options for each entry
+
+Each entry has options of its own: the same script can be in the row twice, for two different items. Open **Script options** in the entry’s menu. The Scheduler doesn’t stop to ask for options later, so set them now.
+
+## What happens when something goes wrong
+
+| State | What it means |
+|---|---|
+| Completed | The script ended. You pressing **Stop Script** counts too: the next one starts. |
+| Failed | The script couldn’t start. The next one starts. |
+| File Not Found | The script isn’t on this device. Download it in Search Scripts. |
+| Disconnected | The connection dropped. The Scheduler waits for the login, then goes on with the same script. |
+
+To stop the whole row, press **Stop queue**.
+
+## Keep a row for tomorrow
+
+**Save** keeps the row in a file, and **Load** brings it back. Playlists from VibeSkua load too. A server can run the same file: see `--run-playlist` in [Set up a server](../../tutorials/server/) and on the [HTTP API](../../developers/http-api/#start-flags) page.

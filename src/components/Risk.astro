@@ -1,0 +1,42 @@
+---
+import Art from "./Art.astro";
+import { ui, type Lang } from "@/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].risk;
+---
+
+<aside class="risk" id="risk">
+  <Art name="warn" />
+  <div>
+    <p class="t">{t.title}</p>
+    <p>{t.body}</p>
+  </div>
+</aside>
+
+<style>
+  .risk {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 18px;
+    border: var(--rule) solid var(--ink);
+    border-radius: 14px;
+    background: var(--paper);
+    --ground: var(--paper);
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .risk > :global(svg) {
+    color: var(--ink);
+    width: 52px;
+  }
+  .t {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+</style>

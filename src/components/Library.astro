@@ -1,0 +1,255 @@
+---
+import Art from "./Art.astro";
+import { asset, link, ui, type Lang } from "@/i18n";
+import { scripts, SCRIPTS_REPO } from "@/lib/site";
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].home.library;
+const n = ui[lang].number;
+const first = [
+  "nation/materials/0MaxBags",
+  "farm/GoldFarm",
+  "farm/Leveling",
+  "dailies/0AllDailies",
+  "dailies/LordOfOrder",
+  "farm/rep/1GetAllRanks",
+].filter((path) => scripts.includes(path));
+const name = (path: string) => path.split("/").pop()!;
+const folder = (path: string) => path.split("/").slice(0, -1).join(" / ");
+const code = (path: string) =>
+  `${SCRIPTS_REPO}/blob/main/${path.split("/").map(encodeURIComponent).join("/")}.ts`;
+---
+
+<section class="library">
+  <div class="say">
+    <h2>{t.title(n(scripts.length))}</h2>
+    <p>{t.text}</p>
+    <a class="go-on" href={link(lang, "/guides/scripts/")}>
+      {t.more}
+      <Art name="arrow" />
+    </a>
+  </div>
+  <div class="try" data-list={asset("/scripts.json")} data-code={SCRIPTS_REPO}>
+    <form role="search" hidden>
+      <label class="visually-hidden" for="script">
+        {t.label}
+      </label>
+      <Art name="search" />
+      <input
+        id="script"
+        type="search"
+        placeholder={t.placeholder}
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="search"
+      />
+    </form>
+    <p class="count" role="status"></p>
+    <ul>
+      {first.map((path) => (
+        <li>
+          <a href={code(path)}>
+            <b>{name(path)}</b>
+            <span>{folder(path)}</span>
+            <Art name="out" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <template
+    id="found"
+    set:html={JSON.stringify({
+      found: t.found("{n}", "{all}"),
+      none: t.none,
+      failed: t.failed,
+      locale: lang,
+    })}
+  />
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>(".try")!;
+  const form = box.querySelector("form")!;
+  const input = box.querySelector("input")!;
+  const count = box.querySelector(".count")!;
+  const list = box.querySelector("ul")!;
+  const start = [...list.children];
+  const row = start[0] as HTMLElement;
+  const words = JSON.parse(document.querySelector("#found")!.innerHTML) as Record<
+    "found" | "none" | "failed" | "locale",
+    string
+  >;
+  const digits = new Intl.NumberFormat(words.locale);
+  let all: Promise<{ path: string; plain: string }[]> | undefined;
+
+  // "void highlord" finds VoidHighlord: case, spaces and signs don't count.
+  const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9/]/g, "");
+
+  const load = () =>
+    (all ??= fetch(box.dataset.list!)
+      .then((answer) => (answer.ok ? answer.json() : Promise.reject(answer.status)))
+      .then((paths: string[]) => paths.map((path) => ({ path, plain: plain(path) })))
+      .catch((error) => {
+        all = undefined;
+        throw error;
+      }));
+
+  function draw(path: string) {
+    const li = row.cloneNode(true) as HTMLElement;
+    const parts = path.split("/");
+    li.querySelector("a")!.href =
+      `${box.dataset.code}/blob/main/${parts.map(encodeURIComponent).join("/")}.ts`;
+    // A long name breaks where a word starts, not in the middle of one.
+    const words = parts.pop()!.split(/(?<=[a-z0-9])(?=[A-Z])/);
+    li.querySelector("b")!.replaceChildren(
+      ...words.flatMap((w, i) => (i ? [document.createElement("wbr"), w] : [w])),
+    );
+    li.querySelector("span")!.textContent = parts.join(" / ");
+    return li;
+  }
+
+  async function search() {
+    const asked = input.value.trim();
+    if (!asked) {
+      count.textContent = "";
+      list.replaceChildren(...start);
+      return;
+    }
+    try {
+      const scripts = await load();
+      if (input.value.trim() !== asked) return;
+      const whole = plain(asked);
+      const each = asked.split(/\s+/).map(plain).filter(Boolean);
+      const hits = scripts.filter((s) => s.plain.includes(whole) || each.every((w) => s.plain.includes(w)));
+      // The name itself comes first, then one that starts with it, then one that contains it.
+      // Main scripts have a digit in front of theirs (0VoidHighlord).
+      const rank = (s: { plain: string }) => {
+        const name = s.plain.split("/").pop()!;
+        if (name.replace(/^\d/, "") === whole || name === whole) return 0;
+        return name.startsWith(whole) ? 1 : name.includes(whole) ? 2 : 3;
+      };
+      hits.sort((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path));
+      count.textContent = hits.length
+        ? words.found
+            .replace("{n}", digits.format(hits.length))
+            .replace("{all}", digits.format(scripts.length))
+        : words.none;
+      list.replaceChildren(...hits.slice(0, 6).map((s) => draw(s.path)));
+    } catch {
+      count.textContent = words.failed;
+    }
+  }
+
+  form.hidden = false;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    input.blur();
+  });
+  input.addEventListener("focus", () => load().catch(() => {}), { once: true });
+  input.addEventListener("input", search);
+  // The browser keeps what was typed on a reload.
+  if (input.value) search();
+</script>
+
+<style>
+  .library {
+    display: grid;
+    gap: 22px;
+    padding: 48px var(--edge) 44px;
+  }
+  h2 {
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  }
+  .say p {
+    max-width: 44ch;
+    margin: 16px 0 6px;
+    color: var(--text);
+    font-size: 1.1875rem;
+    line-height: 1.4;
+  }
+  .try {
+    min-width: 0;
+  }
+  form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 16px;
+    border: var(--rule) solid var(--ink);
+    border-radius: 14px;
+  }
+  form:focus-within {
+    outline: 4px solid var(--ink);
+    outline-offset: 2px;
+  }
+  form :global(svg) {
+    width: 28px;
+    flex: none;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    height: 62px;
+    border: 0;
+    outline: 0;
+    background: none;
+    font-weight: 700;
+    font-size: 1.375rem;
+  }
+  input::placeholder {
+    color: var(--hint);
+    opacity: 1;
+  }
+  .count {
+    min-height: 2.75em;
+    padding: 10px 2px 0;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  ul {
+    min-height: calc(6 * 60px);
+  }
+  li + li {
+    border-top: 3px solid var(--pale);
+  }
+  li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 20px;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding-inline: 2px;
+    text-decoration: none;
+  }
+  li b {
+    overflow-wrap: anywhere;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  li span {
+    max-width: 34vw;
+    text-align: right;
+    font-size: 0.9375rem;
+    line-height: 1.15;
+  }
+  li a:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+  @media (min-width: 900px) {
+    .library {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 72px;
+      padding-block: 88px;
+    }
+    h2 {
+      max-width: 9ch;
+    }
+    .count {
+      min-height: 2.5em;
+    }
+  }
+</style>

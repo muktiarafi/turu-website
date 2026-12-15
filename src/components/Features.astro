@@ -1,0 +1,116 @@
+---
+import Art from "./Art.astro";
+import DemoAgent from "./DemoAgent.astro";
+import DemoDaily from "./DemoDaily.astro";
+import DemoMonitor from "./DemoMonitor.astro";
+import { link, ui, type Lang } from "@/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].home.features;
+const cells = [
+  { key: "tabs", to: "/tutorials/android/" },
+  { key: "daily", to: "/guides/daily-tracker/" },
+  { key: "monitor", to: "/guides/turu-monitor/" },
+  { key: "army", to: "/guides/army-and-butler/" },
+  { key: "lite", to: "/tutorials/server/" },
+  { key: "agent", to: "/guides/ai-agents/" },
+] as const;
+---
+
+<section class="box" id="features" aria-labelledby="box">
+  <h2 id="box">{t.heading}</h2>
+  {cells.map(({ key, to }) => (
+    <article class:list={["cell", key, { daily: "pale", agent: "pale", lite: "violet" }[key as string]]}>
+      <div class="say">
+        <h3>{t[key].title}</h3>
+        <p>{t[key].text}</p>
+        <a class="go-on" href={link(lang, to)}>
+          {t[key].link}
+          <Art name="arrow" />
+        </a>
+      </div>
+      <div class="show">
+        {key === "daily" ? (
+          <DemoDaily lang={lang} />
+        ) : key === "monitor" ? (
+          <DemoMonitor lang={lang} />
+        ) : key === "agent" ? (
+          <DemoAgent lang={lang} />
+        ) : (
+          <Art name={key} />
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .box {
+    border-top: var(--rule) solid var(--ink);
+  }
+  h2 {
+    padding: 40px var(--edge) 26px;
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  }
+  .cell {
+    display: grid;
+    gap: 26px;
+    padding: 34px var(--edge) 38px;
+    border-top: var(--rule) solid var(--ink);
+  }
+  .violet {
+    border-color: var(--ink);
+  }
+  h3 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .say p {
+    max-width: 46ch;
+    margin: 12px 0 4px;
+    font-size: 1.125rem;
+    line-height: 1.42;
+  }
+  .cell:not(.violet) .say p {
+    color: var(--text);
+  }
+  .show {
+    min-width: 0;
+  }
+  .show > :global(svg) {
+    width: 100%;
+  }
+  @media (min-width: 900px) {
+    .box {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    h2 {
+      grid-column: 1/-1;
+      padding: 72px var(--edge) 34px;
+    }
+    .cell {
+      grid-column: span 7;
+      grid-template-rows: auto 1fr;
+      gap: 32px;
+      padding: 44px var(--edge) 48px;
+    }
+    .daily,
+    .monitor,
+    .agent {
+      grid-column: span 5;
+    }
+    .daily,
+    .army,
+    .agent {
+      border-left: var(--rule) solid var(--ink);
+    }
+    .show {
+      align-self: center;
+    }
+    .army .show {
+      align-self: start;
+    }
+    .lite .show > :global(svg) {
+      max-height: 300px;
+    }
+  }
+</style>

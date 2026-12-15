@@ -1,0 +1,35 @@
+---
+title: Scheduler
+description: Susun beberapa script berurutan. Satu selesai, berikutnya mulai.
+order: 2
+art: scheduler
+---
+
+Buka **Scripts > Scheduler**, tekan **+ Add scripts**, lalu pilih **Queue** di samping tiap script yang kamu mau. Tekan **Start queue**, lalu tidur.
+
+<DemoQueue lang={props.lang} />
+
+## Taruh yang panjang di akhir
+
+Script berikutnya mulai setelah yang sebelumnya *selesai*. Script yang farming sampai jumlahnya cukup akan selesai sendiri. Script tanpa target, misalnya yang mengumpulkan gold sampai kamu hentikan, tidak pernah memberi giliran. Taruh di urutan terakhir.
+
+Ubah urutannya dengan **Move up** dan **Move down** di menu tiap script (⋮).
+
+## Opsi untuk tiap giliran
+
+Tiap giliran punya opsinya sendiri: script yang sama bisa ada dua kali, untuk dua item berbeda. Buka **Script options** di menunya. Scheduler tidak akan berhenti untuk menanyakan opsi, jadi atur sekarang.
+
+## Kalau ada yang salah
+
+| Status | Artinya |
+|---|---|
+| Completed | Script selesai. Kalau kamu menekan **Stop Script**, itu juga dihitung selesai: yang berikutnya mulai. |
+| Failed | Script tidak bisa dijalankan. Yang berikutnya mulai. |
+| File Not Found | Script-nya tidak ada di perangkat ini. Unduh di Search Scripts. |
+| Disconnected | Koneksi putus. Scheduler menunggu sampai masuk lagi, lalu melanjutkan script yang sama. |
+
+Untuk menghentikan semuanya, tekan **Stop queue**.
+
+## Simpan untuk besok
+
+**Save** menyimpan susunannya ke berkas, dan **Load** memanggilnya lagi. Playlist dari VibeSkua juga bisa dimuat. Server bisa menjalankan berkas yang sama: lihat `--run-playlist` di [Pasang di server](../../tutorials/server/) dan di halaman [HTTP API](../../developers/http-api/#start-flags).

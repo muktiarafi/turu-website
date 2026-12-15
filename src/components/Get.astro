@@ -1,0 +1,34 @@
+---
+import { asset, link, ui, type Lang } from "@/i18n";
+import { release, type Package } from "@/lib/site";
+
+interface Props {
+  lang: Lang;
+  /** A package, or "match": the visitor's own device's (all the downloads without JavaScript). */
+  for: Package | "match";
+  short?: boolean;
+  /** The page is about a PC: a phone sends itself there. */
+  pc?: boolean;
+  class?: string;
+}
+const { lang, for: which, short = false, pc = false, class: cls } = Astro.props;
+const t = ui[lang].get;
+const href = which === "match" ? link(lang, "/download/") : release.assets[which].url;
+const label = short ? t.short : which === "match" ? t.any : t[which];
+---
+
+<a
+  class:list={["get", cls]}
+  href={href}
+  data-package={which}
+  data-labels={
+    which === "match" && !short
+      ? JSON.stringify({ windows: t.windows, macos: t.macos, linux: t.linux, android: t.android })
+      : undefined
+  }
+  data-ios={which === "match" ? JSON.stringify([t.ios, t.copied, t.failed]) : undefined}
+  data-pc={pc ? "" : undefined}
+  data-page={asset(lang === "en" ? "/download/" : `/${lang}/download/`)}
+>
+  <span>{label}</span>
+</a>

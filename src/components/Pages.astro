@@ -1,0 +1,79 @@
+---
+/** The list of all docs, by group. In the rail on a desktop, folded on a phone. */
+import { link, ui, type Lang } from "@/i18n";
+import { groups, type Page } from "@/lib/docs";
+const { lang, pages, path } = Astro.props as { lang: Lang; pages: Page[]; path?: string };
+const t = ui[lang].docs;
+---
+
+<nav class="pages" aria-label={t.all}>
+  {groups.map((group) => (
+    <div>
+      <p>{t.groups[group]}</p>
+      <ul>
+        {pages
+          .filter((p) => p.group === group)
+          .map((p) => (
+            <li>
+              <a href={link(lang, p.path)} aria-current={p.path === path ? "page" : undefined}>
+                {p.entry.data.short ?? p.entry.data.title}
+                {p.written !== lang && <small lang="en">EN</small>}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .pages {
+    display: grid;
+    gap: 22px;
+  }
+  p {
+    padding: 0 12px 4px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--pale);
+  }
+  a[aria-current] {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+  }
+  small {
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .pages {
+      gap: 14px;
+    }
+    p {
+      font-size: 1.125rem;
+    }
+  }
+  /* A mouse needs less: the whole list fits beside the page. */
+  @media (min-width: 900px) and (pointer: fine) {
+    a {
+      min-height: 34px;
+      padding-block: 4px;
+    }
+  }
+</style>

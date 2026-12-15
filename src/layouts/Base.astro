@@ -1,0 +1,310 @@
+---
+import "@fontsource-variable/familjen-grotesk";
+import font from "@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url";
+import "@/styles/global.css";
+import Art from "@/components/Art.astro";
+import Logo from "@/components/Logo.astro";
+import { asset, langs, link, ui, type Lang } from "@/i18n";
+import { release, REPO, SCRIPTS_REPO } from "@/lib/site";
+
+interface Props {
+  lang: Lang;
+  /** The page's path in every language: "/download/". */
+  path: string;
+  title: string;
+  description: string;
+  /** False for a page that isn't written in `lang`. */
+  translated?: boolean;
+  /** Where the visitor is, for the menu. */
+  section?: "tutorials" | "docs" | "download";
+}
+const { lang, path, title, description, translated = true, section } = Astro.props;
+const t = ui[lang];
+const absolute = (p: string) => new URL(p, Astro.site).href;
+const heading = path === "/" ? title : `${title} | Turu`;
+const menu = [
+  { key: "features", href: link(lang, "/") + "#features", text: t.nav.features },
+  { key: "tutorials", href: link(lang, "/tutorials/"), text: t.nav.tutorials },
+  { key: "docs", href: link(lang, "/docs/"), text: t.nav.docs },
+  { key: "download", href: link(lang, "/download/"), text: t.nav.download },
+];
+const packages = {
+  version: release.version,
+  assets: Object.fromEntries(
+    Object.entries(release.assets).map(([k, a]) => [k, { name: a.name, url: a.url }]),
+  ),
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(link(translated ? lang : "en", path))} />
+    {translated && (
+      <>
+        {langs.map((l) => (
+          <link rel="alternate" hreflang={l} href={absolute(link(l, path))} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absolute(link("en", path))} />
+      </>
+    )}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
+    <meta property="og:image" content={absolute(asset("/og.png"))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={asset("/favicon.svg")} type="image/svg+xml" />
+    <link rel="sitemap" href={asset("/sitemap-index.xml")} />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t.nav.skip}
+    </a>
+    <header class="top" data-pagefind-ignore>
+      <a class="home" href={link(lang, "/")}>
+        <Logo />
+      </a>
+      <nav class="wide" aria-label={t.nav.main}>
+        {menu.map((m) => (
+          <a href={m.href} aria-current={m.key === section ? "page" : undefined}>
+            {m.text}
+          </a>
+        ))}
+      </nav>
+      <nav class="lang" aria-label={t.nav.language}>
+        {langs.map((l) => (
+          <a
+            href={link(l, path)}
+            lang={l}
+            hreflang={l}
+            aria-label={ui[l].name}
+            aria-current={l === lang ? "true" : undefined}
+          >
+            <span>{ui[l].code}</span>
+          </a>
+        ))}
+      </nav>
+      <details class="menu">
+        <summary aria-label={t.nav.menu}>
+          <Art name="menu" />
+        </summary>
+        <nav aria-label={t.nav.menu}>
+          {menu.map((m) => (
+            <a href={m.href} aria-current={m.key === section ? "page" : undefined}>
+              {m.text}
+              <Art name="arrow" />
+            </a>
+          ))}
+        </nav>
+      </details>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="foot violet" data-pagefind-ignore>
+      <p class="line">{t.footer.line}</p>
+      <nav aria-label={t.footer.code}>
+        <a href={REPO}>{t.footer.code}</a>
+        <a href={SCRIPTS_REPO}>{t.footer.scripts}</a>
+        <a href={`${REPO}/issues`}>{t.footer.issues}</a>
+        <a href={link(lang, "/guides/privacy/")}>{t.footer.privacy}</a>
+      </nav>
+      <div class="small">
+        <p>{t.footer.credits}</p>
+        <p>{t.footer.legal}</p>
+      </div>
+    </footer>
+    <script id="release" type="application/json" is:inline set:html={JSON.stringify(packages)} />
+    <script>
+      import { start } from "@/scripts/packages";
+      start();
+
+      // The phone menu closes on a choice in this page, a tap elsewhere and Escape.
+      const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
+      menu.querySelector("nav")!.addEventListener("click", () => (menu.open = false));
+      document.addEventListener("click", (e) => {
+        if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !menu.open) return;
+        menu.open = false;
+        menu.querySelector("summary")!.focus();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    z-index: 20;
+    top: 8px;
+    left: 8px;
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+  .top {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: var(--head);
+    padding: 0 8px 0 var(--edge);
+    border-bottom: var(--rule) solid var(--ink);
+    background: var(--paper);
+    font-weight: 700;
+  }
+  .home {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: auto;
+  }
+  .wide {
+    display: none;
+  }
+  .lang {
+    display: flex;
+  }
+  .lang a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .lang span {
+    padding: 4px 8px;
+    border-radius: 7px;
+  }
+  .lang a[aria-current] span {
+    background: var(--ink);
+    color: #fff;
+  }
+  .lang a:hover:not([aria-current]) span {
+    background: var(--pale);
+  }
+  .menu summary {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+  }
+  .menu[open] summary {
+    border-radius: 7px;
+    background: var(--pale);
+  }
+  .menu nav {
+    position: absolute;
+    top: calc(100% + var(--rule));
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+  .menu nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 0 var(--edge);
+    font-size: 1.625rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .menu nav a + a {
+    border-top: 3px solid var(--pale);
+  }
+  .menu nav a[aria-current] {
+    background: var(--pale);
+  }
+  .menu nav svg {
+    width: 26px;
+  }
+  .foot {
+    display: grid;
+    gap: 28px;
+    padding: 40px var(--edge) calc(40px + env(safe-area-inset-bottom));
+  }
+  .foot .line {
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .foot nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .foot nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .small {
+    display: grid;
+    gap: 10px;
+    max-width: 68ch;
+    font-size: 0.9375rem;
+  }
+  @media (min-width: 900px) {
+    .top {
+      padding-right: calc(var(--edge) - 6px);
+    }
+    .wide {
+      display: flex;
+      align-self: stretch;
+      margin-right: 24px;
+    }
+    .wide a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      text-decoration: none;
+    }
+    .wide a:hover {
+      background: var(--pale);
+    }
+    .wide a[aria-current] {
+      background: var(--ink);
+      color: #fff;
+    }
+    .menu {
+      display: none;
+    }
+    .foot {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding-block: 56px;
+    }
+    .small {
+      grid-column: 1/-1;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      max-width: none;
+    }
+  }
+</style>

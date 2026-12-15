@@ -1,0 +1,8 @@
+---
+/** The command that fetches a package of the current release. */
+import { release, type Package } from "@/lib/site";
+const { of } = Astro.props as { of: Package };
+const command = `curl -LO ${release.assets[of].url}`;
+---
+
+<pre tabindex="0"><code>{command}</code></pre>

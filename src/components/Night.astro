@@ -1,0 +1,290 @@
+---
+import { night } from "@/lib/draw";
+import { ui, type Lang } from "@/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].home.night;
+const time = ui[lang].time;
+const phases = ["play", "drop", "back", "morning"];
+---
+
+<li class="night" data-phase="play">
+  <div class="stage">
+    <div class="say">
+      <span class="n" aria-hidden="true">
+        5
+      </span>
+      <h2>{t.title}</h2>
+    </div>
+    <svg class="tall" viewBox={night.tall.viewBox} aria-hidden="true" set:html={night.tall.body} />
+    <svg class="broad" viewBox={night.wide.viewBox} aria-hidden="true" set:html={night.wide.body} />
+    <div class="log" role="group" aria-label={t.label}>
+      {t.times.map((entry, i) => (
+        <button type="button" data-to={phases[i]} aria-pressed={i === 0 ? "true" : "false"}>
+          <b>{time(...entry.at)}</b>
+          <span>{entry.text}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</li>
+
+<script>
+  const night = document.querySelector<HTMLElement>(".night")!;
+  const phases = ["play", "drop", "back", "morning"];
+  const buttons = [...night.querySelectorAll<HTMLButtonElement>("[data-to]")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const unfolded = matchMedia("(min-width: 900px)");
+  let timers: number[] = [];
+
+  function show(phase: string) {
+    if (night.dataset.phase === phase) return;
+    night.dataset.phase = phase;
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.to === phase));
+  }
+
+  /** How far the pinned scene has been scrolled, from 0 to 1. */
+  const travel = () => night.offsetHeight - night.querySelector<HTMLElement>(".stage")!.offsetHeight;
+  const top = () =>
+    night.getBoundingClientRect().top - parseFloat(getComputedStyle(night.firstElementChild!).top || "0");
+
+  const pinned = () => night.hasAttribute("data-pinned");
+  const pin = () => night.toggleAttribute("data-pinned", !still.matches && !unfolded.matches);
+  pin();
+  still.addEventListener("change", pin);
+  unfolded.addEventListener("change", pin);
+
+  function follow() {
+    if (!pinned()) return;
+    const p = Math.min(1, Math.max(0, -top() / travel()));
+    show(phases[p < 0.2 ? 0 : p < 0.48 ? 1 : p < 0.76 ? 2 : 3]!);
+  }
+  addEventListener("scroll", follow, { passive: true });
+
+  buttons.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      if (pinned()) scrollBy({ top: top() + travel() * [0.05, 0.34, 0.62, 0.92][i]!, behavior: "smooth" });
+      else show(phases[i]!);
+    }),
+  );
+
+  // Turu only swings its sword while it's on screen; unfolded, the night plays once.
+  let played = false;
+  new IntersectionObserver(
+    ([entry]) => {
+      night.toggleAttribute("data-live", entry!.isIntersecting);
+      if (!entry!.isIntersecting || played || still.matches || !unfolded.matches) return;
+      played = true;
+      timers = [2600, 5200, 8200].map((ms, i) => window.setTimeout(() => show(phases[i + 1]!), ms));
+    },
+    { threshold: 0.5 },
+  ).observe(night.querySelector(".stage")!);
+</script>
+
+<style is:global>
+  @property --night {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #4a31e0;
+  }
+  @property --light {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #ffffff;
+  }
+</style>
+<style>
+  .night {
+    --night: #4a31e0;
+    --light: #fff;
+    --ground: var(--night);
+    background: var(--night);
+    color: var(--light);
+    transition:
+      --night 0.9s var(--ease),
+      --light 0.9s var(--ease);
+  }
+  .night[data-phase="morning"] {
+    --night: #dcd6ff;
+    --light: #4a31e0;
+  }
+  .night[data-pinned] {
+    height: 270svh;
+  }
+  .stage {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    min-height: calc(100svh - var(--head));
+    padding: 20px var(--edge) calc(14px + env(safe-area-inset-bottom));
+  }
+  .night[data-pinned] .stage {
+    position: sticky;
+    top: var(--head);
+    height: calc(100svh - var(--head));
+  }
+  .n {
+    display: block;
+    font-weight: 700;
+    font-size: clamp(5rem, 17svh, 9.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    margin-top: 14px;
+    font-size: clamp(2.5rem, 15vw, 4rem);
+    line-height: 0.96;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: visible;
+  }
+  .broad {
+    display: none;
+  }
+  .log {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-inline: -6px;
+    border-top: 4px dashed;
+  }
+  .log button {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    min-height: 76px;
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 0 0 8px 8px;
+    background: none;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.15;
+    cursor: pointer;
+  }
+  .log button:focus-visible {
+    outline-color: var(--light);
+  }
+  .log b {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .log button[aria-pressed="true"] {
+    background: var(--light);
+    color: var(--night);
+  }
+  .log button:hover:not([aria-pressed="true"]) b {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  /* The scene */
+  .night :global(:is(.turu, .moon, .sun, .cut, .waves, .smile, .frown, .awake, .asleep)) {
+    transition:
+      opacity 0.35s,
+      translate 0.7s var(--ease),
+      scale 0.5s var(--ease);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .night :global(:is(.smile, .awake, .cut, .sun)) {
+    opacity: 0;
+  }
+  .night[data-phase="drop"] :global(.turu) {
+    opacity: 0.22;
+    translate: 0 6px;
+  }
+  .night[data-phase="drop"] :global(:is(.frown, .waves)) {
+    opacity: 0;
+  }
+  .night[data-phase="drop"] :global(:is(.smile, .cut)) {
+    opacity: 1;
+  }
+  .night[data-phase="morning"] :global(:is(.moon, .asleep)) {
+    opacity: 0;
+  }
+  .night[data-phase="morning"] :global(.moon) {
+    translate: 0 40px;
+  }
+  .night :global(.sun) {
+    translate: 0 40px;
+  }
+  .night[data-phase="morning"] :global(:is(.sun, .awake)) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .night[data-live]:not([data-phase="drop"]) :global(.sword) {
+    transform-box: view-box;
+    animation: swing 1.5s var(--ease) infinite;
+  }
+  @keyframes swing {
+    0%,
+    35% {
+      rotate: 0deg;
+    }
+    50% {
+      rotate: 62deg;
+    }
+    85%,
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .night {
+      grid-column: 1/-1;
+    }
+    .stage {
+      grid-template: "say scene" 1fr "say log" auto / minmax(360px, 0.46fr) 1fr;
+      gap: 12px 40px;
+      min-height: 330px;
+      height: 100%;
+      padding: 24px var(--edge) 22px;
+    }
+    .say {
+      grid-area: say;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      align-content: start;
+    }
+    .n {
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+    h2 {
+      margin-top: 2px;
+      font-size: clamp(3rem, min(6vw, 9.4svh), 6rem);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+    }
+    /* Longer words: three lines, as in English. */
+    h2:lang(id) {
+      font-size: clamp(2.6rem, min(4.7vw, 7.6svh), 4.8rem);
+    }
+    .tall {
+      display: none;
+    }
+    .broad {
+      --pen: 1.15;
+      display: block;
+      grid-area: scene;
+      height: 0;
+      min-height: 100%;
+    }
+    .log {
+      grid-area: log;
+      margin: 0;
+    }
+    .log button {
+      min-height: 60px;
+      padding: 8px 12px;
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,6 @@
+dist/
+.astro/
+.impeccable/
+src/data/*.json
+package-lock.json
+*.mdx

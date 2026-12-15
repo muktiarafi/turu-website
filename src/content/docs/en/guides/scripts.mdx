@@ -1,0 +1,47 @@
+---
+title: Scripts
+description: A script is a list of things to farm, and how. You find one, start it, and it plays.
+order: 1
+art: library
+---
+
+Open **Scripts > Search Scripts**, type what you want, and press **Start**. Turu downloads the script with everything it needs, loads it and runs it. **Load** does the same without starting.
+
+## Find the right one
+
+Scripts are in folders. The ones you’ll use most:
+
+| Folder | What’s in it |
+|---|---|
+| `farm` | Gold, levels, reputations, class ranks |
+| `dailies` | Daily quests, one by one or all together (`0AllDailies`) |
+| `nation`, `legion`, `hollowborn`, `good`, `evil`, `chaos` | Each faction’s items, classes and quests |
+| `story` | Whole storylines, to unlock maps and quests |
+| `seasonal` | Holidays and other events |
+| `ultraslw`, `ultrasv3`, `army` | Ultra bosses and scripts for several accounts |
+
+A name that ends in `[Mem]` needs a membership. Type part of a word if the whole word finds nothing.
+
+## Choose its options
+
+Many scripts have options: which pet, how many, which sword. They show when you start the script. To change them before, load the script and open **Scripts > Edit Script Options**.
+
+Some settings are the same for every script: your farming class, your boss class, private rooms, what to do at the end. Those are in **Options > CoreBots**, one set for each character. Set your classes there first. Most scripts fight better for it.
+
+## While it runs
+
+The **Script Loader** shows the script’s state and its log. A log that says nothing for five minutes turns amber, which is worth a look.
+
+- **Pause** holds the script where it is.
+- **Stop** ends it. If it doesn’t stop, **Force Stop** shows up a moment later.
+- **Combat > Stats** counts kills, deaths, pickups, quests and relogins.
+
+When the connection drops, Turu logs in again and starts the script again. Scripts check what you already have, so it carries on from there.
+
+## Keep scripts up to date
+
+Search Scripts marks the scripts that have an update. **Update all** takes care of them. To have it done for you, turn on **Auto Update Scripts** in **Options > Application**. A script you changed yourself is never overwritten unless you ask.
+
+## Use your own file
+
+On a PC, **Load Script** in the Script Loader (or F9) opens a `.ts` file from your disk. To write one, see [Writing scripts](../../developers/writing-scripts/).

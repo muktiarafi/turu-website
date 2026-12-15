@@ -1,0 +1,59 @@
+---
+title: Connect an AI agent
+short: AI agents
+description: Let Claude Code, Gemini CLI or another MCP client look at your character and play through Turu.
+order: 7
+art: agent
+risk: true
+---
+
+Turu comes with a small program, `turu-mcp`, that an AI agent starts by itself. It’s beside `turu` in the download. On macOS it’s in `Turu.app/Contents/MacOS/`.
+
+## 1. Start Turu with its API on
+
+```bash
+turu --api=127.0.0.1:9091
+```
+
+In **Options > Game**, set a quiet **Relogin Server**, such as Yorumi. The agent’s runs refuse to start while it’s Twilly, Artix or Alteon.
+
+## 2. Find the agent’s token
+
+Turu makes a file called `agent-token` in its data folder the first time:
+
+| System | Data folder |
+|---|---|
+| Windows | `%APPDATA%\Turu` |
+| macOS | `~/Library/Application Support/Turu` |
+| Linux | `~/.local/share/Turu` |
+
+There’s also an `api-token` there. That one may do everything: don’t give it to an agent.
+
+## 3. Add it to your client
+
+For Claude Code, on macOS:
+
+```bash
+claude mcp add turu \
+  --env TURU_AGENT_TOKEN="$(cat "$HOME/Library/Application Support/Turu/agent-token")" \
+  -- /Applications/Turu.app/Contents/MacOS/turu-mcp
+```
+
+Gemini CLI takes the same command and variable with `agy mcp add`. Any other MCP client can run `turu-mcp` over stdio with `TURU_AGENT_TOKEN` set.
+
+## Then ask
+
+- “What am I missing for Void Highlord?”
+- “Rank up Shaman to 10.”
+- “Do my dailies, then bank what I don’t need.”
+
+For a long goal the agent picks a script, starts it and follows it. It can also move, take quests, fight and use your bank by hand.
+
+## What it can’t do
+
+- It never works against you: while your own script runs, its changes are refused.
+- It makes at most 20 changes a minute, and waits between joining maps.
+- It can’t spend Adventure Coins, sell or throw away items, change server, or send raw packets, unless you allow each of those in two places. Even then, it asks you every time.
+- It doesn’t read the game’s chat unless you turn that on. Anyone in the game can write there, and could try to talk your agent into something.
+
+The [MCP reference](https://github.com/muktiarafi/turu/blob/main/docs/MCP.md) lists all the tools and the settings for several accounts.

@@ -1,0 +1,49 @@
+---
+title: When something goes wrong
+short: Troubleshooting
+description: The problems people run into most, and what helps.
+order: 9
+art: fix
+---
+
+## Turu won’t open
+
+**Windows says it doesn’t know the app.** Choose **More info**, then **Run anyway**.
+
+**macOS says it can’t check the app.** Go to **System Settings > Privacy & Security** and choose **Open Anyway**. You do this once.
+
+**Linux says a library is missing.** This shows which one:
+
+```bash
+ldd ./turu | grep "not found"
+```
+
+**Android won’t install it.** Your phone has to be 64-bit (arm64) with Android 8 or newer. If it says the app conflicts with another one, you have a Turu from somewhere else: remove that one first.
+
+## Android closes Turu during the night
+
+1. In the phone’s settings, open Turu’s battery page and choose **Unrestricted**. Xiaomi, Samsung and Huawei phones have an extra list of apps that may run in the background: add Turu there too.
+2. Keep the phone plugged in, and turn Battery Saver off.
+3. Use fewer tabs, or start some as Headless Lite. **Logs > Crashes** says when Android stopped a tab because memory ran out.
+
+## The game looks wrong, or keeps crashing
+
+On Android, try [Turu Mas](../../tutorials/turu-mas/). On a PC, open **Options > Application**, use **Clear Flash Cache**, then open Turu again.
+
+## The script stops, or does nothing
+
+- Read the last lines of the **SCRIPT LOG**. The reason is usually there.
+- Update the script in **Search Scripts**.
+- Look in **Options > CoreBots**: a script that can’t find your class or your gear can’t fight.
+- Check that the character can do the quest by hand. Many need a storyline first.
+- Make room in your bags. A full inventory stops almost everything.
+
+## It doesn’t log back in
+
+In **Options > Game**, turn **Auto Relogin** on and pick a quiet **Relogin Server**. When a server is full, Turu waits for a place.
+
+If the game says your account is disabled, that’s a ban. Turu can’t change that.
+
+## Ask for help
+
+[Open an issue](https://github.com/muktiarafi/turu/issues) with what you did, what happened, and the script log (**Copy** in the Script Loader). Take out your account name first. On Android, **Logs** has a **Report** button that sends the log straight to the developer, without account names. It needs **Send Crash Reports** to be on.

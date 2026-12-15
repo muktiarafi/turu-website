@@ -1,0 +1,91 @@
+---
+title: Writing scripts
+description: Scripts are TypeScript, read from top to bottom. No compile step, and no async.
+order: 1
+art: write
+---
+
+```ts
+/*
+name: Kill Frogzards
+description: Kills frogzards in Greenguard West.
+tags: example
+*/
+import { bot } from "turu";
+
+export default function main(): void {
+    bot.options.privateRooms = true;
+    bot.map.join("greenguardwest", "West4", "Left");
+    bot.skills.startAdvanced(); // the saved skill order for your class
+    for (let i = 0; i < 10; i++) {
+        bot.kill.monster("Frogzard");
+    }
+    bot.log("done");
+}
+```
+
+Save it as a `.ts` file, load it with **Scripts > Script Loader > Load Script**, and press **Start Script**.
+
+## Set up your editor
+
+Open the `scripts` folder inside Turu’s data folder. Turu keeps the API there as `types/turu.ts`, with a `tsconfig.json`, so your editor completes and explains every call. Turu doesn’t check types itself. Your editor does.
+
+## The rules
+
+- **Every call waits.** `bot.map.join` returns when you’re there. There’s no `async` or `await`.
+- **Names or IDs.** `bot.inventory.contains("Gem of Nulgath", 100)` and `bot.inventory.contains(6136, 100)` are the same question. Capitals don’t matter.
+- **Stop is an exception.** When someone presses Stop, the next bot call throws `ScriptStopped`. If you catch errors, throw that one again.
+- **Waits count tries** of about 100 ms: `bot.wait.forTrue(() => ready, 20)` waits about two seconds.
+- **Use real IDs.** The game disconnects you for asking about a quest or shop that doesn’t exist.
+
+## Options
+
+Declare them, and Turu shows a window for them before the script starts:
+
+```ts
+import { bot, defineScriptOptions, option } from "turu";
+
+export const scriptOptions = defineScriptOptions("MyScript", [
+    option.bool("BuyReagents", "Buy reagents?", "Use gold to buy the reagents.", false),
+    option.int("PotionQuant", "Potions", "How many to keep (up to 300).", 0),
+    option.text("Label", "Label", "Shown in the log.", "start"),
+]);
+
+export default function main(): void {
+    if (bot.config.get<boolean>("BuyReagents")) bot.log("buying");
+}
+```
+
+There’s also `option.choice` for a list and `option.item` for a piece of gear.
+
+## Events and timers
+
+```ts
+const off = bot.events.on("monsterKilled", (e) => bot.log(e.mapId));
+bot.handlers.register("gold", 60_000, () => bot.log(`Gold: ${bot.player.gold}`));
+```
+
+Both run between your own calls. `off()` ends the first. The second ends with the script, or when its function returns `false`.
+
+## CoreBots
+
+If you know Skua, you know CoreBots. The port is in `core/`, with the names in camelCase:
+
+```ts
+import { bot } from "turu";
+import { Core } from "../core/CoreBots";
+
+export default function main(): void {
+    Core.setOptions(); // reads the player's CoreBots options
+    Core.huntMonster("greenguardwest", "Frogzard");
+    Core.setOptions(false);
+}
+```
+
+Read a few scripts in [turu-scripts](https://github.com/muktiarafi/turu-scripts) before you write a long one. `core-api.md` there lists what CoreBots, CoreFarms and CoreAdvanced can do.
+
+## Share it
+
+Open a pull request on [turu-scripts](https://github.com/muktiarafi/turu-scripts). The header comment is what players see in Search Scripts, so keep it first and make the description say what the player gets.
+
+The [full scripting guide](https://github.com/muktiarafi/turu/blob/main/docs/SCRIPTING.md) covers background tasks, message boxes, option groups and porting C# scripts.

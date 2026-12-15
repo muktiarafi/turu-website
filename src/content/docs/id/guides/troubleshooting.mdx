@@ -1,0 +1,49 @@
+---
+title: Kalau ada masalah
+short: Mengatasi masalah
+description: Masalah yang paling sering ditemui, dan cara mengatasinya.
+order: 9
+art: fix
+---
+
+## Turu tidak mau terbuka
+
+**Windows bilang tidak mengenal aplikasinya.** Pilih **More info**, lalu **Run anyway**.
+
+**macOS bilang tidak bisa memeriksa aplikasinya.** Buka **System Settings > Privacy & Security**, lalu pilih **Open Anyway**. Cukup sekali.
+
+**Linux bilang ada pustaka yang kurang.** Perintah ini menunjukkan yang mana:
+
+```bash
+ldd ./turu | grep "not found"
+```
+
+**Android tidak mau memasangnya.** HP kamu harus 64-bit (arm64) dengan Android 8 atau lebih baru. Kalau muncul pesan bentrok dengan aplikasi lain, berarti ada Turu dari sumber lain: hapus dulu yang itu.
+
+## Android menutup Turu di tengah malam
+
+1. Di setelan HP, buka halaman baterai untuk Turu, lalu pilih **Unrestricted** (Tanpa batasan). HP Xiaomi, Samsung, dan Huawei punya daftar tambahan untuk aplikasi yang boleh jalan di latar belakang: masukkan Turu ke sana juga.
+2. Biarkan charger tercolok, dan matikan Penghemat Baterai.
+3. Kurangi tab, atau jalankan sebagian sebagai Headless Lite. **Logs > Crashes** memberi tahu kalau Android menghentikan sebuah tab karena memori habis.
+
+## Gim tampil kacau, atau sering crash
+
+Di Android, coba [Turu Mas](../../tutorials/turu-mas/). Di PC, buka **Options > Application**, pakai **Clear Flash Cache**, lalu buka ulang Turu.
+
+## Script berhenti, atau diam saja
+
+- Baca baris terakhir **SCRIPT LOG**. Biasanya alasannya ada di sana.
+- Perbarui script-nya di **Search Scripts**.
+- Periksa **Options > CoreBots**: script yang tidak menemukan class atau gear kamu tidak bisa bertarung.
+- Pastikan karaktermu bisa mengerjakan quest itu secara manual. Banyak yang butuh cerita tertentu dulu.
+- Kosongkan tas. Inventory yang penuh menghentikan hampir semuanya.
+
+## Tidak masuk lagi
+
+Di **Options > Game**, nyalakan **Auto Relogin** dan pilih **Relogin Server** yang sepi. Kalau server penuh, Turu menunggu sampai ada tempat.
+
+Kalau gim bilang akunmu dinonaktifkan, itu blokir. Turu tidak bisa mengubahnya.
+
+## Minta bantuan
+
+[Buka issue](https://github.com/muktiarafi/turu/issues) berisi apa yang kamu lakukan, apa yang terjadi, dan log script-nya (**Copy** di Script Loader). Hapus dulu nama akunmu. Di Android, **Logs** punya tombol **Report** yang mengirim log langsung ke developer, tanpa nama akun. **Send Crash Reports** harus menyala.

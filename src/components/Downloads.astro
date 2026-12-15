@@ -1,0 +1,138 @@
+---
+import Art from "./Art.astro";
+import { link, ui, type Lang } from "@/i18n";
+import { release, tutorialOf, type Package } from "@/lib/site";
+const { lang, level: Name = "h3" } = Astro.props as { lang: Lang; level?: "h2" | "h3" };
+const t = ui[lang];
+const packages = Object.keys(release.assets) as Package[];
+---
+
+<ul class="downloads">
+  {packages.map((key) => (
+    <li data-device={key === "mas" ? "android" : key} data-first={key !== "mas" ? "" : undefined}>
+      <div>
+        <Name class="name">{t.platforms[key].name}</Name>
+        <p>{t.platforms[key].text}</p>
+      </div>
+      <a
+        class="steps"
+        href={link(lang, tutorialOf[key])}
+        aria-label={`${t.home.get.steps}: ${t.platforms[key].name}`}
+      >
+        {t.home.get.steps}
+      </a>
+      <a class="take" href={release.assets[key].url} data-package={key} aria-label={t.get[key]}>
+        <span>{t.get.short}</span>
+        <small>{t.size(release.assets[key].size)}</small>
+      </a>
+    </li>
+  ))}
+  <li data-device="ios" class="none">
+    <div>
+      <Name class="name">{t.platforms.ios.name}</Name>
+      <p>{t.platforms.ios.text}</p>
+    </div>
+    <a class="go-on" href={link(lang, "/guides/turu-monitor/")}>
+      {t.download.watch}
+      <Art name="arrow" />
+    </a>
+  </li>
+</ul>
+
+<script>
+  import { device } from "@/scripts/packages";
+  // The visitor's own device leads the list.
+  const here = device();
+  for (const list of document.querySelectorAll(".downloads")) {
+    const own = [...list.querySelectorAll(`li[data-device="${here}"]`)];
+    list.prepend(...own);
+    own[0]?.setAttribute("data-mine", "");
+  }
+</script>
+
+<style>
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px 18px;
+    padding: 20px 0;
+  }
+  li + li {
+    border-top: 3px solid var(--ink);
+  }
+  li > div {
+    grid-column: 1/-1;
+  }
+  .name {
+    font-size: 1.75rem;
+  }
+  p {
+    max-width: 48ch;
+    margin-top: 6px;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .steps {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .take {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-height: 52px;
+    padding: 13px 20px;
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .take small {
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  .take:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  [data-mine] .take {
+    border-color: var(--go);
+    background: var(--go);
+    color: #fff;
+  }
+  /* White on the orange reads well only when it is large. */
+  [data-mine] .take small {
+    font-weight: 700;
+    font-size: 1.1875rem;
+  }
+  [data-mine] .take:hover {
+    border-color: var(--go-over);
+    background: var(--go-over);
+  }
+  .none .go-on {
+    grid-column: 1/-1;
+  }
+  @media (min-width: 900px) {
+    li {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 28px;
+      padding: 22px 0;
+    }
+    li > div {
+      grid-column: auto;
+    }
+    .take {
+      min-width: 190px;
+      justify-content: space-between;
+    }
+    .none .go-on {
+      grid-column: 2/-1;
+    }
+  }
+</style>

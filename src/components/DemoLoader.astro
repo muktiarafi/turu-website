@@ -1,0 +1,150 @@
+---
+/** The Script Loader, redrawn. Its Start Script works: the run's first lines show in the log. */
+import { ui, type Lang } from "@/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const lines = ["Script started: GoldFarm", "Joining a private room", "Accepting the quest", "Farming gold"];
+---
+
+<figure class="demo" data-demo-loader aria-label={`Script Loader. ${ui[lang].demo.note}`}>
+  <div class="bar">
+    <b>Script Loader</b>
+    <small>{ui[lang].demo.note}</small>
+  </div>
+  <div class="card">
+    <p>
+      <i></i>
+      <span class="state">Ready</span>
+    </p>
+    <code>GoldFarm.ts</code>
+    <button type="button">Start Script</button>
+  </div>
+  <p class="log">SCRIPT LOG</p>
+  <p class="none">The script’s log shows here when it runs</p>
+  <ol aria-live="polite">
+    {lines.map((text) => (
+      <li hidden>{text}</li>
+    ))}
+  </ol>
+</figure>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-demo-loader]")) {
+    const button = demo.querySelector("button")!;
+    const state = demo.querySelector(".state")!;
+    const lines = [...demo.querySelectorAll<HTMLElement>("ol li")];
+    let timers: number[] = [];
+    button.addEventListener("click", () => {
+      timers.forEach(clearTimeout);
+      const run = !demo.hasAttribute("data-running");
+      demo.toggleAttribute("data-running", run);
+      button.textContent = run ? "Stop Script" : "Start Script";
+      state.textContent = run ? "Running" : "Ready";
+      for (const line of lines) line.hidden = true;
+      timers = run ? lines.map((line, i) => window.setTimeout(() => (line.hidden = false), i * 700)) : [];
+    });
+  }
+</script>
+
+<style>
+  .demo {
+    max-width: 32rem;
+    overflow: hidden;
+    border: 4px solid var(--ink);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 4px solid var(--ink);
+  }
+  .bar b {
+    font-size: 1.1875rem;
+  }
+  .bar small {
+    font-size: 0.9375rem;
+  }
+  .card {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding: 14px 16px 16px;
+  }
+  .card p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  i {
+    width: 16px;
+    height: 16px;
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+  }
+  [data-running] i {
+    background: var(--ink);
+  }
+  button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--go);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--go-over);
+  }
+  [data-running] button {
+    background: var(--ink);
+  }
+  [data-running] button:hover {
+    background: var(--ink-over);
+  }
+  .log {
+    margin: 0;
+    padding: 10px 16px 0;
+    border-top: 2px solid var(--pale);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .none {
+    margin: 0;
+    padding: 6px 16px 0;
+    height: 0;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  [data-running] .none {
+    visibility: hidden;
+  }
+  ol {
+    min-height: 7.2em;
+    margin: 0;
+    padding: 6px 16px 14px;
+    font:
+      500 0.875rem/1.6 ui-monospace,
+      "SF Mono",
+      Menlo,
+      Consolas,
+      monospace;
+  }
+  ol li {
+    margin: 0;
+    padding: 0;
+  }
+  ol li::before {
+    content: none;
+  }
+</style>

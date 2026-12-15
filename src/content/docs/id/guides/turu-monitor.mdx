@@ -1,0 +1,49 @@
+---
+title: Turu Monitor
+description: Halaman web yang menampilkan semua bot kamu. Buka di HP, lalu hentikan atau jalankan dari sana.
+order: 6
+art: monitor
+---
+
+Di **Options > Application**, bagian Monitor, nyalakan **Enable Web Monitor** dan **Allow Other Devices**. Tekan **Show** di samping **Phone QR Code**, lalu pindai dengan HP. Keduanya harus di jaringan yang sama.
+
+<div style="max-width:26rem"><DemoMonitor lang={props.lang} /></div>
+
+## Apa yang terlihat
+
+Tiap bot punya satu baris: sedang apa, sudah berapa lama, di map mana, dan satu jam terakhir dalam bentuk garis. Buka salah satunya untuk melihat log, riwayat, dan opsi script-nya. Bot yang butuh kamu, karena script-nya gagal atau tidak bisa masuk, ada di paling atas.
+
+Dari sini kamu bisa menjalankan, menghentikan, dan menjeda script, masuk lagi, serta mengirim bot ke sebuah map. Kalau hanya mau melihat, matikan **Allow Control**.
+
+## Jangan bagikan tautannya
+
+Tautannya berisi kunci. Siapa pun yang memegangnya bisa mengendalikan bot kamu. Kalau terlanjur dibagikan, tekan **Regenerate Key**, dan tautan lama tidak berlaku lagi.
+
+## Dari luar rumah
+
+Jangan buka port-nya ke internet. Pakai jaringan privat seperti Tailscale, atau tunnel ke mesin tempat Turu berjalan:
+
+```bash
+ssh -L 9021:127.0.0.1:9021 kamu@mesinmu
+```
+
+Lalu buka `http://localhost:9021`.
+
+## Beberapa mesin
+
+Satu mesin menampilkan halamannya, yang lain melapor ke sana.
+
+1. Di mesin pertama, nyalakan monitor dan **Allow Other Devices**, lalu tekan **Copy Report Settings**.
+2. Di mesin lainnya, isi **Report To** dan **Push Key** di bagian Report.
+
+Server melakukannya lewat satu flag dan satu variabel:
+
+```bash
+export TURU_MONITOR_PUSH_KEY='push key-nya'
+turu --headless --user Moonpetal --server Yorumi --run-script farm/GoldFarm \
+  --report-to http://192.168.1.20:9021
+```
+
+## Kabar lewat Discord
+
+Di **Options > Application**, bagian Webhooks, tempel URL webhook Discord, lalu pilih kabar yang kamu mau: script mulai dan selesai, drop yang kamu tunggu, atau tanda bahwa bot masih hidup. **Test** mengirim satu sekarang.

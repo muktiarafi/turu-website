@@ -1,0 +1,70 @@
+---
+title: Pasang Turu di PC
+short: Windows, macOS, Linux
+description: Enam langkah, dari unduhan sampai script yang jalan semalaman.
+order: 1
+art: desktop
+risk: true
+---
+
+<Step title="Unduh Turu" art="markLaptop">
+<Get lang={props.lang} for="match" pc />
+
+Pakai sistem lain? [Semua unduhan](../../download/) ada di satu halaman.
+</Step>
+
+<Step title="Buka" art="markOpen">
+<Os lang={props.lang} on="windows" name="Windows">
+Ekstrak zip ke folder yang tidak akan kamu hapus, lalu buka **turu.exe**. Turu memperbarui dirinya di folder itu.
+
+Kalau Windows bilang tidak mengenal aplikasinya, pilih **More info**, lalu **Run anyway**.
+</Os>
+<Os lang={props.lang} on="macos" name="macOS">
+Ekstrak zip, lalu pindahkan **Turu** ke Applications. Buka sekali: macOS akan memblokirnya, karena Turu tidak terdaftar di Apple. Buka **System Settings > Privacy & Security**, lalu pilih **Open Anyway**.
+
+Atau hapus blokirnya lewat Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Turu.app
+```
+</Os>
+<Os lang={props.lang} on="linux" name="Linux">
+Ekstrak ke folder tersendiri, lalu jalankan:
+
+```bash
+mkdir -p ~/turu
+tar -xzf turu-*-linux-x86_64.tar.gz -C ~/turu
+~/turu/turu
+```
+
+Turu butuh ALSA, udev, OpenSSL 3, Fontconfig, dan FreeType. Kebanyakan desktop sudah punya.
+</Os>
+
+Saat pertama dibuka, Turu bertanya apakah boleh mengirim laporan crash. Boleh iya, boleh tidak: [ini isinya](../../guides/privacy/).
+</Step>
+
+<Step title="Masuk" art="markLogin">
+Gimnya terbuka di dalam Turu. Masuk lewat layar login gim, seperti biasa.
+
+Punya beberapa akun? Simpan di **Army > Accounts**. Turu memasukkan tiap akun untukmu, dan menyimpan kata sandinya di keychain sistem.
+</Step>
+
+<Step title="Cari script" art="markFind">
+Buka **Scripts > Search Scripts**, lalu ketik yang kamu mau, misalnya `gold`. Tekan **Load**: Turu mengunduh script itu beserta semua yang dibutuhkannya.
+
+<DemoSearch lang={props.lang} press="Load" />
+</Step>
+
+<Step title="Tekan Start" art="markStart">
+Di **Scripts > Script Loader**, tekan **Start Script** (atau F10). Beberapa script menanyakan opsinya dulu. Pilih, lalu simpan.
+
+**SCRIPT LOG** menunjukkan apa yang sedang dikerjakan. **Pause** dan **Stop** ada di samping nama script, di kanan atas.
+
+<DemoLoader lang={props.lang} />
+</Step>
+
+<Step title="Siapkan untuk semalaman" art="markLoop">
+- Di **Options > Game**, pilih **Relogin Server** yang sepi, misalnya Yorumi. Kalau koneksi putus, Turu masuk lagi ke sana. Di server yang penuh, ia harus antre.
+- Pastikan **Auto Relogin** di situ menyala. Banyak script menyalakannya sendiri.
+- Layar boleh mati, tapi komputernya jangan sampai sleep. Kalau komputer sleep, Turu ikut berhenti.
+</Step>

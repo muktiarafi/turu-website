@@ -1,0 +1,177 @@
+---
+/** A tutorial's checklist: the progress above, the steps, and the night that ends it. */
+import Art from "./Art.astro";
+import { link, ui, type Lang } from "@/i18n";
+interface Props {
+  lang: Lang;
+  /** What the ticks are kept under: the same in every language. */
+  id: string;
+  total: number;
+}
+const { lang, id, total } = Astro.props;
+const t = ui[lang].steps;
+---
+
+<div class="steps" data-ticks={id} data-count={t.count("{n}", "{all}")}>
+  <div class="progress">
+    <div class="bars" aria-hidden="true">
+      {Array.from({ length: total }, () => (
+        <i />
+      ))}
+    </div>
+    <p role="status">{t.count("0", String(total))}</p>
+    <button type="button" hidden>
+      {t.reset}
+    </button>
+  </div>
+  <ol role="list">
+    <slot />
+  </ol>
+  <div class="end violet">
+    <p>{t.sleep}</p>
+    <Art name="bedtime" />
+    <a class="go-on" href={link(lang, "/docs/")}>
+      {t.sleepNext}
+      <Art name="arrow" />
+    </a>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".steps");
+  if (root) {
+    const key = `turu:ticks:${root.dataset.ticks}`;
+    const boxes = [...root.querySelectorAll<HTMLInputElement>(".box")];
+    const bars = [...root.querySelectorAll(".bars i")];
+    const status = root.querySelector(".progress p")!;
+    const reset = root.querySelector<HTMLButtonElement>(".progress button")!;
+
+    const draw = () => {
+      const done = boxes.filter((b) => b.checked).length;
+      const now = boxes.findIndex((b) => !b.checked);
+      boxes.forEach((b, i) => b.closest("li")!.toggleAttribute("data-now", i === now));
+      bars.forEach((bar, i) => bar.toggleAttribute("data-on", boxes[i]!.checked));
+      status.textContent = root.dataset
+        .count!.replace("{n}", String(done))
+        .replace("{all}", String(boxes.length));
+      reset.hidden = done === 0;
+      root.toggleAttribute("data-done", now === -1);
+    };
+    const keep = () => {
+      const ticked = boxes.flatMap((b, i) => (b.checked ? [i] : []));
+      try {
+        ticked.length ? localStorage.setItem(key, JSON.stringify(ticked)) : localStorage.removeItem(key);
+      } catch {
+        // Private windows may refuse to store: the ticks last as long as the page.
+      }
+    };
+
+    try {
+      const ticked = JSON.parse(localStorage.getItem(key) ?? "[]") as number[];
+      boxes.forEach((b, i) => (b.checked = ticked.includes(i)));
+    } catch {
+      // Nothing kept, or not ours.
+    }
+    draw();
+    root.addEventListener("change", (e) => {
+      if (!(e.target as Element).matches(".box")) return;
+      keep();
+      draw();
+    });
+    reset.addEventListener("click", () => {
+      boxes.forEach((b) => (b.checked = false));
+      keep();
+      draw();
+      boxes[0]!.focus();
+    });
+  }
+</script>
+
+<style>
+  .progress {
+    position: sticky;
+    z-index: 4;
+    top: var(--head);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 4px var(--edge);
+    border-bottom: var(--rule) solid var(--ink);
+    background: var(--paper);
+    font-weight: 700;
+  }
+  .bars {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+  }
+  i {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    height: 12px;
+    border-radius: 9px;
+    background: var(--pale);
+  }
+  i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    translate: -101%;
+    transition: translate 0.45s var(--ease);
+  }
+  i[data-on]::after {
+    translate: 0;
+  }
+  .progress p {
+    font-variant-numeric: tabular-nums;
+  }
+  button {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  .end {
+    display: grid;
+    gap: 22px;
+    padding: 36px var(--edge) 34px;
+    transition:
+      background-color 0.6s var(--ease),
+      color 0.6s var(--ease);
+  }
+  .steps:not([data-done]) .end {
+    --ground: var(--pale);
+    background: var(--pale);
+    color: var(--ink);
+  }
+  .end p {
+    max-width: 12ch;
+    font-weight: 700;
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .end > :global(.art) {
+    width: 100%;
+    max-width: 460px;
+  }
+  @media (min-width: 900px) {
+    .end {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      padding-block: 48px;
+    }
+    .end > :global(.art) {
+      grid-area: 1/2/3/3;
+    }
+  }
+</style>

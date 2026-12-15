@@ -1,0 +1,58 @@
+---
+title: Docker
+description: Run Turu in a container, one for each account.
+order: 8
+art: lite
+risk: true
+---
+
+There’s no ready-made image to pull: you build it from the source. You need Git and Docker with Compose.
+
+```bash
+git clone https://github.com/muktiarafi/turu.git
+cd turu
+git submodule update --init ruffle
+cp docker/turu.env.example docker/main.env
+```
+
+Fill in `docker/main.env`: the account, its password, a quiet server and the script. Then:
+
+```bash
+docker compose up -d --build
+docker compose logs -f main
+```
+
+The first build takes a while. Later ones are faster.
+
+## The small image
+
+To build only Headless Lite, without the game’s Flash player:
+
+```bash
+docker build --target protocol -t turu-headless .
+```
+
+It needs far fewer libraries. If a script gets stuck on a map, use the full image.
+
+## Open the monitor
+
+Set `TURU_MONITOR` in the env file, then get the key:
+
+```bash
+docker compose exec main cat /data/monitor-key
+```
+
+Open `http://localhost:9021/#key=` with the key after the `=`. Compose only opens the port on the machine itself.
+
+## More accounts
+
+Add a service for each account in `compose.yaml`. There’s one in the file already, commented out. Give each its own env file and port, and keep them all on the `turu-data` volume: that’s how Butler and the monitor find them.
+
+## Update
+
+Pull the new source and build again:
+
+```bash
+git pull && git submodule update --init ruffle
+docker compose up -d --build
+```
