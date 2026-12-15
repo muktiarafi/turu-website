@@ -1,13 +1,13 @@
 ---
 title: Pasang Turu di server
 short: Server
-description: Tanpa layar, tanpa kartu grafis. Turu masuk, menjalankan script, dan kamu memantaunya dari browser.
+description: Tanpa layar, tanpa GPU. Turu login dan menjalankan script otomatis, lalu kamu pantau dari browser.
 order: 4
 art: server
 risk: true
 ---
 
-<Step title="Taruh Turu di server" art="markTerminal">
+<Step title="Pasang Turu di server" art="markTerminal">
 Kamu butuh server Linux 64-bit (x86_64). Di Debian atau Ubuntu:
 
 <Curl of="linux" />
@@ -18,15 +18,15 @@ sudo tar -xzf turu-*-linux-x86_64.tar.gz -C /opt/turu
 sudo apt install libasound2 libudev1 libssl3 libfontconfig1 libfreetype6
 ```
 
-Di Ubuntu 24.04, pustaka pertama bernama `libasound2t64`. Lalu pastikan tidak ada yang kurang. Perintah ini seharusnya tidak menampilkan apa-apa:
+Di Ubuntu 24.04, paket pertama bernama `libasound2t64`. Setelah itu, pastikan tidak ada library yang kurang. Perintah di bawah seharusnya tidak menampilkan apa pun:
 
 ```bash
 ldd /opt/turu/turu | grep "not found"
 ```
 </Step>
 
-<Step title="Jalankan script sekali" art="markStart">
-Taruh kata sandi di variabel, jangan di perintahnya: pengguna lain di server bisa membaca perintah.
+<Step title="Coba jalankan satu script" art="markStart">
+Simpan password di environment variable, bukan langsung di argumen perintah — user lain di server bisa melihat perintah yang sedang berjalan.
 
 ```bash
 read -rs TURU_PASSWORD && export TURU_PASSWORD
@@ -34,25 +34,25 @@ read -rs TURU_PASSWORD && export TURU_PASSWORD
   --user Questwalker --server Yorumi --run-script farm/GoldFarm
 ```
 
-Turu masuk, mengunduh script, lalu menjalankannya. Ctrl+C menghentikan script, logout, dan keluar.
+Turu akan login, mengunduh script, lalu langsung menjalankannya. Tekan Ctrl+C untuk menghentikan script, logout, dan keluar.
 
-`--backend=protocol` adalah **Headless Lite**: ia berbicara langsung dengan server gim tanpa menjalankan gimnya. Kalau script macet di sebuah map, hapus flag itu. Turu lalu menjalankan gim utuh tanpa menggambarnya, dan butuh lebih banyak memori.
+Flag `--backend=protocol` mengaktifkan **Headless Lite**: Turu terhubung langsung ke server game tanpa menjalankan klien Flash. Kalau ada script yang macet di map tertentu, hapus flag ini. Turu akan menjalankan klien game penuh tanpa tampilan grafis, tapi butuh RAM lebih besar.
 
-`--server` juga menentukan ke mana Turu masuk lagi setelah koneksi putus, jadi pilih yang sepi.
+`--server` juga dipakai saat Turu login ulang ketika koneksi putus, jadi pilih server yang sepi.
 </Step>
 
 <Step title="Pantau dari browser" art="markWatch">
-Tambahkan `--monitor=127.0.0.1:9021` ke perintahnya. Di komputermu sendiri, buka tunnel:
+Tambahkan `--monitor=127.0.0.1:9021` ke perintah di atas. Dari komputermu sendiri, buka SSH tunnel:
 
 ```bash
 ssh -L 9021:127.0.0.1:9021 kamu@server
 ```
 
-Lalu buka `http://localhost:9021`. [Turu Monitor](../../guides/turu-monitor/) menunjukkan bot sedang apa, log-nya, dan tombol Stop.
+Lalu buka `http://localhost:9021` di browser. [Turu Monitor](../../guides/turu-monitor/) menampilkan status bot, log secara langsung, dan tombol Stop.
 </Step>
 
-<Step title="Buat tetap menyala" art="markLoop">
-Sebuah service menyalakan Turu bersama server, dan menyalakannya lagi setelah crash. Buat pengguna untuknya:
+<Step title="Buat jalan terus di latar belakang" art="markLoop">
+Dengan systemd service, Turu otomatis menyala saat server boot dan restart sendiri kalau crash. Buat user khusus untuknya:
 
 ```bash
 sudo useradd -r -m -d /var/lib/turu turu
@@ -60,7 +60,7 @@ sudo mkdir -p /etc/turu
 sudo install -m 600 /dev/null /etc/turu/main.env
 ```
 
-Simpan ini sebagai `/etc/systemd/system/turu@.service`:
+Simpan konfigurasi ini sebagai `/etc/systemd/system/turu@.service`:
 
 ```ini
 [Unit]
@@ -83,11 +83,11 @@ RestartSec=30
 WantedBy=multi-user.target
 ```
 
-Lalu ini di `/etc/turu/main.env`, dengan isianmu sendiri:
+Lalu isi `/etc/turu/main.env` dengan data akunmu:
 
 ```bash
 TURU_USER=Questwalker
-TURU_PASSWORD=kata sandimu
+TURU_PASSWORD=passwordmu
 TURU_SERVER=Yorumi
 TURU_SCRIPT=farm/GoldFarm
 TURU_ARGS=--monitor=127.0.0.1:9021
@@ -101,9 +101,9 @@ sudo systemctl enable --now turu@main
 journalctl -u turu@main -f
 ```
 
-Perintah terakhir mengikuti log. Ctrl+C menutup log, bukan bot-nya.
+Perintah terakhir untuk memantau log secara langsung. Tekan Ctrl+C hanya untuk keluar dari tampilan log — bot tetap jalan.
 
-Untuk akun kedua, buat berkas `.env` lain, misalnya `alt.env`, lalu nyalakan `turu@alt`. Supaya keduanya terlihat di satu halaman, biarkan ia melapor ke yang pertama:
+Untuk akun kedua, buat file `.env` baru (misalnya `alt.env`) lalu jalankan `turu@alt`. Supaya semua akun muncul di satu halaman monitor, arahkan laporan ke instance pertama:
 
 ```bash
 TURU_ARGS=--report-to http://127.0.0.1:9021

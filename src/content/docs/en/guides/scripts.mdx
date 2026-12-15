@@ -1,47 +1,47 @@
 ---
 title: Scripts
-description: A script is a list of things to farm, and how. You find one, start it, and it plays.
+description: A script automates what to farm and how. Search for one, hit Start, and let it play.
 order: 1
 art: library
 ---
 
-Open **Scripts > Search Scripts**, type what you want, and press **Start**. Turu downloads the script with everything it needs, loads it and runs it. **Load** does the same without starting.
+Open **Scripts > Search Scripts**, type what you’re looking for, and click **Start**. Turu downloads the script along with everything it depends on, loads it, and starts running it. **Load** does the same thing without starting it yet.
 
-## Find the right one
+## Finding the right script
 
-Scripts are in folders. The ones you’ll use most:
+Scripts are organized into folders. The ones you’ll use most:
 
-| Folder | What’s in it |
+| Folder | What’s inside |
 |---|---|
-| `farm` | Gold, levels, reputations, class ranks |
-| `dailies` | Daily quests, one by one or all together (`0AllDailies`) |
-| `nation`, `legion`, `hollowborn`, `good`, `evil`, `chaos` | Each faction’s items, classes and quests |
-| `story` | Whole storylines, to unlock maps and quests |
-| `seasonal` | Holidays and other events |
-| `ultraslw`, `ultrasv3`, `army` | Ultra bosses and scripts for several accounts |
+| `farm` | Gold, levels, reputations, and class ranks |
+| `dailies` | Daily quests, individually or all at once (`0AllDailies`) |
+| `nation`, `legion`, `hollowborn`, `good`, `evil`, `chaos` | Items, classes, and quests for each faction |
+| `story` | Full storylines to unlock maps and quests |
+| `seasonal` | Holiday and seasonal events |
+| `ultraslw`, `ultrasv3`, `army` | Ultra bosses and multi-account scripts |
 
-A name that ends in `[Mem]` needs a membership. Type part of a word if the whole word finds nothing.
+Names ending in `[Mem]` require a membership. If a full word returns no results, try searching with part of the word.
 
-## Choose its options
+## Configuring script options
 
-Many scripts have options: which pet, how many, which sword. They show when you start the script. To change them before, load the script and open **Scripts > Edit Script Options**.
+Many scripts have options — such as which pet to use, how many items to farm, or which weapon to pick. They pop up when you start the script. To configure them ahead of time, load the script and open **Scripts > Edit Script Options**.
 
-Some settings are the same for every script: your farming class, your boss class, private rooms, what to do at the end. Those are in **Options > CoreBots**, one set for each character. Set your classes there first. Most scripts fight better for it.
+Other settings apply across every script: your farming class, boss class, private rooms, and what to do when a run finishes. You’ll find those under **Options > CoreBots**, saved separately per character. Set your classes there first — most scripts perform much better once you do.
 
-## While it runs
+## While a script is running
 
-The **Script Loader** shows the script’s state and its log. A log that says nothing for five minutes turns amber, which is worth a look.
+The **Script Loader** shows the current status and live log. If nothing appears in the log for five minutes, the indicator turns amber so you know to check on it.
 
-- **Pause** holds the script where it is.
-- **Stop** ends it. If it doesn’t stop, **Force Stop** shows up a moment later.
-- **Combat > Stats** counts kills, deaths, pickups, quests and relogins.
+- **Pause** holds the script right where it is.
+- **Stop** ends the run. If it doesn’t stop right away, **Force Stop** appears a moment later.
+- **Combat > Stats** tracks kills, deaths, pickups, completed quests, and relogins.
 
-When the connection drops, Turu logs in again and starts the script again. Scripts check what you already have, so it carries on from there.
+If you disconnect, Turu logs back in and restarts the script automatically. Since scripts check what you already have, they pick up right where they left off.
 
-## Keep scripts up to date
+## Keeping scripts up to date
 
-Search Scripts marks the scripts that have an update. **Update all** takes care of them. To have it done for you, turn on **Auto Update Scripts** in **Options > Application**. A script you changed yourself is never overwritten unless you ask.
+Search Scripts highlights any scripts with available updates. Click **Update all** to update them in one go. To keep them updated automatically, enable **Auto Update Scripts** under **Options > Application**. Scripts you’ve edited yourself are never overwritten unless you explicitly ask.
 
-## Use your own file
+## Loading your own script
 
-On a PC, **Load Script** in the Script Loader (or F9) opens a `.ts` file from your disk. To write one, see [Writing scripts](../../developers/writing-scripts/).
+On PC, click **Load Script** in the Script Loader (or press F9) to open a local `.ts` file. To learn how to write your own, see [Writing scripts](../../developers/writing-scripts/).

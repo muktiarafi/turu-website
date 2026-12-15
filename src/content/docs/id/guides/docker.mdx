@@ -1,12 +1,12 @@
 ---
 title: Docker
-description: Jalankan Turu di dalam container, satu untuk tiap akun.
+description: Jalankan Turu di dalam container, satu container untuk tiap akun.
 order: 8
 art: lite
 risk: true
 ---
 
-Belum ada image siap pakai: kamu membuatnya dari kode sumber. Kamu butuh Git dan Docker dengan Compose.
+Saat ini belum ada image siap pakai di registry, jadi kamu perlu build langsung dari source code. Pastikan Git dan Docker Compose sudah terpasang.
 
 ```bash
 git clone https://github.com/muktiarafi/turu.git
@@ -15,42 +15,42 @@ git submodule update --init ruffle
 cp docker/turu.env.example docker/main.env
 ```
 
-Isi `docker/main.env`: akun, kata sandinya, server yang sepi, dan script-nya. Lalu:
+Isi `docker/main.env` dengan data akun, password, server yang sepi, dan script yang mau dijalankan. Lalu jalankan:
 
 ```bash
 docker compose up -d --build
 docker compose logs -f main
 ```
 
-Build pertama agak lama. Berikutnya lebih cepat.
+Build pertama memang agak lama, tapi build berikutnya akan jauh lebih cepat.
 
-## Image yang kecil
+## Image versi ringan
 
-Untuk membuat Headless Lite saja, tanpa pemutar Flash:
+Untuk membangun versi Headless Lite saja tanpa pemutar Flash:
 
 ```bash
 docker build --target protocol -t turu-headless .
 ```
 
-Pustaka yang dibutuhkan jauh lebih sedikit. Kalau script macet di sebuah map, pakai image lengkapnya.
+Dependensinya jauh lebih sedikit. Kalau ada script yang macet di map tertentu, gunakan image lengkapnya.
 
-## Buka monitornya
+## Membuka Turu Monitor
 
-Isi `TURU_MONITOR` di berkas env, lalu ambil kuncinya:
+Isi `TURU_MONITOR` di file env, lalu ambil access key-nya:
 
 ```bash
 docker compose exec main cat /data/monitor-key
 ```
 
-Buka `http://localhost:9021/#key=` dengan kunci itu setelah tanda `=`. Compose hanya membuka port di mesin itu sendiri.
+Buka `http://localhost:9021/#key=` lalu tempel key tersebut setelah tanda `=`. Secara default, Compose hanya membuka port di mesin lokal.
 
-## Tambah akun
+## Menambah akun lain
 
-Tambahkan satu service untuk tiap akun di `compose.yaml`. Contohnya sudah ada di berkas itu, dalam bentuk komentar. Beri masing-masing berkas env dan port sendiri, dan simpan semuanya di volume `turu-data`: dari situlah Butler dan monitor menemukan mereka.
+Tambahkan service baru untuk setiap akun di `compose.yaml` — contohnya sudah tersedia dalam bentuk komentar di file tersebut. Beri masing-masing file env dan port sendiri, tapi tetap gunakan volume `turu-data` yang sama agar Butler dan monitor bisa saling mengenali.
 
-## Perbarui
+## Update
 
-Ambil kode terbaru, lalu build lagi:
+Tarik kode terbaru dari Git, lalu build ulang:
 
 ```bash
 git pull && git submodule update --init ruffle

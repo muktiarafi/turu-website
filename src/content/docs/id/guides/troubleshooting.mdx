@@ -1,49 +1,49 @@
 ---
-title: Kalau ada masalah
+title: Mengatasi masalah
 short: Mengatasi masalah
-description: Masalah yang paling sering ditemui, dan cara mengatasinya.
+description: Masalah yang paling sering ditemui saat memakai Turu dan cara cepat menyelesaikannya.
 order: 9
 art: fix
 ---
 
 ## Turu tidak mau terbuka
 
-**Windows bilang tidak mengenal aplikasinya.** Pilih **More info**, lalu **Run anyway**.
+**Windows menampilkan peringatan SmartScreen.** Klik **More info**, lalu **Run anyway**.
 
-**macOS bilang tidak bisa memeriksa aplikasinya.** Buka **System Settings > Privacy & Security**, lalu pilih **Open Anyway**. Cukup sekali.
+**macOS bilang aplikasi tidak bisa diverifikasi.** Buka **System Settings > Privacy & Security**, lalu klik **Open Anyway**. Ini cukup dilakukan sekali.
 
-**Linux bilang ada pustaka yang kurang.** Perintah ini menunjukkan yang mana:
+**Linux melaporkan ada library yang hilang.** Jalankan perintah ini untuk melihat mana yang kurang:
 
 ```bash
 ldd ./turu | grep "not found"
 ```
 
-**Android tidak mau memasangnya.** HP kamu harus 64-bit (arm64) dengan Android 8 atau lebih baru. Kalau muncul pesan bentrok dengan aplikasi lain, berarti ada Turu dari sumber lain: hapus dulu yang itu.
+**Android gagal memasang APK.** Pastikan HP-mu 64-bit (arm64) dengan Android 8 atau lebih baru. Jika muncul pesan konflik paket, artinya ada versi Turu dari sumber lain yang sudah terpasang — hapus dulu versi lama tersebut.
 
-## Android menutup Turu di tengah malam
+## Android menutup Turu saat ditinggal semalaman
 
-1. Di setelan HP, buka halaman baterai untuk Turu, lalu pilih **Unrestricted** (Tanpa batasan). HP Xiaomi, Samsung, dan Huawei punya daftar tambahan untuk aplikasi yang boleh jalan di latar belakang: masukkan Turu ke sana juga.
-2. Biarkan charger tercolok, dan matikan Penghemat Baterai.
-3. Kurangi tab, atau jalankan sebagian sebagai Headless Lite. **Logs > Crashes** memberi tahu kalau Android menghentikan sebuah tab karena memori habis.
+1. Di pengaturan HP, buka menu baterai untuk Turu lalu pilih **Unrestricted** (Tanpa batasan). HP Xiaomi, Samsung, dan Huawei punya pengaturan tambahan untuk aplikasi yang boleh jalan di latar belakang — masukkan Turu ke daftar pengecualian di sana juga.
+2. Biarkan HP tetap tercolok charger, dan matikan mode Penghemat Baterai.
+3. Kurangi jumlah tab yang aktif, atau jalankan sebagian akun sebagai Headless Lite. Buka **Logs > Crashes** untuk melihat apakah Android mematikan tab karena kehabisan RAM.
 
-## Gim tampil kacau, atau sering crash
+## Tampilan game bermasalah atau sering crash
 
-Di Android, coba [Turu Mas](../../tutorials/turu-mas/). Di PC, buka **Options > Application**, pakai **Clear Flash Cache**, lalu buka ulang Turu.
+Di Android, coba gunakan [Turu Mas](../../tutorials/turu-mas/). Di PC, buka **Options > Application**, klik **Clear Flash Cache**, lalu buka ulang Turu.
 
-## Script berhenti, atau diam saja
+## Script berhenti atau diam saja
 
-- Baca baris terakhir **SCRIPT LOG**. Biasanya alasannya ada di sana.
-- Perbarui script-nya di **Search Scripts**.
-- Periksa **Options > CoreBots**: script yang tidak menemukan class atau gear kamu tidak bisa bertarung.
-- Pastikan karaktermu bisa mengerjakan quest itu secara manual. Banyak yang butuh cerita tertentu dulu.
-- Kosongkan tas. Inventory yang penuh menghentikan hampir semuanya.
+- Cek baris-baris terakhir di **SCRIPT LOG** — penyebabnya biasanya tertulis jelas di sana.
+- Perbarui script lewat **Search Scripts**.
+- Cek pengaturan di **Options > CoreBots**: kalau script tidak menemukan class atau gear yang sesuai, karakter tidak akan bisa bertarung.
+- Pastikan karaktermu memang bisa mengerjakan quest tersebut secara manual. Banyak quest butuh menyelesaikan alur cerita tertentu lebih dulu.
+- Kosongkan tas. Inventory yang penuh bisa bikin hampir semua script macet.
 
-## Tidak masuk lagi
+## Bot tidak login ulang
 
-Di **Options > Game**, nyalakan **Auto Relogin** dan pilih **Relogin Server** yang sepi. Kalau server penuh, Turu menunggu sampai ada tempat.
+Di **Options > Game**, pastikan **Auto Relogin** aktif dan pilih **Relogin Server** yang sepi. Kalau server penuh, Turu harus menunggu sampai ada slot kosong.
 
-Kalau gim bilang akunmu dinonaktifkan, itu blokir. Turu tidak bisa mengubahnya.
+Jika game menampilkan pesan bahwa akunmu dinonaktifkan, artinya akun kena ban. Turu tidak bisa mengubah status tersebut.
 
 ## Minta bantuan
 
-[Buka issue](https://github.com/muktiarafi/turu/issues) berisi apa yang kamu lakukan, apa yang terjadi, dan log script-nya (**Copy** di Script Loader). Hapus dulu nama akunmu. Di Android, **Logs** punya tombol **Report** yang mengirim log langsung ke developer, tanpa nama akun. **Send Crash Reports** harus menyala.
+[Buka issue di GitHub](https://github.com/muktiarafi/turu/issues) dengan menyertakan langkah yang kamu lakukan, masalah yang terjadi, dan isi log script (klik **Copy** di Script Loader). Pastikan kamu menghapus nama akunmu lebih dulu. Di Android, menu **Logs** punya tombol **Report** untuk mengirim log langsung ke developer tanpa menyertakan nama akun (membutuhkan **Send Crash Reports** dalam keadaan aktif).

@@ -1,47 +1,47 @@
 ---
 title: Script
-description: Script adalah daftar apa yang di-farm, dan caranya. Kamu cari satu, jalankan, dan ia yang main.
+description: Script adalah urutan aksi untuk farming secara otomatis. Tinggal cari, jalankan, dan biarkan bot yang main.
 order: 1
 art: library
 ---
 
-Buka **Scripts > Search Scripts**, ketik yang kamu mau, lalu tekan **Start**. Turu mengunduh script beserta semua yang dibutuhkannya, memuatnya, dan menjalankannya. **Load** sama saja, tapi belum menjalankannya.
+Buka **Scripts > Search Scripts**, ketik yang kamu cari, lalu tekan **Start**. Turu akan mengunduh script beserta semua file pendukungnya, memuat, dan langsung menjalankannya. Tombol **Load** melakukan hal yang sama tanpa langsung menjalankan script.
 
-## Cari yang tepat
+## Mencari script yang tepat
 
-Script dikelompokkan dalam folder. Yang paling sering dipakai:
+Script dikelompokkan ke dalam folder. Ini yang paling sering dipakai:
 
 | Folder | Isinya |
 |---|---|
-| `farm` | Gold, level, reputasi, rank class |
+| `farm` | Gold, level, reputasi, dan rank class |
 | `dailies` | Quest harian, satu per satu atau sekaligus (`0AllDailies`) |
 | `nation`, `legion`, `hollowborn`, `good`, `evil`, `chaos` | Item, class, dan quest tiap faksi |
-| `story` | Cerita lengkap, untuk membuka map dan quest |
-| `seasonal` | Hari raya dan event lain |
-| `ultraslw`, `ultrasv3`, `army` | Bos ultra dan script untuk beberapa akun |
+| `story` | Alur cerita lengkap untuk membuka map dan quest |
+| `seasonal` | Event musiman dan hari raya |
+| `ultraslw`, `ultrasv3`, `army` | Ultra boss dan script untuk beberapa akun |
 
-Nama yang berakhiran `[Mem]` butuh membership. Kalau satu kata utuh tidak ketemu, ketik sebagian saja.
+Nama yang berakhiran `[Mem]` khusus untuk akun member. Kalau pencarian dengan kata lengkap tidak ketemu, coba ketik sebagian katanya saja.
 
-## Atur opsinya
+## Mengatur opsi script
 
-Banyak script punya opsi: pet yang mana, berapa banyak, pedang yang mana. Opsinya muncul saat script dijalankan. Untuk mengubahnya lebih dulu, muat script-nya, lalu buka **Scripts > Edit Script Options**.
+Banyak script punya opsi tambahan — misalnya pet yang dipakai, jumlah item, atau pilihan pedang. Opsi ini akan muncul saat script dijalankan. Kalau mau mengaturnya lebih dulu, muat script-nya lalu buka **Scripts > Edit Script Options**.
 
-Beberapa setelan berlaku untuk semua script: class untuk farming, class untuk bos, room privat, dan apa yang dilakukan di akhir. Itu ada di **Options > CoreBots**, satu set untuk tiap karakter. Atur class kamu di sana dulu. Kebanyakan script jadi bertarung lebih baik.
+Ada juga pengaturan yang berlaku untuk semua script: class farming, class boss, room privat, dan aksi setelah selesai. Semua ada di **Options > CoreBots**, dan disimpan terpisah untuk tiap karakter. Sebaiknya atur class-mu di sini dulu supaya performa kebanyakan script jauh lebih optimal.
 
-## Saat script jalan
+## Saat script berjalan
 
-**Script Loader** menunjukkan status script dan log-nya. Kalau log diam selama lima menit, tandanya menjadi kuning. Saat itu ada baiknya kamu cek.
+**Script Loader** menampilkan status script dan log aktivitasnya. Kalau log tidak bergerak selama lima menit, indikatornya berubah menjadi kuning — tanda sebaiknya kamu cek.
 
-- **Pause** menahan script di tempatnya.
-- **Stop** mengakhirinya. Kalau tidak mau berhenti, **Force Stop** muncul sesaat kemudian.
-- **Combat > Stats** menghitung kill, kematian, item yang diambil, quest, dan relogin.
+- **Pause** menjeda script di posisinya saat ini.
+- **Stop** menghentikan script. Kalau script tidak kunjung berhenti, tombol **Force Stop** akan muncul beberapa saat kemudian.
+- **Combat > Stats** mencatat jumlah kill, kematian, drop yang diambil, quest selesai, dan relogin.
 
-Kalau koneksi putus, Turu masuk lagi dan menjalankan script dari awal. Script memeriksa apa yang sudah kamu punya, jadi ia lanjut dari situ.
+Kalau koneksi terputus, Turu otomatis login ulang dan menjalankan script kembali. Karena script mengecek progres yang sudah kamu punya, farming akan langsung lanjut dari titik terakhir.
 
-## Perbarui script
+## Memperbarui script
 
-Search Scripts menandai script yang punya pembaruan. **Update all** membereskan semuanya. Supaya otomatis, nyalakan **Auto Update Scripts** di **Options > Application**. Script yang kamu ubah sendiri tidak pernah ditimpa, kecuali kamu memintanya.
+Search Scripts memberi tanda pada script yang punya update. Klik **Update all** untuk memperbarui semuanya sekaligus. Biar otomatis, aktifkan **Auto Update Scripts** di **Options > Application**. Script yang sudah kamu edit sendiri tidak akan ditimpa tanpa izinmu.
 
-## Pakai berkasmu sendiri
+## Memakai file script sendiri
 
-Di PC, **Load Script** di Script Loader (atau F9) membuka berkas `.ts` dari disk. Untuk menulis script, baca [Writing scripts](../../developers/writing-scripts/) (bahasa Inggris).
+Di PC, klik **Load Script** di Script Loader (atau tekan F9) untuk membuka file `.ts` dari komputermu. Kalau mau belajar menulis script sendiri, baca [Writing scripts](../../developers/writing-scripts/) (dalam bahasa Inggris).

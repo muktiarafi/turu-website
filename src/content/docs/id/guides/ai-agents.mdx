@@ -1,25 +1,25 @@
 ---
 title: Sambungkan agen AI
 short: Agen AI
-description: Biarkan Claude Code, Gemini CLI, atau klien MCP lain melihat karaktermu dan bermain lewat Turu.
+description: Biarkan Claude Code, Gemini CLI, atau klien MCP lainnya melihat karaktermu dan bermain lewat Turu.
 order: 7
 art: agent
 risk: true
 ---
 
-Turu membawa program kecil, `turu-mcp`, yang dijalankan sendiri oleh agen AI. Letaknya di samping `turu` di dalam unduhan. Di macOS ada di `Turu.app/Contents/MacOS/`.
+Turu sudah dilengkapi program pendamping bernama `turu-mcp` yang otomatis dijalankan oleh agen AI. Lokasinya sejajar dengan binary `turu` di folder unduhan. Di macOS, file-nya ada di `Turu.app/Contents/MacOS/`.
 
-## 1. Jalankan Turu dengan API menyala
+## 1. Jalankan Turu dengan API aktif
 
 ```bash
 turu --api=127.0.0.1:9091
 ```
 
-Di **Options > Game**, pilih **Relogin Server** yang sepi, misalnya Yorumi. Agen tidak mau mulai kalau isinya masih Twilly, Artix, atau Alteon.
+Di **Options > Game**, atur **Relogin Server** ke server yang sepi, misalnya Yorumi. Agen AI akan menolak berjalan jika server masih disetel ke Twilly, Artix, atau Alteon.
 
-## 2. Cari token untuk agen
+## 2. Ambil token untuk agen
 
-Turu membuat berkas bernama `agent-token` di folder datanya saat pertama kali:
+Saat pertama dijalankan, Turu membuat file bernama `agent-token` di folder datanya:
 
 | Sistem | Folder data |
 |---|---|
@@ -27,9 +27,9 @@ Turu membuat berkas bernama `agent-token` di folder datanya saat pertama kali:
 | macOS | `~/Library/Application Support/Turu` |
 | Linux | `~/.local/share/Turu` |
 
-Di sana juga ada `api-token`. Yang itu boleh melakukan apa saja: jangan berikan ke agen.
+Di folder yang sama juga ada `api-token`. Token yang itu punya akses penuh ke semua fitur — jangan berikan ke agen AI.
 
-## 3. Tambahkan ke klienmu
+## 3. Tambahkan ke klien AI-mu
 
 Untuk Claude Code di macOS:
 
@@ -39,21 +39,21 @@ claude mcp add turu \
   -- /Applications/Turu.app/Contents/MacOS/turu-mcp
 ```
 
-Gemini CLI memakai perintah dan variabel yang sama lewat `agy mcp add`. Klien MCP lain cukup menjalankan `turu-mcp` lewat stdio dengan `TURU_AGENT_TOKEN` terisi.
+Di Gemini CLI, gunakan perintah dan variabel yang sama lewat `agy mcp add`. Klien MCP lain cukup menjalankan `turu-mcp` lewat stdio dengan environment variable `TURU_AGENT_TOKEN`.
 
-## Lalu minta saja
+## Tinggal beri perintah
 
-- “Apa yang kurang untuk Void Highlord?”
+- “Apa yang masih kurang untuk Void Highlord?”
 - “Naikkan rank Shaman sampai 10.”
-- “Kerjakan daily, lalu simpan yang tidak perlu ke bank.”
+- “Kerjakan semua daily, lalu simpan drop yang tidak perlu ke bank.”
 
-Untuk target yang lama, agen memilih script, menjalankannya, dan mengikutinya. Ia juga bisa berpindah map, mengambil quest, bertarung, dan memakai bank sendiri.
+Untuk target jangka panjang, agen akan memilih script yang sesuai, menjalankannya, dan memantau progresnya. Agen juga bisa pindah map, ambil quest, bertarung, dan mengelola bank secara langsung.
 
-## Yang tidak bisa dilakukannya
+## Batasan keamanan agen
 
-- Ia tidak pernah mengganggu kamu: selama script milikmu jalan, perubahan darinya ditolak.
-- Paling banyak 20 perubahan per menit, dan ada jeda antara pindah map.
-- Ia tidak bisa memakai Adventure Coins, menjual atau membuang item, ganti server, atau mengirim paket mentah, kecuali kamu mengizinkannya satu per satu di dua tempat. Setelah itu pun ia bertanya setiap kali.
-- Ia tidak membaca chat gim, kecuali kamu menyalakannya. Siapa pun di gim bisa menulis di sana, dan bisa mencoba membujuk agenmu.
+- Agen tidak akan mengganggu script yang sedang kamu jalankan sendiri — permintaan perubahan dari agen otomatis ditolak selama script-mu aktif.
+- Dibatasi maksimal 20 aksi per menit, dengan jeda setiap kali berpindah map.
+- Agen tidak bisa memakai Adventure Coins, menjual atau membuang item, ganti server, atau mengirim raw packet, kecuali kamu mengizinkannya secara eksplisit di dua tempat. Setelah diizinkan pun, agen tetap akan meminta konfirmasi setiap kali.
+- Agen tidak membaca chat game kecuali kamu mengaktifkannya sendiri. Siapa pun di dalam game bisa menulis di chat dan mencoba memengaruhi agen (prompt injection).
 
-[Referensi MCP](https://github.com/muktiarafi/turu/blob/main/docs/MCP.md) (bahasa Inggris) memuat semua alat dan setelan untuk beberapa akun.
+Lihat [referensi MCP](https://github.com/muktiarafi/turu/blob/main/docs/MCP.md) (dalam bahasa Inggris) untuk daftar lengkap tool dan pengaturan multi-akun.

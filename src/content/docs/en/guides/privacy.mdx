@@ -1,29 +1,29 @@
 ---
 title: Privacy
-description: What Turu and this website know about you. It’s short.
+description: A short, plain summary of what Turu and this website collect.
 order: 10
 art: privacy
 ---
 
-Turu has no accounts, no ads and no analytics. The developer gets nothing from you, except crash reports if you say yes, and reports you send yourself.
+Turu has no accounts of its own, no ads, and no analytics. The developer receives nothing from you unless you opt into crash reports or manually send a log report.
 
 ## What stays on your device
 
-Your settings, scripts, logs and saved accounts. Passwords are in your system’s keychain, or encrypted on Android.
+Your settings, scripts, logs, and saved accounts. Passwords are stored in your operating system’s keychain on desktop, or encrypted locally on Android.
 
 ## What goes over the network
 
-- **To the game.** Turu plays AdventureQuest Worlds, so it sends Artix Entertainment’s servers what the game itself sends, your login included.
-- **To GitHub.** Scripts and updates are downloaded from there.
-- **To the developer, only if you say yes.** A crash report goes through [Sentry](https://sentry.io) and has the error, your device’s model and system, and Turu’s version. On Android it also says how many tabs were open and what they were doing, and counts sessions under a random ID. It has no account name, password, game data, screenshot or IP address.
-- **To the developer, when you press Report.** On Android, **Logs** can send your recent log lines with your phone’s model, its battery settings and how much memory Turu uses. Account names are taken out first.
+- **To the game servers.** Turu plays AdventureQuest Worlds, so it sends Artix Entertainment’s servers the same traffic the game itself sends, including your login.
+- **To GitHub.** Used to download scripts and app updates.
+- **To the developer, only if you opt in.** Crash reports go through [Sentry](https://sentry.io) and contain only the error details, device model, OS, and Turu version. On Android, reports also include how many tabs were open, their state, and session counts under a random ID. They never include your account name, password, game data, screenshots, or IP address.
+- **To the developer, when you tap Report.** On Android, **Logs** can send recent log lines along with your phone model, battery settings, and Turu’s memory usage. Account names are stripped before sending.
 
-Reports are deleted after 90 days at most.
+All reports are automatically deleted after at most 90 days.
 
-Change your answer any time in **Options > Application > Send Crash Reports**.
+You can change your preference anytime under **Options > Application > Send Crash Reports**.
 
 ## This website
 
-It sets no cookies and counts no visitors. The steps you tick and the theme you choose are kept in your browser. Your browser asks GitHub for the newest version of Turu, so GitHub, which also hosts the site, sees your IP address.
+This site sets no cookies and runs no visitor tracking. Your tutorial checklist progress and theme choice stay strictly in your browser. Because your browser fetches the latest release info from GitHub — and GitHub Pages hosts this site — GitHub sees your IP address.
 
-The [full policy](https://github.com/muktiarafi/turu/blob/main/PRIVACY.md) is in the source code.
+You can read the [full privacy policy](https://github.com/muktiarafi/turu/blob/main/PRIVACY.md) in the source repository.

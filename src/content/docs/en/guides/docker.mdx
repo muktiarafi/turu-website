@@ -1,12 +1,12 @@
 ---
 title: Docker
-description: Run Turu in a container, one for each account.
+description: Run Turu inside containers — one container per account.
 order: 8
 art: lite
 risk: true
 ---
 
-There’s no ready-made image to pull: you build it from the source. You need Git and Docker with Compose.
+There’s no prebuilt image on a registry yet, so you’ll build it directly from source. You’ll need Git and Docker with Compose.
 
 ```bash
 git clone https://github.com/muktiarafi/turu.git
@@ -15,42 +15,42 @@ git submodule update --init ruffle
 cp docker/turu.env.example docker/main.env
 ```
 
-Fill in `docker/main.env`: the account, its password, a quiet server and the script. Then:
+Edit `docker/main.env` with your account details, password, a quiet server, and the script you want to run. Then start it up:
 
 ```bash
 docker compose up -d --build
 docker compose logs -f main
 ```
 
-The first build takes a while. Later ones are faster.
+The first build takes a while, but subsequent builds are much faster.
 
-## The small image
+## Lightweight image
 
-To build only Headless Lite, without the game’s Flash player:
+To build only Headless Lite without the Flash player:
 
 ```bash
 docker build --target protocol -t turu-headless .
 ```
 
-It needs far fewer libraries. If a script gets stuck on a map, use the full image.
+This image needs far fewer dependencies. If a script gets stuck on a map, switch back to the full image.
 
-## Open the monitor
+## Opening Turu Monitor
 
-Set `TURU_MONITOR` in the env file, then get the key:
+Set `TURU_MONITOR` in your env file, then grab the generated access key:
 
 ```bash
 docker compose exec main cat /data/monitor-key
 ```
 
-Open `http://localhost:9021/#key=` with the key after the `=`. Compose only opens the port on the machine itself.
+Open `http://localhost:9021/#key=` with your key appended after the `=`. By default, Compose only binds the port on localhost.
 
-## More accounts
+## Running more accounts
 
-Add a service for each account in `compose.yaml`. There’s one in the file already, commented out. Give each its own env file and port, and keep them all on the `turu-data` volume: that’s how Butler and the monitor find them.
+Add a service for each additional account in `compose.yaml` (there’s already a commented-out example in the file). Give each container its own env file and port, and keep them all on the shared `turu-data` volume so Butler and Turu Monitor can discover each other.
 
-## Update
+## Updating
 
-Pull the new source and build again:
+Pull the latest changes and rebuild:
 
 ```bash
 git pull && git submodule update --init ruffle

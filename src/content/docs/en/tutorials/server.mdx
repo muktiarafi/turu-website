@@ -1,14 +1,14 @@
 ---
 title: Set up Turu on a server
 short: A server
-description: No screen, no graphics card. Turu logs in, runs your script, and you watch it from a browser.
+description: No display, no GPU needed. Turu logs in, runs your script, and lets you monitor everything from a browser.
 order: 4
 art: server
 risk: true
 ---
 
-<Step title="Put Turu on the server" art="markTerminal">
-You need a 64-bit (x86_64) Linux server. On Debian or Ubuntu:
+<Step title="Install Turu on the server" art="markTerminal">
+You’ll need a 64-bit (x86_64) Linux server. On Debian or Ubuntu:
 
 <Curl of="linux" />
 
@@ -18,15 +18,15 @@ sudo tar -xzf turu-*-linux-x86_64.tar.gz -C /opt/turu
 sudo apt install libasound2 libudev1 libssl3 libfontconfig1 libfreetype6
 ```
 
-On Ubuntu 24.04 the first library is called `libasound2t64`. Then check that nothing is missing. This should print nothing:
+On Ubuntu 24.04, the first package is named `libasound2t64`. Next, check that no libraries are missing — this command should print nothing:
 
 ```bash
 ldd /opt/turu/turu | grep "not found"
 ```
 </Step>
 
-<Step title="Run a script once" art="markStart">
-Put the password in a variable, not in the command: other users on the server can read commands.
+<Step title="Run a test script" art="markStart">
+Pass your password through an environment variable instead of a command argument, since other users on the machine can see running commands.
 
 ```bash
 read -rs TURU_PASSWORD && export TURU_PASSWORD
@@ -34,25 +34,25 @@ read -rs TURU_PASSWORD && export TURU_PASSWORD
   --user Questwalker --server Yorumi --run-script farm/GoldFarm
 ```
 
-Turu logs in, downloads the script and starts it. Ctrl+C stops the script, logs out and quits.
+Turu logs in, downloads the script, and starts running it. Press Ctrl+C to stop the script, log out, and exit.
 
-`--backend=protocol` is **Headless Lite**: it speaks the game’s protocol without running the game. If a script gets stuck on a map, leave that flag out. Turu then runs the whole game, without drawing it, and needs more memory.
+`--backend=protocol` enables **Headless Lite**: it talks directly to the game server without running the Flash client. If a script gets stuck on a specific map, drop that flag — Turu will run the full game engine without rendering graphics, at the cost of more memory.
 
-`--server` is also where Turu logs back in after the connection drops, so pick a quiet one.
+`--server` is also used when reconnecting after a disconnect, so pick a quiet one.
 </Step>
 
-<Step title="Watch it from your browser" art="markWatch">
-Add `--monitor=127.0.0.1:9021` to the command. On your own computer, open a tunnel:
+<Step title="Monitor from your browser" art="markWatch">
+Add `--monitor=127.0.0.1:9021` to the command above. From your own computer, open an SSH tunnel:
 
 ```bash
 ssh -L 9021:127.0.0.1:9021 you@server
 ```
 
-Then open `http://localhost:9021`. [Turu Monitor](../../guides/turu-monitor/) shows what the bot is doing, its log, and a Stop button.
+Then open `http://localhost:9021` in your browser. [Turu Monitor](../../guides/turu-monitor/) shows what your bot is doing, its live log, and a Stop button.
 </Step>
 
-<Step title="Make it stay up" art="markLoop">
-A service starts Turu with the server and starts it again after a crash. Make a user for it:
+<Step title="Keep it running in the background" art="markLoop">
+A systemd service starts Turu on boot and restarts it if it crashes. First, create a dedicated user:
 
 ```bash
 sudo useradd -r -m -d /var/lib/turu turu
@@ -83,7 +83,7 @@ RestartSec=30
 WantedBy=multi-user.target
 ```
 
-And this in `/etc/turu/main.env`, with your own values:
+Then fill in `/etc/turu/main.env` with your own details:
 
 ```bash
 TURU_USER=Questwalker
@@ -94,16 +94,16 @@ TURU_ARGS=--monitor=127.0.0.1:9021
 ```
 </Step>
 
-<Step title="Start it and log out" art="markBattery">
+<Step title="Start the service and log out" art="markBattery">
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now turu@main
 journalctl -u turu@main -f
 ```
 
-The last command follows the log. Ctrl+C leaves the log, not the bot.
+The last command streams the live log. Press Ctrl+C to exit the log view — the bot keeps running.
 
-For a second account, make another `.env` file, such as `alt.env`, and start `turu@alt`. To see both on the same page, let it report to the first:
+For a second account, create another `.env` file (such as `alt.env`) and start `turu@alt`. To see both accounts on the same monitor page, point the second one to the first:
 
 ```bash
 TURU_ARGS=--report-to http://127.0.0.1:9021

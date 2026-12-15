@@ -1,49 +1,49 @@
 ---
 title: Turu Monitor
-description: A web page that shows all your bots. Open it on your phone and stop or start them from there.
+description: A built-in web dashboard for all your bots. Open it on your phone to check in, start, or stop them remotely.
 order: 6
 art: monitor
 ---
 
-In **Options > Application**, under Monitor, turn on **Enable Web Monitor** and **Allow Other Devices**. Press **Show** beside **Phone QR Code** and scan it with your phone. Both have to be on the same network.
+In **Options > Application**, under Monitor, turn on **Enable Web Monitor** and **Allow Other Devices**. Click **Show** next to **Phone QR Code** and scan it with your phone. Make sure both devices are on the same network.
 
 <div style="max-width:26rem"><DemoMonitor lang={props.lang} /></div>
 
-## What you see
+## What you’ll see
 
-Each bot has a row: what it’s doing, for how long, in which map, and the last hour as a line. Open one for its log, its history and its script options. A bot that needs you, because its script failed or it can’t log in, is at the top.
+Each bot gets its own row showing what it’s doing, how long it’s been running, which map it’s in, and a sparkline of the last hour. Tap any row to view its log, run history, and script options. Bots that need attention — like a failed script or login issue — are pinned to the top.
 
-You can start, stop and pause scripts, log in again, and send bots to a map. To only look, turn off **Allow Control**.
+From here, you can start, stop, or pause scripts, trigger a relogin, and send bots to a map. If you want a read-only view, turn off **Allow Control**.
 
-## Keep the link to yourself
+## Keep the link private
 
-The link holds a key. Anyone who has it can control your bots. If you shared it by mistake, press **Regenerate Key**, and the old link stops working.
+The monitor URL contains an access key, so anyone with the link can control your bots. If you accidentally share it, click **Regenerate Key** to invalidate the old link immediately.
 
-## From outside your home
+## Accessing from outside your home network
 
-Don’t open the port to the internet. Use a private network such as Tailscale, or a tunnel to the machine Turu runs on:
+Never expose the monitor port directly to the public internet. Use a private VPN like Tailscale, or set up an SSH tunnel to the machine running Turu:
 
 ```bash
 ssh -L 9021:127.0.0.1:9021 you@your-machine
 ```
 
-Then open `http://localhost:9021`.
+Then open `http://localhost:9021` in your browser.
 
-## Several machines
+## Monitoring multiple machines
 
-One machine shows the page, and the others report to it.
+One machine can act as your main dashboard while your other devices report into it.
 
-1. On the first, turn on the monitor and **Allow Other Devices**, then press **Copy Report Settings**.
-2. On each of the others, fill in **Report To** and **Push Key** under Report.
+1. On the main machine, enable the monitor and **Allow Other Devices**, then click **Copy Report Settings**.
+2. On each of the other machines, paste **Report To** and **Push Key** under Report.
 
-A server does the same with a flag and a variable:
+On a headless server, pass the push key and report URL like this:
 
 ```bash
-export TURU_MONITOR_PUSH_KEY='the push key'
+export TURU_MONITOR_PUSH_KEY='your-push-key'
 turu --headless --user Moonpetal --server Yorumi --run-script farm/GoldFarm \
   --report-to http://192.168.1.20:9021
 ```
 
-## Messages on Discord
+## Discord notifications
 
-In **Options > Application**, under Webhooks, paste a Discord webhook URL and choose what to hear about: scripts that start and end, drops you’re waiting for, or a regular sign of life. **Test** sends one now.
+In **Options > Application**, under Webhooks, paste a Discord webhook URL and pick what you want updates on: script starts and stops, rare drops you’re waiting for, or periodic heartbeats. Click **Test** to send a sample message right away.

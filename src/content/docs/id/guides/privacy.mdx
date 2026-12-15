@@ -1,29 +1,29 @@
 ---
 title: Privasi
-description: Apa yang diketahui Turu dan situs ini tentang kamu. Singkat saja.
+description: Apa saja data yang dikumpulkan Turu dan situs ini. Singkat dan jelas.
 order: 10
 art: privacy
 ---
 
-Turu tidak punya akun, iklan, atau analitik. Developer tidak menerima apa pun darimu, kecuali laporan crash kalau kamu setuju, dan laporan yang kamu kirim sendiri.
+Turu tidak punya sistem akun sendiri, tidak ada iklan, dan tidak ada analitik. Developer tidak menerima data apa pun darimu, kecuali laporan crash (jika kamu mengizinkannya) dan laporan yang kamu kirim sendiri secara manual.
 
-## Yang tetap di perangkatmu
+## Yang tetap tersimpan di perangkatmu
 
-Setelan, script, log, dan akun yang kamu simpan. Kata sandi ada di keychain sistem, atau terenkripsi di Android.
+Pengaturan, script, log, dan daftar akun yang kamu simpan. Password disimpan aman di keychain sistem operasi, atau terenkripsi secara lokal di Android.
 
 ## Yang dikirim lewat jaringan
 
-- **Ke gim.** Turu memainkan AdventureQuest Worlds, jadi ia mengirim ke server Artix Entertainment apa yang dikirim gimnya sendiri, termasuk login kamu.
-- **Ke GitHub.** Script dan pembaruan diunduh dari sana.
-- **Ke developer, hanya kalau kamu setuju.** Laporan crash dikirim lewat [Sentry](https://sentry.io) dan berisi pesan kesalahannya, model dan sistem perangkat, serta versi Turu. Di Android juga disebutkan berapa tab yang terbuka dan sedang apa, dan sesi dihitung dengan ID acak. Tidak ada nama akun, kata sandi, data gim, tangkapan layar, atau alamat IP.
-- **Ke developer, saat kamu menekan Report.** Di Android, **Logs** bisa mengirim baris log terakhir beserta model HP, setelan baterainya, dan pemakaian memori Turu. Nama akun dihapus lebih dulu.
+- **Ke server game.** Karena Turu menjalankan AdventureQuest Worlds, data yang dikirim ke server Artix Entertainment sama persis seperti saat kamu main biasa, termasuk proses login.
+- **Ke GitHub.** Digunakan untuk mengunduh daftar script dan pembaruan aplikasi.
+- **Ke developer, hanya jika kamu setuju.** Laporan crash dikirim lewat [Sentry](https://sentry.io) dan hanya berisi detail error, model dan OS perangkat, serta versi Turu. Di Android, laporan juga menyertakan jumlah tab yang terbuka, statusnya, dan hitungan sesi menggunakan ID acak. Tidak ada nama akun, password, data game, tangkapan layar, maupun alamat IP.
+- **Ke developer, saat kamu menekan Report.** Di Android, menu **Logs** bisa mengirim baris log terakhir beserta model HP, pengaturan baterai, dan penggunaan RAM Turu. Nama akun otomatis disaring sebelum dikirim.
 
-Laporan dihapus paling lama setelah 90 hari.
+Semua laporan dihapus paling lama dalam 90 hari.
 
-Ubah jawabanmu kapan saja di **Options > Application > Send Crash Reports**.
+Kamu bisa mengubah pilihanmu kapan saja di **Options > Application > Send Crash Reports**.
 
 ## Situs ini
 
-Situs ini tidak memasang cookie dan tidak menghitung pengunjung. Langkah yang kamu centang dan tema yang kamu pilih disimpan di browser kamu. Browser kamu bertanya ke GitHub soal versi terbaru Turu, jadi GitHub, yang juga menjadi tempat situs ini, melihat alamat IP kamu.
+Situs ini tidak menggunakan cookie dan tidak melacak pengunjung. Checklist langkah yang kamu centang dan pilihan tema hanya disimpan di browser-mu sendiri. Browser mengambil info versi terbaru Turu langsung dari GitHub — dan karena situs ini juga di-host di GitHub Pages, GitHub akan melihat alamat IP-mu.
 
-[Kebijakan lengkapnya](https://github.com/muktiarafi/turu/blob/main/PRIVACY.md) (bahasa Inggris) ada di kode sumber.
+[Kebijakan privasi lengkapnya](https://github.com/muktiarafi/turu/blob/main/PRIVACY.md) (dalam bahasa Inggris) bisa dibaca langsung di repositori source code.

@@ -1,35 +1,35 @@
 ---
 title: Scheduler
-description: Susun beberapa script berurutan. Satu selesai, berikutnya mulai.
+description: Susun beberapa script dalam satu antrean. Begitu satu selesai, berikutnya langsung jalan.
 order: 2
 art: scheduler
 ---
 
-Buka **Scripts > Scheduler**, tekan **+ Add scripts**, lalu pilih **Queue** di samping tiap script yang kamu mau. Tekan **Start queue**, lalu tidur.
+Buka **Scripts > Scheduler**, klik **+ Add scripts**, lalu pilih **Queue** di samping tiap script yang ingin dijalankan. Tekan **Start queue**, lalu tinggal tidur.
 
 <DemoQueue lang={props.lang} />
 
-## Taruh yang panjang di akhir
+## Taruh script tanpa batas di urutan terakhir
 
-Script berikutnya mulai setelah yang sebelumnya *selesai*. Script yang farming sampai jumlahnya cukup akan selesai sendiri. Script tanpa target, misalnya yang mengumpulkan gold sampai kamu hentikan, tidak pernah memberi giliran. Taruh di urutan terakhir.
+Script berikutnya baru mulai setelah script sebelumnya *selesai*. Script dengan target item akan berhenti sendiri begitu target tercapai. Sebaliknya, script tanpa target — misalnya farming gold terus-menerus — tidak akan pernah selesai sampai kamu hentikan. Jadi, taruh script seperti itu di urutan paling akhir.
 
-Ubah urutannya dengan **Move up** dan **Move down** di menu tiap script (⋮).
+Kamu bisa mengatur urutannya lewat **Move up** dan **Move down** di menu tiap script (⋮).
 
-## Opsi untuk tiap giliran
+## Opsi terpisah untuk tiap antrean
 
-Tiap giliran punya opsinya sendiri: script yang sama bisa ada dua kali, untuk dua item berbeda. Buka **Script options** di menunya. Scheduler tidak akan berhenti untuk menanyakan opsi, jadi atur sekarang.
+Setiap baris di antrean punya opsi sendiri, jadi script yang sama bisa dimasukkan dua kali untuk target item berbeda. Buka **Script options** lewat menunya. Karena Scheduler tidak akan berhenti untuk menanyakan opsi di tengah jalan, pastikan semua sudah diatur sebelum mulai.
 
-## Kalau ada yang salah
+## Kalau terjadi error di tengah jalan
 
 | Status | Artinya |
 |---|---|
-| Completed | Script selesai. Kalau kamu menekan **Stop Script**, itu juga dihitung selesai: yang berikutnya mulai. |
-| Failed | Script tidak bisa dijalankan. Yang berikutnya mulai. |
-| File Not Found | Script-nya tidak ada di perangkat ini. Unduh di Search Scripts. |
-| Disconnected | Koneksi putus. Scheduler menunggu sampai masuk lagi, lalu melanjutkan script yang sama. |
+| Completed | Script selesai. Menekan **Stop Script** juga dihitung selesai, sehingga script berikutnya langsung jalan. |
+| Failed | Script gagal dijalankan. Antrean lanjut ke script berikutnya. |
+| File Not Found | File script belum ada di perangkatmu. Unduh dulu lewat Search Scripts. |
+| Disconnected | Koneksi putus. Scheduler menunggu sampai login ulang berhasil, lalu melanjutkan script yang sama. |
 
-Untuk menghentikan semuanya, tekan **Stop queue**.
+Untuk menghentikan seluruh antrean, tekan **Stop queue**.
 
-## Simpan untuk besok
+## Simpan antrean untuk dipakai lagi
 
-**Save** menyimpan susunannya ke berkas, dan **Load** memanggilnya lagi. Playlist dari VibeSkua juga bisa dimuat. Server bisa menjalankan berkas yang sama: lihat `--run-playlist` di [Pasang di server](../../tutorials/server/) dan di halaman [HTTP API](../../developers/http-api/#start-flags).
+Klik **Save** untuk menyimpan daftar antrean ke file, dan **Load** untuk membukanya lagi nanti. Playlist dari VibeSkua juga bisa langsung dimuat di sini. File yang sama bisa dijalankan di server lewat flag `--run-playlist` — lihat [Pasang di server](../../tutorials/server/) dan halaman [HTTP API](../../developers/http-api/#start-flags).

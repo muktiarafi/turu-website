@@ -1,25 +1,25 @@
 ---
 title: Connect an AI agent
 short: AI agents
-description: Let Claude Code, Gemini CLI or another MCP client look at your character and play through Turu.
+description: Let Claude Code, Gemini CLI, or any other MCP client inspect your character and play through Turu.
 order: 7
 art: agent
 risk: true
 ---
 
-Turu comes with a small program, `turu-mcp`, that an AI agent starts by itself. It’s beside `turu` in the download. On macOS it’s in `Turu.app/Contents/MacOS/`.
+Turu includes a companion binary, `turu-mcp`, that your AI agent launches automatically. You’ll find it right next to `turu` in the download folder — or inside `Turu.app/Contents/MacOS/` on macOS.
 
-## 1. Start Turu with its API on
+## 1. Start Turu with the API enabled
 
 ```bash
 turu --api=127.0.0.1:9091
 ```
 
-In **Options > Game**, set a quiet **Relogin Server**, such as Yorumi. The agent’s runs refuse to start while it’s Twilly, Artix or Alteon.
+In **Options > Game**, set a quiet **Relogin Server** like Yorumi. Agent runs refuse to start if your relogin server is set to Twilly, Artix, or Alteon.
 
-## 2. Find the agent’s token
+## 2. Grab the agent token
 
-Turu makes a file called `agent-token` in its data folder the first time:
+The first time Turu runs, it creates an `agent-token` file in its data folder:
 
 | System | Data folder |
 |---|---|
@@ -27,11 +27,11 @@ Turu makes a file called `agent-token` in its data folder the first time:
 | macOS | `~/Library/Application Support/Turu` |
 | Linux | `~/.local/share/Turu` |
 
-There’s also an `api-token` there. That one may do everything: don’t give it to an agent.
+You’ll also see an `api-token` file there. That token has full unrestricted access — don’t give it to an AI agent.
 
-## 3. Add it to your client
+## 3. Add it to your AI client
 
-For Claude Code, on macOS:
+For Claude Code on macOS:
 
 ```bash
 claude mcp add turu \
@@ -39,21 +39,21 @@ claude mcp add turu \
   -- /Applications/Turu.app/Contents/MacOS/turu-mcp
 ```
 
-Gemini CLI takes the same command and variable with `agy mcp add`. Any other MCP client can run `turu-mcp` over stdio with `TURU_AGENT_TOKEN` set.
+For Gemini CLI, use the same command and environment variable with `agy mcp add`. Any other MCP client just needs to launch `turu-mcp` over stdio with `TURU_AGENT_TOKEN` set.
 
-## Then ask
+## Start giving instructions
 
-- “What am I missing for Void Highlord?”
+- “What am I still missing for Void Highlord?”
 - “Rank up Shaman to 10.”
-- “Do my dailies, then bank what I don’t need.”
+- “Do my dailies, then bank any drops I don’t need.”
 
-For a long goal the agent picks a script, starts it and follows it. It can also move, take quests, fight and use your bank by hand.
+For longer goals, the agent picks an appropriate script, starts it, and monitors progress. It can also travel between maps, accept quests, fight, and manage your bank directly.
 
-## What it can’t do
+## Built-in safety limits
 
-- It never works against you: while your own script runs, its changes are refused.
-- It makes at most 20 changes a minute, and waits between joining maps.
-- It can’t spend Adventure Coins, sell or throw away items, change server, or send raw packets, unless you allow each of those in two places. Even then, it asks you every time.
-- It doesn’t read the game’s chat unless you turn that on. Anyone in the game can write there, and could try to talk your agent into something.
+- It never interferes with your own runs — while one of your scripts is active, agent mutations are rejected.
+- Rate-limited to at most 20 mutations per minute, with a cooldown between map joins.
+- It can’t spend Adventure Coins, sell or delete items, switch servers, or send raw packets unless you explicitly enable each capability in two places. Even then, it asks for confirmation every time.
+- It doesn’t read in-game chat unless you turn that on. Anyone in-game can type in chat and try to prompt-inject your agent.
 
-The [MCP reference](https://github.com/muktiarafi/turu/blob/main/docs/MCP.md) lists all the tools and the settings for several accounts.
+See the [MCP reference](https://github.com/muktiarafi/turu/blob/main/docs/MCP.md) for the full list of tools and multi-account setup.

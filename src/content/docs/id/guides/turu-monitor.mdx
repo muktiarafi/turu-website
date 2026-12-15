@@ -1,49 +1,49 @@
 ---
 title: Turu Monitor
-description: Halaman web yang menampilkan semua bot kamu. Buka di HP, lalu hentikan atau jalankan dari sana.
+description: Dashboard web untuk memantau semua bot-mu. Buka di HP, lalu mulai atau hentikan bot dari sana.
 order: 6
 art: monitor
 ---
 
-Di **Options > Application**, bagian Monitor, nyalakan **Enable Web Monitor** dan **Allow Other Devices**. Tekan **Show** di samping **Phone QR Code**, lalu pindai dengan HP. Keduanya harus di jaringan yang sama.
+Di **Options > Application**, bagian Monitor, aktifkan **Enable Web Monitor** dan **Allow Other Devices**. Klik **Show** di samping **Phone QR Code**, lalu scan pakai HP. Pastikan keduanya berada di jaringan Wi-Fi yang sama.
 
 <div style="max-width:26rem"><DemoMonitor lang={props.lang} /></div>
 
-## Apa yang terlihat
+## Yang bisa kamu pantau
 
-Tiap bot punya satu baris: sedang apa, sudah berapa lama, di map mana, dan satu jam terakhir dalam bentuk garis. Buka salah satunya untuk melihat log, riwayat, dan opsi script-nya. Bot yang butuh kamu, karena script-nya gagal atau tidak bisa masuk, ada di paling atas.
+Setiap bot ditampilkan dalam satu baris: aktivitas saat ini, durasi berjalan, lokasi map, dan grafik aktivitas selama satu jam terakhir. Klik salah satu baris untuk melihat log, riwayat, dan opsi script-nya. Bot yang butuh perhatian — misalnya karena script gagal atau tidak bisa login — otomatis ditaruh di urutan paling atas.
 
-Dari sini kamu bisa menjalankan, menghentikan, dan menjeda script, masuk lagi, serta mengirim bot ke sebuah map. Kalau hanya mau melihat, matikan **Allow Control**.
+Dari sini kamu bisa menjalankan, menghentikan, dan menjeda script, login ulang, atau memindahkan bot ke map lain. Kalau hanya ingin memantau tanpa tombol kontrol, matikan **Allow Control**.
 
-## Jangan bagikan tautannya
+## Jaga kerahasiaan link-nya
 
-Tautannya berisi kunci. Siapa pun yang memegangnya bisa mengendalikan bot kamu. Kalau terlanjur dibagikan, tekan **Regenerate Key**, dan tautan lama tidak berlaku lagi.
+Link monitor sudah membawa access key di dalamnya. Siapa pun yang punya link itu bisa mengendalikan bot-mu. Kalau link terlanjur bocor, klik **Regenerate Key** agar link lama langsung tidak berlaku.
 
-## Dari luar rumah
+## Mengakses dari luar rumah
 
-Jangan buka port-nya ke internet. Pakai jaringan privat seperti Tailscale, atau tunnel ke mesin tempat Turu berjalan:
+Jangan buka port monitor langsung ke internet publik. Gunakan jaringan privat seperti Tailscale, atau buat SSH tunnel ke mesin tempat Turu berjalan:
 
 ```bash
 ssh -L 9021:127.0.0.1:9021 kamu@mesinmu
 ```
 
-Lalu buka `http://localhost:9021`.
+Lalu buka `http://localhost:9021` di browser.
 
-## Beberapa mesin
+## Memantau beberapa perangkat sekaligus
 
-Satu mesin menampilkan halamannya, yang lain melapor ke sana.
+Satu perangkat bertugas menampilkan halaman monitor, sementara perangkat lain mengirim laporan ke sana.
 
-1. Di mesin pertama, nyalakan monitor dan **Allow Other Devices**, lalu tekan **Copy Report Settings**.
-2. Di mesin lainnya, isi **Report To** dan **Push Key** di bagian Report.
+1. Di perangkat utama, aktifkan monitor dan **Allow Other Devices**, lalu klik **Copy Report Settings**.
+2. Di perangkat lainnya, isi **Report To** dan **Push Key** di bagian Report.
 
-Server melakukannya lewat satu flag dan satu variabel:
+Di server headless, cukup pakai flag dan environment variable:
 
 ```bash
-export TURU_MONITOR_PUSH_KEY='push key-nya'
+export TURU_MONITOR_PUSH_KEY='push-key-kamu'
 turu --headless --user Moonpetal --server Yorumi --run-script farm/GoldFarm \
   --report-to http://192.168.1.20:9021
 ```
 
-## Kabar lewat Discord
+## Notifikasi ke Discord
 
-Di **Options > Application**, bagian Webhooks, tempel URL webhook Discord, lalu pilih kabar yang kamu mau: script mulai dan selesai, drop yang kamu tunggu, atau tanda bahwa bot masih hidup. **Test** mengirim satu sekarang.
+Di **Options > Application**, bagian Webhooks, tempel URL webhook Discord lalu pilih notifikasi yang ingin diterima: saat script mulai atau selesai, drop yang sedang ditunggu, atau laporan berkala bahwa bot masih aktif. Klik **Test** untuk langsung mencoba.

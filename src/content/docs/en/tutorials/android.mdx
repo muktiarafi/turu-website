@@ -1,7 +1,7 @@
 ---
 title: Set up Turu on Android
 short: Android
-description: Your phone farms with the screen off. You need Android 8 or newer, on a 64-bit phone.
+description: Farm on your phone even with the screen off. Requires Android 8 or newer on a 64-bit device.
 order: 2
 art: android
 risk: true
@@ -10,44 +10,44 @@ risk: true
 <Step title="Download Turu" art="markPhone">
 <Get lang={props.lang} for="android" />
 
-Start with this one. If the game looks wrong or keeps closing on your phone, try [Turu Mas](../turu-mas/): it’s the same bot on another Flash player. You can have both.
+Start with this version. If the game doesn’t render properly or keeps crashing on your phone, try [Turu Mas](../turu-mas/) — it’s the same bot running on a different Flash runtime. You can keep both installed.
 </Step>
 
-<Step title="Install it" art="markOpen">
-Open the file you downloaded. Android asks whether your browser may install apps: allow it, go back, and press **Install**.
+<Step title="Install the app" art="markOpen">
+Open the APK file you just downloaded. If Android asks whether your browser is allowed to install apps, allow it, go back, and tap **Install**.
 
-Turu updates itself later. When **Update** shows in the side bar, tap it.
+After that, Turu handles updates itself. When **Update** appears in the sidebar, just tap it.
 </Step>
 
-<Step title="Say yes twice" art="markBattery">
-Turu asks for two things when it first opens:
+<Step title="Allow two permissions" art="markBattery">
+The first time you open Turu, it asks for two permissions:
 
-- **Notifications.** Each game tab has one, with **Pause** and **Stop** on it.
-- **Leaving it out of battery saving.** Without this, Android stops Turu a while after the screen turns off.
+- **Notifications.** Each game tab gets its own notification with quick **Pause** and **Stop** controls.
+- **Unrestricted battery use.** Without this, Android will kill Turu shortly after the screen turns off.
 
-It also asks whether it may send crash reports. That one is up to you: [what’s in them](../../guides/privacy/).
+It will also ask if you’d like to send crash reports. That’s completely optional: [see what’s included](../../guides/privacy/).
 </Step>
 
 <Step title="Log in" art="markLogin">
-Log in with the game’s own login screen.
+Sign in through the game’s normal login screen.
 
-To keep several accounts, open **Tabs** at the top of the side bar, then **New tab**, and add them under Accounts. Turu logs each one in for you. The passwords stay on your phone, encrypted.
+To run multiple accounts, open **Tabs** at the top of the sidebar, tap **New tab**, and add them under Accounts. Turu will log each one in automatically. Your passwords stay encrypted on your phone.
 </Step>
 
 <Step title="Find a script" art="markFind">
-Tap **Search scripts** at the bottom of the side bar and type what you want, for example `gold`. Tap **Start** beside it: Turu downloads the script, loads it and runs it.
+Tap **Search scripts** at the bottom of the sidebar and type what you’re looking for, like `gold`. Tap **Start** next to it — Turu downloads, loads, and runs the script right away.
 
-Some scripts ask for their options first. Choose, then save.
+Some scripts ask for options before starting. Pick what you need and save.
 
 <DemoSearch lang={props.lang} />
 </Step>
 
-<Step title="Put the phone down" art="markStart">
-Plug it in and turn the screen off. The script goes on, and the notification shows how it’s doing.
+<Step title="Put your phone down" art="markStart">
+Plug it in and turn off the screen. The script keeps running in the background, and the notification shows its progress.
 
-- Xiaomi, Samsung and Huawei phones have a battery manager of their own that can still close Turu. In the phone’s settings, let Turu run in the background without limits.
-- If Android does close it, Turu starts again by itself, logs in and goes on with the script.
-- To end everything, choose **Quit Turu** on a tab’s notification. Swiping Turu away only closes the window.
+- Xiaomi, Samsung, and Huawei phones have their own battery managers that may still kill Turu. In your phone’s settings, allow Turu to run in the background without restrictions.
+- If Android does close it, Turu restarts on its own, logs back in, and picks up the script again.
+- To close everything completely, tap **Quit Turu** on any tab’s notification. Swiping Turu away from recent apps only closes the window.
 
 <DemoNote lang={props.lang} />
 </Step>

@@ -1,7 +1,7 @@
 ---
 title: Pasang Turu di Android
 short: Android
-description: HP kamu farming dengan layar mati. Butuh Android 8 atau lebih baru, di HP 64-bit.
+description: HP tetap farming walau layar mati. Butuh Android 8 atau lebih baru di HP 64-bit.
 order: 2
 art: android
 risk: true
@@ -10,44 +10,44 @@ risk: true
 <Step title="Unduh Turu" art="markPhone">
 <Get lang={props.lang} for="android" />
 
-Mulai dari yang ini. Kalau tampilan gimnya kacau atau sering tertutup di HP kamu, coba [Turu Mas](../turu-mas/): bot yang sama dengan pemutar Flash lain. Keduanya bisa dipasang bersama.
+Mulai dari versi ini dulu. Kalau tampilan game bermasalah atau aplikasinya sering force close di HP-mu, coba [Turu Mas](../turu-mas/) — bot yang sama, tapi pakai runtime Flash berbeda. Keduanya bisa dipasang bareng.
 </Step>
 
-<Step title="Pasang" art="markOpen">
-Buka berkas yang tadi diunduh. Android bertanya apakah browser boleh memasang aplikasi: izinkan, kembali, lalu tekan **Install**.
+<Step title="Pasang aplikasinya" art="markOpen">
+Buka file APK yang baru diunduh. Kalau Android menanyakan izin memasang aplikasi dari browser, aktifkan izinnya, kembali, lalu tekan **Install**.
 
-Setelah itu Turu memperbarui dirinya sendiri. Kalau **Update** muncul di bilah samping, ketuk saja.
+Untuk ke depannya, Turu bisa update sendiri. Kalau tombol **Update** muncul di sidebar, tinggal ketuk saja.
 </Step>
 
-<Step title="Izinkan dua hal" art="markBattery">
-Saat pertama dibuka, Turu meminta dua hal:
+<Step title="Berikan dua izin penting" art="markBattery">
+Saat pertama kali dibuka, Turu akan meminta dua izin:
 
-- **Notifikasi.** Tiap tab gim punya satu, lengkap dengan **Pause** dan **Stop**.
-- **Dikecualikan dari penghemat baterai.** Tanpa ini, Android menghentikan Turu beberapa saat setelah layar mati.
+- **Notifikasi.** Setiap tab game punya notifikasi sendiri, lengkap dengan tombol **Pause** dan **Stop**.
+- **Pengecualian penghemat baterai.** Tanpa ini, Android bakal mematikan Turu beberapa saat setelah layar mati.
 
-Turu juga bertanya apakah boleh mengirim laporan crash. Yang ini terserah kamu: [ini isinya](../../guides/privacy/).
+Turu juga akan menanyakan izin kirim laporan crash. Ini opsional dan sepenuhnya terserah kamu: [lihat apa saja isinya](../../guides/privacy/).
 </Step>
 
-<Step title="Masuk" art="markLogin">
-Masuk lewat layar login gimnya sendiri.
+<Step title="Login" art="markLogin">
+Masuk lewat layar login game seperti biasa.
 
-Untuk menyimpan beberapa akun, buka **Tabs** di atas bilah samping, lalu **New tab**, dan tambahkan di Accounts. Turu memasukkan tiap akun untukmu. Kata sandinya tetap di HP kamu, terenkripsi.
+Kalau punya beberapa akun, buka **Tabs** di bagian atas sidebar, pilih **New tab**, lalu tambahkan akunmu di menu Accounts. Turu akan login otomatis untuk masing-masing akun. Password tetap tersimpan terenkripsi di HP-mu.
 </Step>
 
 <Step title="Cari script" art="markFind">
-Ketuk **Search scripts** di bawah bilah samping, lalu ketik yang kamu mau, misalnya `gold`. Ketuk **Start** di sampingnya: Turu mengunduh, memuat, dan menjalankan script itu.
+Ketuk **Search scripts** di bagian bawah sidebar, lalu ketik yang kamu cari, misalnya `gold`. Ketuk **Start** di sampingnya — Turu akan mengunduh, memuat, dan langsung menjalankan script tersebut.
 
-Beberapa script menanyakan opsinya dulu. Pilih, lalu simpan.
+Beberapa script menanyakan opsi lebih dulu sebelum jalan. Pilih sesuai kebutuhan, lalu simpan.
 
 <DemoSearch lang={props.lang} />
 </Step>
 
-<Step title="Tinggalkan HP-nya" art="markStart">
-Colokkan charger, lalu matikan layar. Script tetap jalan, dan notifikasinya menunjukkan kabarnya.
+<Step title="Taruh HP-nya" art="markStart">
+Colok charger, lalu matikan layar. Script akan terus berjalan di latar belakang, dan kamu bisa memantau statusnya lewat notifikasi.
 
-- HP Xiaomi, Samsung, dan Huawei punya pengatur baterai sendiri yang masih bisa menutup Turu. Di setelan HP, izinkan Turu berjalan di latar belakang tanpa batas.
-- Kalau Android tetap menutupnya, Turu menyala lagi sendiri, masuk, dan melanjutkan script.
-- Untuk mengakhiri semuanya, pilih **Quit Turu** di notifikasi salah satu tab. Menggeser Turu dari daftar aplikasi hanya menutup jendelanya.
+- HP Xiaomi, Samsung, dan Huawei biasanya punya pengatur baterai tambahan yang masih bisa mematikan Turu. Di pengaturan HP, atur agar Turu boleh berjalan di latar belakang tanpa batasan.
+- Kalau Android tetap menutupnya, Turu akan menyala lagi otomatis, login ulang, lalu melanjutkan script.
+- Untuk menutup semuanya, tekan **Quit Turu** di notifikasi salah satu tab. Menutup Turu dari recent apps hanya menutup jendelanya saja.
 
 <DemoNote lang={props.lang} />
 </Step>

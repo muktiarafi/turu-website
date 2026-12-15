@@ -1,35 +1,35 @@
 ---
 title: Scheduler
-description: Put scripts in a row. When one ends, the next one starts.
+description: Line up multiple scripts in a queue. As soon as one finishes, the next one starts automatically.
 order: 2
 art: scheduler
 ---
 
-Open **Scripts > Scheduler**, press **+ Add scripts** and choose **Queue** beside each script you want. Press **Start queue**, and go to bed.
+Open **Scripts > Scheduler**, click **+ Add scripts**, and select **Queue** next to each script you want to run. Click **Start queue**, then go get some sleep.
 
 <DemoQueue lang={props.lang} />
 
-## Put the long one last
+## Put endless scripts last
 
-The next script starts when the one before it *ends*. Scripts that farm until they have enough end by themselves. A script without a goal, such as one that farms gold until you stop it, never lets the next one start. Put it last.
+The next script starts only after the previous one *finishes*. Scripts that farm toward a specific item stop on their own once they’re done. Scripts without a set goal — like farming gold indefinitely — will keep running until you stop them, so always place them at the end of your queue.
 
-Change the order with **Move up** and **Move down** in a script’s menu (⋮).
+Reorder scripts using **Move up** and **Move down** in each entry’s menu (⋮).
 
-## Options for each entry
+## Per-entry options
 
-Each entry has options of its own: the same script can be in the row twice, for two different items. Open **Script options** in the entry’s menu. The Scheduler doesn’t stop to ask for options later, so set them now.
+Each entry in the queue has its own options, so you can queue the same script twice for two different targets. Open **Script options** from the entry’s menu. The Scheduler won’t pause to prompt for options later, so configure them before starting.
 
-## What happens when something goes wrong
+## When something goes wrong
 
 | State | What it means |
 |---|---|
-| Completed | The script ended. You pressing **Stop Script** counts too: the next one starts. |
-| Failed | The script couldn’t start. The next one starts. |
-| File Not Found | The script isn’t on this device. Download it in Search Scripts. |
-| Disconnected | The connection dropped. The Scheduler waits for the login, then goes on with the same script. |
+| Completed | The script finished. Clicking **Stop Script** also counts as completed, so the next one starts. |
+| Failed | The script failed to start. The queue moves on to the next one. |
+| File Not Found | The script isn’t downloaded on this device yet. Grab it in Search Scripts. |
+| Disconnected | The connection dropped. The Scheduler waits for Turu to log back in, then resumes the same script. |
 
-To stop the whole row, press **Stop queue**.
+To stop the entire queue, click **Stop queue**.
 
-## Keep a row for tomorrow
+## Save a queue for later
 
-**Save** keeps the row in a file, and **Load** brings it back. Playlists from VibeSkua load too. A server can run the same file: see `--run-playlist` in [Set up a server](../../tutorials/server/) and on the [HTTP API](../../developers/http-api/#start-flags) page.
+Click **Save** to export your queue to a file, and **Load** to bring it back anytime. VibeSkua playlists work here too. You can also run the same file on a server using `--run-playlist` — see [Set up a server](../../tutorials/server/) and [HTTP API](../../developers/http-api/#start-flags).

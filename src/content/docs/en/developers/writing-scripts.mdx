@@ -1,6 +1,6 @@
 ---
 title: Writing scripts
-description: Scripts are TypeScript, read from top to bottom. No compile step, and no async.
+description: Scripts are plain TypeScript, executed top to bottom — no build step, no async/await.
 order: 1
 art: write
 ---
@@ -16,7 +16,7 @@ import { bot } from "turu";
 export default function main(): void {
     bot.options.privateRooms = true;
     bot.map.join("greenguardwest", "West4", "Left");
-    bot.skills.startAdvanced(); // the saved skill order for your class
+    bot.skills.startAdvanced(); // uses your saved skill rotation
     for (let i = 0; i < 10; i++) {
         bot.kill.monster("Frogzard");
     }
@@ -24,23 +24,23 @@ export default function main(): void {
 }
 ```
 
-Save it as a `.ts` file, load it with **Scripts > Script Loader > Load Script**, and press **Start Script**.
+Save this as a `.ts` file, load it via **Scripts > Script Loader > Load Script**, and click **Start Script**.
 
-## Set up your editor
+## Setting up your editor
 
-Open the `scripts` folder inside Turu’s data folder. Turu keeps the API there as `types/turu.ts`, with a `tsconfig.json`, so your editor completes and explains every call. Turu doesn’t check types itself. Your editor does.
+Open the `scripts` folder inside Turu’s data directory. Turu ships API type definitions in `types/turu.ts` along with a `tsconfig.json`, giving you full autocomplete and inline docs. Turu doesn’t run type-checking itself — your editor handles that.
 
-## The rules
+## Core rules
 
-- **Every call waits.** `bot.map.join` returns when you’re there. There’s no `async` or `await`.
-- **Names or IDs.** `bot.inventory.contains("Gem of Nulgath", 100)` and `bot.inventory.contains(6136, 100)` are the same question. Capitals don’t matter.
-- **Stop is an exception.** When someone presses Stop, the next bot call throws `ScriptStopped`. If you catch errors, throw that one again.
-- **Waits count tries** of about 100 ms: `bot.wait.forTrue(() => ready, 20)` waits about two seconds.
-- **Use real IDs.** The game disconnects you for asking about a quest or shop that doesn’t exist.
+- **Every call is synchronous.** `bot.map.join` blocks until you’ve arrived. There’s no `async` or `await`.
+- **Names or IDs both work.** `bot.inventory.contains("Gem of Nulgath", 100)` and `bot.inventory.contains(6136, 100)` are equivalent, and matching is case-insensitive.
+- **Stopping throws an exception.** When the user clicks Stop, the next bot call throws `ScriptStopped`. If you wrap calls in `try/catch`, make sure to rethrow it.
+- **Waits count ~100 ms ticks.** For example, `bot.wait.forTrue(() => ready, 20)` waits roughly two seconds.
+- **Only use valid IDs.** Querying a nonexistent quest or shop ID causes the game to disconnect you.
 
-## Options
+## Script options
 
-Declare them, and Turu shows a window for them before the script starts:
+Declare options and Turu automatically displays a dialog before the script starts:
 
 ```ts
 import { bot, defineScriptOptions, option } from "turu";
@@ -56,7 +56,7 @@ export default function main(): void {
 }
 ```
 
-There’s also `option.choice` for a list and `option.item` for a piece of gear.
+You can also use `option.choice` for dropdowns and `option.item` for gear selection.
 
 ## Events and timers
 
@@ -65,27 +65,27 @@ const off = bot.events.on("monsterKilled", (e) => bot.log(e.mapId));
 bot.handlers.register("gold", 60_000, () => bot.log(`Gold: ${bot.player.gold}`));
 ```
 
-Both run between your own calls. `off()` ends the first. The second ends with the script, or when its function returns `false`.
+Both run between your main script calls. Call `off()` to unsubscribe from an event. A timer runs until the script finishes or its callback returns `false`.
 
 ## CoreBots
 
-If you know Skua, you know CoreBots. The port is in `core/`, with the names in camelCase:
+If you’re coming from Skua, CoreBots will feel right at home. The TypeScript port lives in `core/` with camelCase method names:
 
 ```ts
 import { bot } from "turu";
 import { Core } from "../core/CoreBots";
 
 export default function main(): void {
-    Core.setOptions(); // reads the player's CoreBots options
+    Core.setOptions(); // loads the player's CoreBots settings
     Core.huntMonster("greenguardwest", "Frogzard");
     Core.setOptions(false);
 }
 ```
 
-Read a few scripts in [turu-scripts](https://github.com/muktiarafi/turu-scripts) before you write a long one. `core-api.md` there lists what CoreBots, CoreFarms and CoreAdvanced can do.
+Take a look at a few existing scripts in [turu-scripts](https://github.com/muktiarafi/turu-scripts) before writing a large one. `core-api.md` in that repo documents everything available in CoreBots, CoreFarms, and CoreAdvanced.
 
-## Share it
+## Sharing your script
 
-Open a pull request on [turu-scripts](https://github.com/muktiarafi/turu-scripts). The header comment is what players see in Search Scripts, so keep it first and make the description say what the player gets.
+Open a pull request on [turu-scripts](https://github.com/muktiarafi/turu-scripts). Keep the header comment at the very top of the file — that’s what players see in Search Scripts, so make the description clear about what the script farms.
 
-The [full scripting guide](https://github.com/muktiarafi/turu/blob/main/docs/SCRIPTING.md) covers background tasks, message boxes, option groups and porting C# scripts.
+Read the [full scripting guide](https://github.com/muktiarafi/turu/blob/main/docs/SCRIPTING.md) for background tasks, message boxes, option groups, and porting C# scripts.

@@ -1,49 +1,49 @@
 ---
-title: When something goes wrong
+title: Troubleshooting
 short: Troubleshooting
-description: The problems people run into most, and what helps.
+description: Common issues people run into and how to fix them quickly.
 order: 9
 art: fix
 ---
 
 ## Turu won’t open
 
-**Windows says it doesn’t know the app.** Choose **More info**, then **Run anyway**.
+**Windows SmartScreen warns about an unrecognized app.** Click **More info**, then **Run anyway**.
 
-**macOS says it can’t check the app.** Go to **System Settings > Privacy & Security** and choose **Open Anyway**. You do this once.
+**macOS says the app can’t be verified.** Open **System Settings > Privacy & Security** and click **Open Anyway**. You only need to do this once.
 
-**Linux says a library is missing.** This shows which one:
+**Linux reports a missing shared library.** Run this to see which one is missing:
 
 ```bash
 ldd ./turu | grep "not found"
 ```
 
-**Android won’t install it.** Your phone has to be 64-bit (arm64) with Android 8 or newer. If it says the app conflicts with another one, you have a Turu from somewhere else: remove that one first.
+**Android refuses to install the APK.** Make sure your phone is 64-bit (arm64) running Android 8 or newer. If Android reports a package conflict, you already have a build of Turu from another source — uninstall that one first.
 
-## Android closes Turu during the night
+## Android kills Turu overnight
 
-1. In the phone’s settings, open Turu’s battery page and choose **Unrestricted**. Xiaomi, Samsung and Huawei phones have an extra list of apps that may run in the background: add Turu there too.
-2. Keep the phone plugged in, and turn Battery Saver off.
-3. Use fewer tabs, or start some as Headless Lite. **Logs > Crashes** says when Android stopped a tab because memory ran out.
+1. In your phone’s settings, open Turu’s battery page and select **Unrestricted**. Xiaomi, Samsung, and Huawei phones also have a separate background app list — make sure Turu is allowed there too.
+2. Keep the phone plugged in and turn off Battery Saver.
+3. Run fewer tabs, or switch some accounts to Headless Lite. Check **Logs > Crashes** to see if Android terminated a tab due to low memory.
 
-## The game looks wrong, or keeps crashing
+## The game looks broken or keeps crashing
 
-On Android, try [Turu Mas](../../tutorials/turu-mas/). On a PC, open **Options > Application**, use **Clear Flash Cache**, then open Turu again.
+On Android, try [Turu Mas](../../tutorials/turu-mas/). On PC, open **Options > Application**, click **Clear Flash Cache**, and restart Turu.
 
-## The script stops, or does nothing
+## A script stops or sits idle
 
-- Read the last lines of the **SCRIPT LOG**. The reason is usually there.
+- Check the last few lines of **SCRIPT LOG** — the reason is usually right there.
 - Update the script in **Search Scripts**.
-- Look in **Options > CoreBots**: a script that can’t find your class or your gear can’t fight.
-- Check that the character can do the quest by hand. Many need a storyline first.
-- Make room in your bags. A full inventory stops almost everything.
+- Check **Options > CoreBots**: if a script can’t find your configured class or gear, it won’t be able to fight.
+- Verify that your character can actually do the quest manually. Many quests require completing a storyline first.
+- Free up inventory space. A full bag stalls almost every script.
 
-## It doesn’t log back in
+## It won’t log back in
 
-In **Options > Game**, turn **Auto Relogin** on and pick a quiet **Relogin Server**. When a server is full, Turu waits for a place.
+In **Options > Game**, make sure **Auto Relogin** is on and choose a quiet **Relogin Server**. If the server is full, Turu has to wait for a spot.
 
-If the game says your account is disabled, that’s a ban. Turu can’t change that.
+If the game says your account is disabled, that means it’s banned. Turu can’t undo that.
 
-## Ask for help
+## Need more help?
 
-[Open an issue](https://github.com/muktiarafi/turu/issues) with what you did, what happened, and the script log (**Copy** in the Script Loader). Take out your account name first. On Android, **Logs** has a **Report** button that sends the log straight to the developer, without account names. It needs **Send Crash Reports** to be on.
+[Open an issue on GitHub](https://github.com/muktiarafi/turu/issues) with what you were doing, what happened, and your script log (use **Copy** in Script Loader). Remember to remove your account name first. On Android, **Logs** includes a **Report** button that sends logs directly to the developer with account names stripped (requires **Send Crash Reports** to be enabled).

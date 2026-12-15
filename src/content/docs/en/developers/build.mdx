@@ -1,18 +1,18 @@
 ---
 title: Build from source
-description: Turu is written in Rust. One repository, with its player as a submodule.
+description: Turu is written in Rust, in a single repository with its Flash player as a submodule.
 order: 3
 art: build
 ---
 
-You need [Rust](https://rustup.rs) 1.99 or newer, and Java 17 or newer: the build uses it to compile the player’s Flash classes. On Debian or Ubuntu, also:
+You’ll need [Rust](https://rustup.rs) 1.99 or newer and Java 17 or newer (used during the build to compile the player’s Flash classes). On Debian or Ubuntu, also install:
 
 ```bash
 sudo apt install build-essential pkg-config libasound2-dev libudev-dev \
   libfontconfig-dev libfreetype6-dev libssl-dev
 ```
 
-## The desktop app
+## Desktop app
 
 ```bash
 git clone --recursive https://github.com/muktiarafi/turu.git
@@ -20,45 +20,45 @@ cd turu
 cargo run -p turu
 ```
 
-On macOS, the last line is:
+On macOS, run the last step with these features:
 
 ```bash
 cargo run -p turu --no-default-features \
   --features software_video,external_video,lzma,jpegxr,fontconfig-dlopen
 ```
 
-Add `--profile dist` for a build like the ones we release.
+Add `--profile dist` for a release-optimized build matching official releases.
 
-## Headless Lite on its own
+## Standalone Headless Lite
 
-`turu-headless` has no Flash player, graphics or sound in it. It isn’t in the downloads, so this is how to get it:
+`turu-headless` strips out the Flash player, graphics, and audio completely. It isn’t included in prebuilt downloads, so build it like this:
 
 ```bash
 cargo build --release -p turu_protocol --bin turu-headless
 ./target/release/turu-headless --user Questwalker --server Yorumi --run-script farm/GoldFarm
 ```
 
-It can’t update itself. Build it again for a new version.
+It doesn’t auto-update — pull and rebuild whenever you want a newer version.
 
 ## Android
 
-Turu needs the Android SDK, NDK 27 and cargo-ndk: see [docs/ANDROID.md](https://github.com/muktiarafi/turu/blob/main/docs/ANDROID.md). Turu Mas needs the AIR SDK: see [docs/TURU_MAS.md](https://github.com/muktiarafi/turu/blob/main/docs/TURU_MAS.md).
+Turu requires the Android SDK, NDK 27, and `cargo-ndk`: see [docs/ANDROID.md](https://github.com/muktiarafi/turu/blob/main/docs/ANDROID.md). Turu Mas requires the AIR SDK: see [docs/TURU_MAS.md](https://github.com/muktiarafi/turu/blob/main/docs/TURU_MAS.md).
 
-## Run the tests
+## Running tests
 
 ```bash
 cargo test -p turu_bot
 ```
 
-## Where things are
+## Repository layout
 
-| Folder | What’s in it |
+| Folder | What’s inside |
 |---|---|
-| `bot/` | The engine: scripts, relogin, quests, skills, the API |
-| `protocol/` | Headless Lite |
-| `app/`, `shell/` | The desktop app |
-| `frontend/`, `egui_ui/` | What the windows know, and how they’re drawn |
-| `android/`, `air/` | Turu and Turu Mas on Android |
-| `scripts/`, `ruffle/` | Submodules: the scripts and the player |
+| `bot/` | Core engine: scripts, relogin, quests, skills, and the HTTP API |
+| `protocol/` | Headless Lite backend |
+| `app/`, `shell/` | Desktop application shell |
+| `frontend/`, `egui_ui/` | UI state and rendering |
+| `android/`, `air/` | Turu and Turu Mas for Android |
+| `scripts/`, `ruffle/` | Submodules for scripts and the Flash player |
 
-Read [CONTRIBUTING.md](https://github.com/muktiarafi/turu/blob/main/CONTRIBUTING.md) before you open a pull request.
+Please read [CONTRIBUTING.md](https://github.com/muktiarafi/turu/blob/main/CONTRIBUTING.md) before opening a pull request.
