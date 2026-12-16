@@ -1,0 +1,43 @@
+---
+title: Combat Runtime
+description: Ambil drop otomatis, turn-in quest, dan perpanjang boost secara otomatis saat main manual atau memakai Auto.
+order: 5.5
+art: start
+---
+
+Buka **Combat > Runtime** untuk mengotomatisasi pengambilan drop, turn-in quest, dan penggunaan boost tanpa perlu membuat script. Fitur ini cocok digabungkan dengan [Auto Attack / Auto Hunt](../auto/), dan kamu juga bisa mengecek atau mengubahnya secara langsung saat script sedang berjalan.
+
+> Perubahan yang dibuat saat script sedang jalan langsung berlaku, lalu kembali di-reset begitu script berhenti.
+
+## Drops Helper
+
+Mengambil drop yang kamu incar secara otomatis dan menyingkirkan sisanya.
+
+1. Ketik nama item atau ID item (pisahkan beberapa item dengan `|`, misalnya `Unidentified 13|Diamond of Nulgath`) lalu klik **Add Drop**.
+2. Aktifkan **Pick Drops** untuk menjalankan loop pengambilan drop.
+3. Atur opsi tambahan sesuai kebutuhan:
+   - **Reject Else** otomatis menolak semua drop yang tidak ada di daftar.
+   - **Accept AC Drops** selalu mengambil item bertanda AC meskipun tidak masuk daftar.
+   - **Interval (ms)** menambah jeda antar pengecekan di luar interval bawaan 1 detik.
+
+### Notifikasi drop (Notify Drop)
+
+Klik **Notifications** (atau **Drop notifications** di Android) untuk membuka **Notify Drop**. Masukkan nama item (pisahkan dengan `|`) agar Turu membunyikan suara peringatan — dan di Android, mengirim notifikasi yang tetap terdengar walau layar mati — saat item incaranmu drop.
+
+## Quests Helper
+
+Otomatis mengambil dan melakukan turn-in quest begitu syaratnya terpenuhi.
+
+1. Masukkan satu atau beberapa **Quest ID** (pisahkan dengan koma, `|`, atau spasi). Kalau belum tahu ID quest-nya, kamu bisa mengeceknya lewat [Grabber](../grabber/).
+2. Jika quest punya pilihan hadiah, isi juga **Reward ID** (opsional).
+3. Klik **Add Quest** untuk mendaftarkannya. Mendaftarkan quest juga otomatis menyalakan loop pengambilan drop.
+
+Pilih quest di daftar lalu klik **Remove Selected** kalau sudah selesai farming.
+
+## Boosts Helper
+
+Menjaga boost tetap aktif otomatis tanpa boros item.
+
+1. Klik **Search Inventory** atau **Search Bank** supaya Turu mencari item **Class Boost**, **Gold Boost**, **Experience Boost**, dan **Reputation Boost** milikmu.
+2. Nyalakan switch untuk boost yang ingin dipakai.
+3. Aktifkan **Use Boosts**. Turu akan otomatis memakai boost baru begitu durasi boost sebelumnya habis.

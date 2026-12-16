@@ -1,0 +1,43 @@
+---
+title: Combat Runtime
+description: Automatically pick up drops, turn in quests, and refresh boosts while playing manually or running Auto.
+order: 5.5
+art: start
+---
+
+Open **Combat > Runtime** to automate drops, quest turn-ins, and boosts without writing a script. It pairs great with [Auto Attack / Auto Hunt](../auto/), and you can also inspect or tweak it live while a script is running.
+
+> Changes made during a running script apply immediately, and reset once that script stops.
+
+## Drops Helper
+
+Automatically picks up drops you want and clears out the rest.
+
+1. Type an item name or numeric item ID (separate multiple entries with `|`, like `Unidentified 13|Diamond of Nulgath`) and click **Add Drop**.
+2. Toggle **Pick Drops** on to start the pickup loop.
+3. Adjust the options as needed:
+   - **Reject Else** automatically declines any drop not on your pickup list.
+   - **Accept AC Drops** always picks up AC-tagged drops, even if they aren’t listed.
+   - **Interval (ms)** adds extra delay between pickup checks on top of the default 1-second tick.
+
+### Drop alerts (Notify Drop)
+
+Click **Notifications** (or **Drop notifications** on Android) to open **Notify Drop**. Add item names separated by `|` to get an alert beep — and on Android, a notification you can hear even with the screen off — whenever a watched item drops.
+
+## Quests Helper
+
+Automatically accepts and turns in quests as soon as you meet their requirements.
+
+1. Enter one or more **Quest ID**s (separated by commas, `|`, or spaces). If you don’t know a quest’s ID, grab it with [Grabber](../grabber/).
+2. If the quest has selectable rewards, enter the **Reward ID** too (optional).
+3. Click **Add Quest** to register it. Registering a quest also starts the drop pickup loop automatically.
+
+Select any registered quest and click **Remove Selected** when you’re done farming it.
+
+## Boosts Helper
+
+Keeps your boosts active automatically without wasting extras.
+
+1. Click **Search Inventory** or **Search Bank** so Turu finds your **Class Boost**, **Gold Boost**, **Experience Boost**, and **Reputation Boost** items.
+2. Turn on the switches for the boosts you want to maintain.
+3. Toggle **Use Boosts** on. Turu will automatically activate a fresh boost whenever the active one expires.
