@@ -1,0 +1,55 @@
+---
+title: CoreBots and Skills
+description: Set up your farming and boss classes, skill rotations, and gear loadouts so scripts fight properly.
+order: 1.5
+art: start
+---
+
+Most scripts in Turu rely on your **CoreBots** settings and **Skills** presets to know which class to equip and how to fight. Setting these up once per character prevents most combat issues.
+
+## 1. Set your classes in CoreBots
+
+Open **Options > CoreBots** while logged in. CoreBots settings are saved separately for each character.
+
+Assign a class to each of the four roles:
+
+| Role | Used for |
+|---|---|
+| **Solo** | Single-target monsters and mini-bosses |
+| **Farm** | Multi-target (AoE) farming |
+| **Dodge** | Hard-hitting bosses that require high dodge or survivability |
+| **Boss** | Heavy bosses and tougher fights |
+
+For each role, pick a class from your inventory or bank (or `[Current]` to keep whatever class you’re wearing) and choose its skill mode (such as `Farm`, `Solo`, `Dodge`, or `Base`). You can also attach specific gear to each role if you don’t want CoreBots picking gear automatically.
+
+## 2. Check the main CoreBots options
+
+In the **Options** tab of **Options > CoreBots**, a few settings are worth checking before your first overnight run:
+
+- **Rooms:** Keep **Private Rooms** turned on so other players don’t see your bot farming. You can also set a custom **Room Number** and choose whether to allow public rooms for difficult bosses.
+- **Gear and inventory:** **Bank Misc. AC items on Start-Up** keeps your bag clear by banking AC misc items before a script starts. You can also turn off auto-enhancing or auto-equipping best gear if you prefer managing equipment yourself.
+- **While the bot runs:** Turn on options like anti-lag or resting between fights if your character needs them.
+- **When the bot stops:** Pick where your character goes once a script finishes.
+
+Click **Save** when you’re done.
+
+## 3. Customize skill rotations
+
+Open **Combat > Skills**. Turu ships with built-in skill sets for around 270 classes, and **Auto**, scripts, and **Butler** all share the same sets.
+
+- **Browse presets:** Open **Saved sets** and search for a class to see its available modes. Click any set to open it in **Edit**.
+- **Edit a sequence:** In **Edit**, add skills **0** (auto attack), **1–4** (class skills), and **5** (potion) in the order you want them cast.
+- **Add conditions:** Click any skill in the sequence to open **Edit Rules** — you can trigger or hold a skill based on **Health**, **Mana**, **Party HP**, active **auras**, **Wait before use**, or **Skip if not available**.
+- **Pacing:** Choose **Use if available** (skips skills on cooldown) or **Wait for cooldown** (waits for the next skill in order), and adjust **Skill timeout** or **Reset on target change** if needed.
+
+Click **Save set** to store your changes for that class and mode.
+
+## 4. Save gear sets with Loadouts Manager
+
+If you switch between farming, solo, and boss gear manually, open **Tools & Helpers > Loadouts Manager**:
+
+1. Equip the gear you want to save and click **Save current gear** (or **Save as loadout** on **Currently equipped**).
+2. Name the loadout — Turu saves all seven equipment slots along with their enhancements.
+3. Anytime you want to swap, open the loadout and click **Equip**. Turu automatically pulls items from your bank if they aren’t in your bag.
+
+If an item’s enhancement differs from what you saved in the loadout, click **Enhance** to re-enhance it (Turu asks first before traveling or spending gold).

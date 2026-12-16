@@ -1,0 +1,55 @@
+---
+title: CoreBots dan Skills
+description: Atur class farming dan boss, urutan skill, serta loadout gear supaya script bertarung dengan optimal.
+order: 1.5
+art: start
+---
+
+Sebagian besar script di Turu mengandalkan pengaturan **CoreBots** dan preset **Skills** untuk tahu class apa yang dipakai dan bagaimana cara bertarungnya. Mengatur ini sekali untuk tiap karakter bisa mencegah hampir semua masalah saat farming.
+
+## 1. Atur class di CoreBots
+
+Buka **Options > CoreBots** setelah login. Pengaturan CoreBots disimpan terpisah untuk masing-masing karakter.
+
+Tentukan class untuk keempat peran berikut:
+
+| Peran | Dipakai untuk |
+|---|---|
+| **Solo** | Monster target tunggal dan mini-boss |
+| **Farm** | Farming banyak monster sekaligus (AoE) |
+| **Dodge** | Boss dengan serangan besar yang butuh dodge atau daya tahan tinggi |
+| **Boss** | Boss berat dan pertarungan sulit |
+
+Untuk setiap peran, pilih class dari inventory atau bank (atau pilih `[Current]` untuk memakai class yang sedang digunakan) lalu pilih mode skill-nya (seperti `Farm`, `Solo`, `Dodge`, atau `Base`). Kamu juga bisa memasangkan gear tertentu untuk tiap peran kalau tidak mau CoreBots memilihkan gear otomatis.
+
+## 2. Cek opsi penting di CoreBots
+
+Di tab **Options** pada **Options > CoreBots**, ada beberapa pengaturan yang sebaiknya dicek sebelum farming semalaman:
+
+- **Rooms:** Biarkan **Private Rooms** tetap aktif supaya pemain lain tidak melihat bot-mu. Kamu juga bisa mengisi **Room Number** sendiri dan mengatur apakah bot boleh masuk room publik untuk boss yang sulit.
+- **Gear and inventory:** **Bank Misc. AC items on Start-Up** otomatis memindahkan item misc AC ke bank saat script mulai supaya tas tetap lega. Kamu juga bisa mematikan auto-enhance atau auto-equip gear terbaik kalau lebih suka mengatur gear sendiri.
+- **While the bot runs:** Aktifkan opsi seperti anti-lag atau istirahat di antara pertarungan jika karaktermu membutuhkannya.
+- **When the bot stops:** Pilih ke mana karaktermu pindah setelah script selesai.
+
+Jangan lupa klik **Save** setelah selesai.
+
+## 3. Atur urutan skill
+
+Buka **Combat > Skills**. Turu sudah membawa preset skill bawaan untuk sekitar 270 class, dan **Auto**, script, maupun **Butler** semuanya memakai preset yang sama.
+
+- **Lihat preset:** Buka tab **Saved sets** dan cari nama class untuk melihat semua mode yang tersedia. Klik salah satu set untuk membukanya di tab **Edit**.
+- **Ubah urutan:** Di **Edit**, susun skill **0** (auto attack), **1–4** (skill class), dan **5** (potion) sesuai urutan yang kamu mau.
+- **Tambahkan syarat:** Klik salah satu skill di urutan untuk membuka **Edit Rules** — kamu bisa menahan atau memicu skill berdasarkan **Health**, **Mana**, **Party HP**, status **aura**, **Wait before use**, atau **Skip if not available**.
+- **Atur ritme:** Pilih **Use if available** (lewati skill yang masih cooldown) atau **Wait for cooldown** (tunggu skill berikutnya siap), serta atur **Skill timeout** atau **Reset on target change** bila perlu.
+
+Klik **Save set** untuk menyimpan perubahan bagi class dan mode tersebut.
+
+## 4. Simpan set gear di Loadouts Manager
+
+Kalau kamu sering berganti antara gear farming, solo, dan boss secara manual, buka **Tools & Helpers > Loadouts Manager**:
+
+1. Pakai gear yang ingin disimpan, lalu klik **Save current gear** (atau **Save as loadout** di **Currently equipped**).
+2. Beri nama loadout-nya — Turu menyimpan ketujuh slot perlengkapan beserta enhancement-nya.
+3. Kapan pun mau ganti gear, buka loadout tersebut lalu klik **Equip**. Item yang ada di bank akan otomatis diambilkan.
+
+Kalau enhancement item berbeda dari yang tersimpan di loadout, klik **Enhance** untuk memasangnya ulang (Turu akan meminta konfirmasi dulu sebelum berpindah map atau memakai gold).
