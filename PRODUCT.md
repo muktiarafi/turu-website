@@ -48,6 +48,8 @@ and a server without a screen.
 
 - The README, release notes, docs and script index of `muktiarafi/turu` and
   `muktiarafi/turu-scripts`. The number of scripts comes from the index.
+- The download total, from GitHub: every versioned release's packages, in-app updates included. It
+  counts files, not people: never call it users, players or unique downloads.
 - No user counts, testimonials or press. Do not invent any. Don't claim less memory than
   VibeSkua: nobody measured it. The 15 to 40 MB of Headless Lite is a target, not a measurement.
 

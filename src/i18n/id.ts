@@ -123,6 +123,7 @@ export const id: Strings = {
       title: "Pilih sesuai perangkatmu",
       steps: "Panduan pasang",
       version: (v, date) => `Versi ${v} · ${date}`,
+      downloads: "unduhan, termasuk pembaruan",
       notes: "Catatan rilis",
     },
   },

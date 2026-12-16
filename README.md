@@ -9,14 +9,14 @@ npm ci
 npm run dev        # http://localhost:4321/turu-website/
 ```
 
-| Command           | What it does                                                               |
-| ----------------- | -------------------------------------------------------------------------- |
-| `npm run build`   | Builds `dist/`, then the search index. Search only works in a build.       |
-| `npm run preview` | Serves `dist/`                                                             |
-| `npm run check`   | Type check                                                                 |
-| `npm run links`   | Checks every link and anchor in `dist/`                                    |
-| `npm run data`    | Takes the newest release and the list of scripts from GitHub (`src/data/`) |
-| `npm run format`  | Prettier                                                                   |
+| Command           | What it does                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| `npm run build`   | Builds `dist/`, then the search index. Search only works in a build.                           |
+| `npm run preview` | Serves `dist/`                                                                                 |
+| `npm run check`   | Type check                                                                                     |
+| `npm run links`   | Checks every link and anchor in `dist/`                                                        |
+| `npm run data`    | Takes the newest release, the download total and the list of scripts from GitHub (`src/data/`) |
+| `npm run format`  | Prettier                                                                                       |
 
 ## Change a page
 

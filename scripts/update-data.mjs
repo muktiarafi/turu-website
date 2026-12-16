@@ -1,5 +1,5 @@
-// Refreshes what the site takes from GitHub: the latest release's packages and the list of
-// scripts. The results are committed, so a build works offline; when GitHub doesn't answer, the
+// Refreshes what the site takes from GitHub: the latest release's packages, how often every
+// release was downloaded, and the list of scripts. The results are committed, so a build works offline; when GitHub doesn't answer, the
 // committed files stay. `npm run data`.
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -30,14 +30,20 @@ async function save(name, data) {
   console.log(`${name}: ${before === text ? "unchanged" : "updated"}`);
 }
 
-async function release() {
-  const latest = await get(`https://api.github.com/repos/${REPO}/releases/latest`, {
+/** Asks GitHub's API about Turu's releases. */
+const releases = (path) =>
+  get(`https://api.github.com/repos/${REPO}/releases${path}`, {
     accept: "application/vnd.github+json",
     ...(token ? { authorization: `Bearer ${token}` } : {}),
   });
+
+const isPackage = (name, [start, end]) => name.startsWith(start) && name.endsWith(end);
+
+async function release() {
+  const latest = await releases("/latest");
   const assets = {};
-  for (const [key, [start, end]] of Object.entries(PACKAGES)) {
-    const asset = latest.assets.find((a) => a.name.startsWith(start) && a.name.endsWith(end));
+  for (const [key, pattern] of Object.entries(PACKAGES)) {
+    const asset = latest.assets.find((a) => isPackage(a.name, pattern));
     if (!asset) throw new Error(`the release ${latest.tag_name} has no ${key} package`);
     assets[key] = { name: asset.name, url: asset.browser_download_url, size: asset.size };
   }
@@ -47,6 +53,26 @@ async function release() {
     page: latest.html_url,
     assets,
   });
+}
+
+/**
+ * The packages' downloads over every versioned release. GitHub counts files, not people, and the
+ * app's own updates are in it. Checksums and the nightly, which is replaced, are not.
+ */
+async function downloads() {
+  const size = 100;
+  let total = 0;
+  for (let page = 1; ; page++) {
+    const some = await releases(`?per_page=${size}&page=${page}`);
+    for (const { tag_name, draft, assets } of some) {
+      if (draft || !/^v\d/.test(tag_name)) continue;
+      for (const { name, download_count } of assets)
+        if (Object.values(PACKAGES).some((p) => isPackage(name, p))) total += download_count;
+    }
+    if (some.length < size) break;
+  }
+  if (!(total > 0)) throw new Error(`the releases have ${total} downloads`);
+  await save("downloads", { total });
 }
 
 async function library() {
@@ -59,6 +85,6 @@ async function library() {
   await save("scripts", paths);
 }
 
-for (const step of [release, library]) {
+for (const step of [release, downloads, library]) {
   await step().catch((error) => console.warn(`kept the committed data: ${error.message}`));
 }

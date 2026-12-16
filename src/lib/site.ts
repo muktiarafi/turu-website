@@ -1,7 +1,8 @@
+import downloads from "@/data/downloads.json";
 import release from "@/data/release.json";
 import scripts from "@/data/scripts.json";
 
-export { release, scripts };
+export { downloads, release, scripts };
 export type Package = keyof typeof release.assets;
 
 export const REPO = "https://github.com/muktiarafi/turu";

@@ -8,7 +8,7 @@ import Risk from "@/components/Risk.astro";
 import Sheet from "@/components/Sheet.astro";
 import Base from "@/layouts/Base.astro";
 import { langPaths, ui, type Lang } from "@/i18n";
-import { release } from "@/lib/site";
+import { downloads, release } from "@/lib/site";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -28,6 +28,11 @@ const [before, after] = t.home.get.version("|", t.date(release.date)).split("|")
         <span data-version>{release.version}</span>
         {after}
       </p>
+      {downloads.total > 0 && (
+        <p>
+          <b>{t.number(downloads.total)}</b> {t.home.get.downloads}
+        </p>
+      )}
       <a class="go-on" href={release.page}>
         {t.home.get.notes}
         <Art name="out" />
@@ -65,6 +70,9 @@ const [before, after] = t.home.get.version("|", t.date(release.date)).split("|")
   .say > p {
     margin-top: 14px;
     color: var(--text);
+  }
+  .say > p + p {
+    margin-top: 4px;
   }
   .say :global(.risk) {
     margin-top: 14px;

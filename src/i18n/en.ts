@@ -122,6 +122,8 @@ export const en = {
       title: "Pick your platform",
       steps: "Setup guide",
       version: (v: string, date: string) => `Version ${v} · ${date}`,
+      /** After the number. GitHub counts files, not people: never "users" or "unique". */
+      downloads: "downloads, updates included",
       notes: "Release notes",
     },
   },
