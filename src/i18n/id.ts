@@ -46,10 +46,10 @@ export const id: Strings = {
     body: "AdventureQuest Worlds melarang penggunaan bot, dan Turu tidak bisa melindungi akunmu dari ban.",
   },
   home: {
-    title: "Turu — Main AdventureQuest Worlds sambil tidur",
+    title: "Turu — Main AdventureQuest Worlds sambil turu",
     description:
-      "Turu adalah bot gratis dan open-source untuk AdventureQuest Worlds di Windows, macOS, Linux, Android, dan server. Pilih script, tekan Start, lalu tinggal tidur.",
-    h1: "Main AdventureQuest Worlds sambil tidur",
+      "Turu adalah bot gratis dan open-source untuk AdventureQuest Worlds di Windows, macOS, Linux, Android, dan server. Pilih script, tekan Start, lalu tinggal turu.",
+    h1: "Main AdventureQuest Worlds sambil turu",
     lead: "Bot gratis dan open-source yang jalan di HP, PC, maupun server tanpa layar.",
     steps: [
       { title: "Unduh", text: "" },
@@ -59,7 +59,7 @@ export const id: Strings = {
     ],
     next: "Langkah berikutnya",
     night: {
-      title: "Tidur. Farming tetap jalan.",
+      title: "Turu. Farming tetap jalan.",
       label: "Contoh pemakaian Turu semalaman. Pilih jamnya.",
       times: [
         { at: ["23", "40"], text: "Script mulai" },
@@ -179,7 +179,7 @@ export const id: Strings = {
     count: (done, total) => `${done} dari ${total}`,
     tick: (title) => `Tandai selesai: ${title}`,
     reset: "Ulangi checklist",
-    sleep: "Beres. Sekarang tinggal tidur.",
+    sleep: "Beres. Sekarang tinggal turu.",
     sleepNext: "Lanjut ke mana?",
     device: "Perangkatmu",
   },
@@ -213,7 +213,7 @@ export const id: Strings = {
       "Turu tidak berafiliasi dengan Artix Entertainment maupun proyek-proyek di atas. AdventureQuest Worlds milik Artix Entertainment. Adobe dan AIR adalah merek dagang Adobe.",
   },
   missing: {
-    title: "Halaman ini lagi tidur",
+    title: "Halaman ini lagi turu",
     text: "Halaman yang kamu cari tidak ada di sini — mungkin sudah dipindahkan.",
     home: "Kembali ke beranda",
     docs: "Lihat panduan",
