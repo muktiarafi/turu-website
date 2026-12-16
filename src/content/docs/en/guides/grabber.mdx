@@ -1,0 +1,36 @@
+---
+title: Grabber
+description: Inspect live game data — shops, quests, items, and monsters — copy IDs, and run quick actions directly.
+order: 5.6
+art: library
+---
+
+Open **Tools & Helpers > Grabber** to inspect live data from the game. It’s useful both for grabbing IDs (for [Combat Runtime](../combat-runtime/) or [writing scripts](../../developers/writing-scripts/)) and for running quick actions like buying, banking, accepting quests, or teleporting to a monster.
+
+## What you can grab
+
+Grabber organizes game data into four groups:
+
+| Group | Lists |
+|---|---|
+| **SHOPS** | `Shop Items`, `Shop IDs` |
+| **QUESTS** | `Quests`, `GetMap Item IDs` |
+| **ITEMS** | `Inventory`, `House Inventory`, `Temp Inventory`, `Bank Items` |
+| **MONSTERS** | `Cell Monsters`, `Map Monsters` |
+
+## Basic workflow
+
+1. Pick a list from the sidebar (or the **List** dropdown on Android) and click **Grab** to fetch current data from the game.
+2. Use **Search** to filter rows by name or ID, and open any row’s details to see all of its fields.
+3. Select one or more rows to **Copy** (or **Export** on desktop) their names and IDs — or run one of the quick actions below.
+
+> Multi-select works on most lists except `Shop IDs` and `Temp Inventory`.
+
+## Quick actions
+
+Each list comes with its own actions at the bottom:
+
+- **Shops (`Shop Items`, `Shop IDs`):** **Buy**, **Load Shop**, or **Open** a shop directly.
+- **Quests (`Quests`, `GetMap Item IDs`):** **Accept** quests, **Register** them for automatic turn-in, **Unregister All**, **Fake Complete**, or **Get Map Item** directly.
+- **Items (`Inventory`, `House Inventory`, `Temp Inventory`, `Bank Items`):** **Equip**, move items **To Bank** or **To Inventory**, or **Sell** / **Sell All**.
+- **Monsters (`Cell Monsters`, `Map Monsters`):** **Kill** the selected monster, or **Teleport To** jump straight to its cell on the map.
