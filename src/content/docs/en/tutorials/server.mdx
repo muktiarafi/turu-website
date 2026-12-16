@@ -18,7 +18,7 @@ sudo tar -xzf turu-*-linux-x86_64.tar.gz -C /opt/turu
 sudo apt install libasound2 libudev1 libssl3 libfontconfig1 libfreetype6
 ```
 
-On Ubuntu 24.04, the first package is named `libasound2t64`. Next, check that no libraries are missing — this command should print nothing:
+On Ubuntu 24.04, the first package is named `libasound2t64`. Next, check that no libraries are missing (this command should print nothing):
 
 ```bash
 ldd /opt/turu/turu | grep "not found"
@@ -36,7 +36,7 @@ read -rs TURU_PASSWORD && export TURU_PASSWORD
 
 Turu logs in, downloads the script, and starts running it. Press Ctrl+C to stop the script, log out, and exit.
 
-`--backend=protocol` enables **Headless Lite**: it talks directly to the game server without running the Flash client. If a script gets stuck on a specific map, drop that flag — Turu will run the full game engine without rendering graphics, at the cost of more memory.
+`--backend=protocol` enables **Headless Lite**: it talks directly to the game server without running the Flash client. If a script gets stuck on a specific map, drop that flag. Turu will run the full game engine without rendering graphics, at the cost of more memory.
 
 `--server` is also used when reconnecting after a disconnect, so pick a quiet one.
 </Step>
@@ -101,7 +101,7 @@ sudo systemctl enable --now turu@main
 journalctl -u turu@main -f
 ```
 
-The last command streams the live log. Press Ctrl+C to exit the log view — the bot keeps running.
+The last command streams the live log. Press Ctrl+C to exit the log view; the bot keeps running.
 
 For a second account, create another `.env` file (such as `alt.env`) and start `turu@alt`. To see both accounts on the same monitor page, point the second one to the first:
 

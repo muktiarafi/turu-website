@@ -18,11 +18,11 @@ art: fix
 ldd ./turu | grep "not found"
 ```
 
-**Android refuses to install the APK.** Make sure your phone is 64-bit (arm64) running Android 8 or newer. If Android reports a package conflict, you already have a build of Turu from another source — uninstall that one first.
+**Android refuses to install the APK.** Make sure your phone is 64-bit (arm64) running Android 8 or newer. If Android reports a package conflict, you already have a build of Turu from another source. Uninstall that one first.
 
 ## Android kills Turu overnight
 
-1. In your phone’s settings, open Turu’s battery page and select **Unrestricted**. Xiaomi, Samsung, and Huawei phones also have a separate background app list — make sure Turu is allowed there too.
+1. In your phone’s settings, open Turu’s battery page and select **Unrestricted**. Xiaomi, Samsung, and Huawei phones also have a separate background app list. Make sure Turu is allowed there too.
 2. Keep the phone plugged in and turn off Battery Saver.
 3. Run fewer tabs, or switch some accounts to [Headless Lite](../headless-tabs/). Check **Logs > Crashes** to see if Android terminated a tab due to low memory.
 
@@ -32,7 +32,7 @@ On Android, try [Turu Mas](../../tutorials/turu-mas/). On PC, open **Options > A
 
 ## A script stops or sits idle
 
-- Check the last few lines of **SCRIPT LOG** — the reason is usually right there.
+- Check the last few lines of **SCRIPT LOG**. The reason is usually right there.
 - Update the script in **Search Scripts**.
 - Check **Options > CoreBots** (see [CoreBots and Skills](../corebots-and-skills/)): if a script can’t find your configured class or gear, it won’t be able to fight.
 - Verify that your character can actually do the quest manually. Many quests require completing a storyline first.

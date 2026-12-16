@@ -34,7 +34,7 @@ export const en = {
     ios: "Send link to your PC",
     copied: "Link copied",
     failed: "Open this page on your PC",
-    iosNote: "There’s no iPhone app — run Turu on your PC instead.",
+    iosNote: "There’s no iPhone app. Run Turu on your PC instead.",
     note: "Free. Botting can get your account banned.",
     noteLink: "Read this first",
     other: "All downloads",
@@ -53,7 +53,7 @@ export const en = {
     steps: [
       { title: "Download", text: "" },
       { title: "Log in", text: "Sign in through the game’s normal login screen." },
-      { title: "Pick a script", text: "Gold, classes, or dailies — search for whatever you need." },
+      { title: "Pick a script", text: "Gold, classes, or dailies: search for whatever you need." },
       { title: "Hit Start", text: "Leave it running and go do your thing." },
     ],
     next: "Next step",
@@ -159,7 +159,7 @@ export const en = {
   },
   docs: {
     title: "Docs",
-    description: "Guides for using Turu — from scripts and servers to writing your own TypeScript scripts.",
+    description: "Guides for using Turu, from scripts and servers to writing your own TypeScript scripts.",
     lead: "What are you looking for?",
     placeholder: "scheduler",
     all: "All pages",
@@ -208,7 +208,7 @@ export const en = {
   },
   missing: {
     title: "This page is asleep",
-    text: "There’s nothing at this address — it may have been moved.",
+    text: "There’s nothing at this address. It may have been moved.",
     home: "Back to home",
     docs: "Browse the docs",
   },

@@ -51,13 +51,13 @@ Errors return `{"error": "…", "code": "…"}`. Match on `code` rather than the
 
 | Status | Meaning |
 |---|---|
-| 409 | Conflict — for example, another script is already running |
+| 409 | Conflict (for example, another script is already running) |
 | 503 | The game client isn’t ready yet |
 | 504 | The game didn’t respond in time |
 
 ## Following a run without missing events
 
-Starting a script returns a `cursor`. Pass that cursor to `/events` to stream everything from the start of the run — even if the script already finished:
+Starting a script returns a `cursor`. Pass that cursor to `/events` to stream everything from the start of the run, even if the script already finished:
 
 ```bash
 c=$(curl -s -H "$T" -X POST "localhost:9091/script/start?path=farm/GoldFarm" | jq -r .cursor)

@@ -20,7 +20,7 @@ Ekstrak file zip ke folder permanen (jangan di folder sementara), lalu jalankan 
 Kalau muncul peringatan Windows SmartScreen, pilih **More info**, lalu **Run anyway**.
 </Os>
 <Os lang={props.lang} on="macos" name="macOS">
-Ekstrak file zip, lalu pindahkan **Turu** ke folder Applications. Buka sekali — macOS akan memblokirnya karena Turu belum terdaftar di Apple. Buka **System Settings > Privacy & Security**, lalu klik **Open Anyway**.
+Ekstrak file zip, lalu pindahkan **Turu** ke folder Applications. Buka sekali. macOS akan memblokirnya karena Turu belum terdaftar di Apple. Buka **System Settings > Privacy & Security**, lalu klik **Open Anyway**.
 
 Atau hapus blokirnya langsung lewat Terminal:
 
@@ -40,7 +40,7 @@ tar -xzf turu-*-linux-x86_64.tar.gz -C ~/turu
 Turu membutuhkan ALSA, udev, OpenSSL 3, Fontconfig, dan FreeType. Sebagian besar distro desktop sudah memilikinya.
 </Os>
 
-Saat pertama kali dibuka, Turu akan menanyakan apakah boleh mengirim laporan crash. Boleh setuju atau tolak — keduanya sama-sama aman: [lihat apa saja isinya](../../guides/privacy/).
+Saat pertama kali dibuka, Turu akan menanyakan apakah boleh mengirim laporan crash. Boleh setuju atau tolak, karena keduanya sama-sama aman: [lihat apa saja isinya](../../guides/privacy/).
 </Step>
 
 <Step title="Login" art="markLogin">
@@ -50,13 +50,13 @@ Kalau punya beberapa akun, simpan saja di **Army > Accounts**. Turu akan login o
 </Step>
 
 <Step title="Cari script" art="markFind">
-Buka **Scripts > Search Scripts**, lalu ketik yang kamu cari, misalnya `gold`. Klik **Load** — Turu akan mengunduh script beserta semua file pendukungnya.
+Buka **Scripts > Search Scripts**, lalu ketik yang kamu cari, misalnya `gold`. Klik **Load**, dan Turu akan mengunduh script beserta semua file pendukungnya.
 
 <DemoSearch lang={props.lang} press="Load" />
 </Step>
 
 <Step title="Tekan Start" art="markStart">
-Di **Scripts > Script Loader**, klik **Start Script** (atau tekan F10). Beberapa script akan menampilkan opsi lebih dulu — pilih sesuai kebutuhan, lalu simpan.
+Di **Scripts > Script Loader**, klik **Start Script** (atau tekan F10). Beberapa script akan menampilkan opsi lebih dulu; pilih sesuai kebutuhan, lalu simpan.
 
 **SCRIPT LOG** menampilkan aktivitas script secara langsung. Tombol **Pause** dan **Stop** ada di samping nama script, di pojok kanan atas.
 
@@ -64,7 +64,7 @@ Di **Scripts > Script Loader**, klik **Start Script** (atau tekan F10). Beberapa
 </Step>
 
 <Step title="Siapkan untuk jalan semalaman" art="markLoop">
-- Di **Options > Game**, pilih **Relogin Server** yang sepi, misalnya Yorumi. Kalau koneksi putus, Turu akan login ulang ke sana — kalau server penuh, bot bakal ikut antre.
+- Di **Options > Game**, pilih **Relogin Server** yang sepi, misalnya Yorumi. Kalau koneksi putus, Turu akan login ulang ke sana (kalau server penuh, bot bakal ikut antre).
 - Pastikan **Auto Relogin** di menu yang sama sudah aktif. Kebanyakan script juga mengaktifkannya secara otomatis.
 - Monitor boleh dimatikan, tapi jangan biarkan PC masuk mode sleep. Kalau PC sleep, Turu ikut berhenti.
 </Step>

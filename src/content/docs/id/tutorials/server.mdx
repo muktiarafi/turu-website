@@ -26,7 +26,7 @@ ldd /opt/turu/turu | grep "not found"
 </Step>
 
 <Step title="Coba jalankan satu script" art="markStart">
-Simpan password di environment variable, bukan langsung di argumen perintah — user lain di server bisa melihat perintah yang sedang berjalan.
+Simpan password di environment variable, bukan langsung di argumen perintah, karena user lain di server bisa melihat perintah yang sedang berjalan.
 
 ```bash
 read -rs TURU_PASSWORD && export TURU_PASSWORD
@@ -101,7 +101,7 @@ sudo systemctl enable --now turu@main
 journalctl -u turu@main -f
 ```
 
-Perintah terakhir untuk memantau log secara langsung. Tekan Ctrl+C hanya untuk keluar dari tampilan log — bot tetap jalan.
+Perintah terakhir untuk memantau log secara langsung. Tekan Ctrl+C hanya untuk keluar dari tampilan log; bot tetap jalan.
 
 Untuk akun kedua, buat file `.env` baru (misalnya `alt.env`) lalu jalankan `turu@alt`. Supaya semua akun muncul di satu halaman monitor, arahkan laporan ke instance pertama:
 

@@ -54,7 +54,7 @@ export const id: Strings = {
     steps: [
       { title: "Unduh", text: "" },
       { title: "Login", text: "Masuk lewat layar login game seperti biasa." },
-      { title: "Pilih script", text: "Gold, class, atau daily — cari saja yang kamu butuhkan." },
+      { title: "Pilih script", text: "Gold, class, atau daily: cari saja yang kamu butuhkan." },
       { title: "Tekan Start", text: "Tinggal taruh dan biarkan jalan." },
     ],
     next: "Langkah berikutnya",
@@ -215,7 +215,7 @@ export const id: Strings = {
   },
   missing: {
     title: "Halaman ini lagi turu",
-    text: "Halaman yang kamu cari tidak ada di sini — mungkin sudah dipindahkan.",
+    text: "Halaman yang kamu cari tidak ada di sini. Mungkin sudah dipindahkan.",
     home: "Kembali ke beranda",
     docs: "Lihat panduan",
   },

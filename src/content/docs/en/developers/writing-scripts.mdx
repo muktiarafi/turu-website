@@ -1,6 +1,6 @@
 ---
 title: Writing scripts
-description: Scripts are plain TypeScript, executed top to bottom — no build step, no async/await.
+description: Scripts are plain TypeScript, executed top to bottom, with no build step or async/await.
 order: 1
 art: write
 ---
@@ -28,7 +28,7 @@ Save this as a `.ts` file, load it via **Scripts > Script Loader > Load Script**
 
 ## Setting up your editor
 
-Open the `scripts` folder inside Turu’s data directory. Turu ships API type definitions in `types/turu.ts` along with a `tsconfig.json`, giving you full autocomplete and inline docs. Turu doesn’t run type-checking itself — your editor handles that.
+Open the `scripts` folder inside Turu’s data directory. Turu ships API type definitions in `types/turu.ts` along with a `tsconfig.json`, giving you full autocomplete and inline docs. Turu doesn’t run type-checking itself; your editor handles that.
 
 ## Core rules
 
@@ -86,6 +86,6 @@ Take a look at a few existing scripts in [turu-scripts](https://github.com/mukti
 
 ## Sharing your script
 
-Open a pull request on [turu-scripts](https://github.com/muktiarafi/turu-scripts). Keep the header comment at the very top of the file — that’s what players see in Search Scripts, so make the description clear about what the script farms.
+Open a pull request on [turu-scripts](https://github.com/muktiarafi/turu-scripts). Keep the header comment at the very top of the file, since that’s what players see in Search Scripts, and make the description clear about what the script farms.
 
 Read the [full scripting guide](https://github.com/muktiarafi/turu/blob/main/docs/SCRIPTING.md) for background tasks, message boxes, option groups, and porting C# scripts.
