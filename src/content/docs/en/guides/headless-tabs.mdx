@@ -1,0 +1,59 @@
+---
+title: Headless tabs
+description: Run accounts in background tabs without rendering Flash, so you can fit more bots on your phone or PC.
+order: 4.5
+art: lite
+---
+
+Every normal tab runs a full game client with graphics. If you’re farming with several accounts — or want to save RAM, CPU, and battery — you can launch accounts in a **headless tab** instead.
+
+## Standard vs. Headless Lite
+
+Turu has two headless tab modes:
+
+| Mode | What it runs | Best for |
+|---|---|---|
+| **Headless** (`Standard (Ruffle)`) | Full Ruffle Flash player with the viewport hidden | Saving GPU while keeping full Flash compatibility — you can show the game again anytime |
+| **Headless Lite** (`Lite (No Flash)`) | Direct game protocol, no Flash at all | Lowest RAM and CPU usage, especially for multi-tab farming on Android or PC |
+
+Because **Headless Lite** has no Flash viewport or login screen, **the account must have a saved password** before you launch it.
+
+## 1. Save your account first
+
+Before launching a headless tab, add your account with its password:
+
+- **On PC:** Open **Army > Accounts**, add your account, and save its password (stored in your system keychain).
+- **On Android:** Open **Tabs** at the top of the sidebar, tap **New tab**, and add your account with its password (stored encrypted on your phone).
+
+## 2. Launch a headless tab on PC
+
+1. Open **Army > Accounts**.
+2. In the launch settings at the bottom:
+   - Set **Where** to **Headless in a tab**.
+   - Set **Backend** to **Lite (No Flash)** for Headless Lite, or **Standard (Ruffle)** to keep Flash hidden.
+   - Optionally pick a quiet **Server** (like Yorumi), choose a **Script**, and enable **Auto-start**.
+3. Check the accounts you want and click **Start Selected** (or **Start All**).
+
+## 3. Launch a headless tab on Android
+
+1. Open **Tabs** at the top of the sidebar, then tap **New tab** (or open **Army > Accounts**).
+2. Tap the launch summary line above the account list (for example, `Start as Normal · …`) to open **Launch options**.
+3. Under **Mode**, choose **Headless Lite** (or **Headless**).
+4. Optionally pick a quiet **Server**, choose a **Script**, and turn on **Auto-start**.
+5. Go back and tap **Start** next to the account.
+
+A tab’s mode is fixed once it starts. To switch an already-open account to Headless Lite, close its tab first, change the mode in **Launch options** (you can also tap **⋮ > Change mode…** on the account row), and tap **Start** again.
+
+On Android, you can raise the simultaneous tab limit up to 9 under **Options > Application** and check each tab’s memory and CPU use in **Tabs > Usage**. Headless Lite tabs are available in **Turu**, not [Turu Mas](../../tutorials/turu-mas/).
+
+## Controlling a tab with no screen
+
+Even without a game window, all of Turu’s normal controls work as usual:
+
+- **Scripts > Script Loader** and **SCRIPT LOG** show what the bot is doing in real time.
+- **Scheduler**, **Daily Tracker**, **Army > Army Control**, **Butler**, and [Turu Monitor](../turu-monitor/) all work with headless tabs.
+- Only graphics-only options that depend on a Flash viewport are disabled on Headless Lite tabs.
+
+## When to switch back to Ruffle
+
+Most farming scripts run smoothly on Headless Lite. If a specific script gets stuck on a map that relies on Flash client behavior, close that tab and relaunch the account with **Standard (Ruffle)** / **Headless** — or in a normal tab.

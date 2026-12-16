@@ -1,0 +1,59 @@
+---
+title: Tab headless
+description: Jalankan akun di tab tanpa tampilan Flash supaya lebih hemat RAM dan bisa buka lebih banyak bot di HP atau PC.
+order: 4.5
+art: lite
+---
+
+Setiap tab biasa menjalankan klien game lengkap beserta grafisnya. Kalau kamu farming pakai banyak akun — atau ingin menghemat RAM, CPU, dan baterai — kamu bisa menjalankan akun di **tab headless**.
+
+## Headless biasa vs. Headless Lite
+
+Turu punya dua mode tab headless:
+
+| Mode | Yang dijalankan | Cocok untuk |
+|---|---|---|
+| **Headless** (`Standard (Ruffle)`) | Pemutar Flash Ruffle penuh dengan layar game disembunyikan | Menghemat GPU sambil tetap kompatibel penuh dengan Flash — layar game bisa ditampilkan lagi kapan saja |
+| **Headless Lite** (`Lite (No Flash)`) | Koneksi protokol game langsung, tanpa Flash sama sekali | Pemakaian RAM dan CPU paling ringan, cocok untuk multi-tab di Android maupun PC |
+
+Karena **Headless Lite** tidak punya tampilan Flash maupun layar login, **password akun harus sudah tersimpan** sebelum dijalankan.
+
+## 1. Simpan akun lebih dulu
+
+Sebelum membuka tab headless, simpan akun beserta password-nya:
+
+- **Di PC:** Buka **Army > Accounts**, tambahkan akunmu, lalu simpan password-nya (disimpan aman di keychain sistem).
+- **Di Android:** Buka **Tabs** di bagian atas sidebar, ketuk **New tab**, lalu tambahkan akun beserta password-nya (disimpan terenkripsi di HP).
+
+## 2. Membuka tab headless di PC
+
+1. Buka **Army > Accounts**.
+2. Di pengaturan peluncuran bagian bawah:
+   - Ubah **Where** ke **Headless in a tab**.
+   - Ubah **Backend** ke **Lite (No Flash)** untuk Headless Lite, atau **Standard (Ruffle)** untuk menyembunyikan Flash saja.
+   - Opsional: pilih **Server** yang sepi (misalnya Yorumi), pilih **Script**, lalu centang **Auto-start**.
+3. Centang akun yang mau dijalankan, lalu klik **Start Selected** (atau **Start All**).
+
+## 3. Membuka tab headless di Android
+
+1. Buka **Tabs** di bagian atas sidebar, lalu ketuk **New tab** (atau buka **Army > Accounts**).
+2. Ketuk baris ringkasan peluncuran di atas daftar akun (misalnya `Start as Normal · …`) untuk membuka **Launch options**.
+3. Di bagian **Mode**, pilih **Headless Lite** (atau **Headless**).
+4. Opsional: pilih **Server** yang sepi, pilih **Script**, lalu aktifkan **Auto-start**.
+5. Kembali ke daftar akun, lalu ketuk **Start** di samping akun yang diinginkan.
+
+Mode tab tidak bisa diubah saat tab sedang berjalan. Untuk mengganti akun yang sudah terbuka ke Headless Lite, tutup dulu tab-nya, ubah mode di **Launch options** (bisa juga lewat **⋮ > Change mode…** di baris akun), lalu ketuk **Start** lagi.
+
+Di Android, batas tab bersamaan bisa dinaikkan sampai 9 di **Options > Application**, dan kamu bisa memantau pemakaian RAM serta CPU tiap tab di **Tabs > Usage**. Tab Headless Lite hanya tersedia di **Turu**, bukan di [Turu Mas](../../tutorials/turu-mas/).
+
+## Mengendalikan tab tanpa layar
+
+Meski tidak ada tampilan game, semua kontrol bot tetap berjalan seperti biasa:
+
+- **Scripts > Script Loader** dan **SCRIPT LOG** tetap menampilkan aktivitas bot secara langsung.
+- **Scheduler**, **Daily Tracker**, **Army > Army Control**, **Butler**, dan [Turu Monitor](../turu-monitor/) semuanya bekerja normal di tab headless.
+- Hanya pengaturan grafis yang bergantung pada tampilan Flash yang dinonaktifkan di tab Headless Lite.
+
+## Kapan sebaiknya kembali ke Ruffle
+
+Sebagian besar script farming berjalan lancar di Headless Lite. Kalau ada script yang macet di map tertentu karena membutuhkan perilaku klien Flash, tutup tab tersebut lalu jalankan ulang akunnya dengan mode **Standard (Ruffle)** / **Headless** — atau di tab biasa.
