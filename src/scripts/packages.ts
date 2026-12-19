@@ -17,6 +17,7 @@ export function device(): Device | undefined {
 
 interface Release {
   version: string;
+  date?: string;
   assets: Record<string, { name: string; url: string }>;
 }
 
@@ -25,15 +26,30 @@ const KEY = "turu:release";
 
 const built = (): Release => JSON.parse(document.getElementById("release")!.textContent!);
 
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString(document.documentElement.lang === "id" ? "id-ID" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 async function newest(from: Release): Promise<Release> {
   const kept = sessionStorage.getItem(KEY);
-  if (kept) return JSON.parse(kept);
+  if (kept) {
+    const cached: Release = JSON.parse(kept);
+    if (cached.date) return cached;
+  }
   const answer = await fetch(API, { headers: { accept: "application/vnd.github+json" } });
   if (!answer.ok) return from;
-  const latest: { tag_name: string; assets: { name: string; browser_download_url: string }[] } =
-    await answer.json();
+  const latest: {
+    tag_name: string;
+    published_at?: string;
+    assets: { name: string; browser_download_url: string }[];
+  } = await answer.json();
   const version = latest.tag_name.replace(/^v/, "");
-  const release: Release = { version, assets: {} };
+  const date = latest.published_at?.slice(0, 10);
+  const release: Release = { version, date, assets: {} };
   for (const [key, { name }] of Object.entries(from.assets)) {
     const wanted = name.replace(from.version, version);
     const asset = latest.assets.find((a) => a.name === wanted);
@@ -58,6 +74,13 @@ function apply(release: Release, here: Device | undefined) {
     if (asset) link.href = asset.url;
   }
   for (const text of document.querySelectorAll("[data-version]")) text.textContent = release.version;
+  if (release.date) {
+    const date = formatDate(release.date);
+    for (const text of document.querySelectorAll("[data-release-date]")) {
+      text.textContent = date;
+      if (text instanceof HTMLTimeElement) text.dateTime = release.date;
+    }
+  }
 }
 
 function sendToPc(link: HTMLAnchorElement) {

@@ -13,7 +13,7 @@ import { downloads, release } from "@/lib/site";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const [before, after] = t.home.get.version("|", t.date(release.date)).split("|");
+const [before, middle, after] = t.home.get.version("|", "|").split("|");
 ---
 
 <Base lang={lang} path="/" title={t.home.title} description={t.home.description}>
@@ -26,6 +26,8 @@ const [before, after] = t.home.get.version("|", t.date(release.date)).split("|")
       <p>
         {before}
         <span data-version>{release.version}</span>
+        {middle}
+        <time datetime={release.date} data-release-date>{t.date(release.date)}</time>
         {after}
       </p>
       {downloads.total > 0 && (
