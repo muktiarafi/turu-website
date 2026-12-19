@@ -27,7 +27,9 @@ const [before, middle, after] = t.home.get.version("|", "|").split("|");
         {before}
         <span data-version>{release.version}</span>
         {middle}
-        <time datetime={release.date} data-release-date>{t.date(release.date)}</time>
+        <time datetime={release.date} data-release-date>
+          {t.date(release.date)}
+        </time>
         {after}
       </p>
       {downloads.total > 0 && (
