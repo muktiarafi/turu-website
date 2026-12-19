@@ -35,7 +35,7 @@ const [before, middle, after] = t.home.get.version("|", "|").split("|");
           <b>{t.number(downloads.total)}</b> {t.home.get.downloads}
         </p>
       )}
-      <a class="go-on" href={release.page}>
+      <a class="go-on" href={release.page} data-release-notes>
         {t.home.get.notes}
         <Art name="out" />
       </a>

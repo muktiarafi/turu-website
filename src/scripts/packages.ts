@@ -18,6 +18,7 @@ export function device(): Device | undefined {
 interface Release {
   version: string;
   date?: string;
+  page?: string;
   assets: Record<string, { name: string; url: string }>;
 }
 
@@ -38,18 +39,20 @@ async function newest(from: Release): Promise<Release> {
   const kept = sessionStorage.getItem(KEY);
   if (kept) {
     const cached: Release = JSON.parse(kept);
-    if (cached.date) return cached;
+    if (cached.date && cached.page) return cached;
   }
   const answer = await fetch(API, { headers: { accept: "application/vnd.github+json" } });
   if (!answer.ok) return from;
   const latest: {
     tag_name: string;
     published_at?: string;
+    html_url?: string;
     assets: { name: string; browser_download_url: string }[];
   } = await answer.json();
   const version = latest.tag_name.replace(/^v/, "");
   const date = latest.published_at?.slice(0, 10);
-  const release: Release = { version, date, assets: {} };
+  const page = latest.html_url;
+  const release: Release = { version, date, page, assets: {} };
   for (const [key, { name }] of Object.entries(from.assets)) {
     const wanted = name.replace(from.version, version);
     const asset = latest.assets.find((a) => a.name === wanted);
@@ -79,6 +82,11 @@ function apply(release: Release, here: Device | undefined) {
     for (const text of document.querySelectorAll("[data-release-date]")) {
       text.textContent = date;
       if (text instanceof HTMLTimeElement) text.dateTime = release.date;
+    }
+  }
+  if (release.page) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-release-notes]")) {
+      link.href = release.page;
     }
   }
 }
