@@ -75,7 +75,7 @@ curl -N -H "$T" "localhost:9091/events?since_log=$(jq -r .log <<<"$c")&since_new
 | `--run-playlist`, `--load-playlist` | Same as above, for a Scheduler playlist file |
 | `--exit-on-script-stop` | Logs out and exits once the script finishes |
 | `--api[=address]` | Enables the HTTP API |
-| `--monitor[=address]` | Enables Turu Monitor |
-| `--report-to <url>` | Reports status to another machine’s Turu Monitor |
+| `--monitor[=address]` | Enables Turu Monitor & Control |
+| `--report-to <url>` | Reports status to another machine’s Turu Monitor & Control |
 
 See the [headless reference](https://github.com/muktiarafi/turu/blob/main/docs/HEADLESS.md) for every route, environment variable, and event type.

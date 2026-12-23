@@ -1,27 +1,66 @@
 ---
-title: Turu Monitor
-description: Dashboard web untuk memantau semua bot-mu. Buka di HP, lalu mulai atau hentikan bot dari sana.
+title: Turu Monitor & Control
+description: Dashboard web sekaligus aplikasi HP bawaan untuk semua bot-mu. Pantau progres, ganti script, atur gear dan quest, kirim chat, sampai jalankan akun dari browser.
 order: 6
 art: monitor
 ---
 
-Di **Options > Application**, bagian Monitor, aktifkan **Enable Web Monitor** dan **Allow Other Devices**. Klik **Show** di samping **Phone QR Code**, lalu scan pakai HP. Pastikan keduanya berada di jaringan Wi-Fi yang sama.
+Di **Options > Application**, bagian **Monitor & Control**, aktifkan **Enable Monitor & Control**. Kalau ingin membukanya dari HP atau perangkat lain di jaringan yang sama, aktifkan **Allow Other Devices**, klik **Show** di samping **Phone QR Code**, lalu scan pakai HP. Kamu juga bisa memakai tombol **Open**, **Copy Link**, atau **Copy Key** di samping **Monitor Link**.
+
+Di iOS maupun Android, buka link tersebut di browser lalu pilih **Add to Home Screen** untuk memasangnya seperti aplikasi dengan navigasi bawah dan tema terang atau gelap.
 
 <div style="max-width:26rem"><DemoMonitor lang={props.lang} /></div>
 
-## Yang bisa kamu pantau
+## Ringkasan bot dan peringatan
 
-Setiap bot ditampilkan dalam satu baris: aktivitas saat ini, durasi berjalan, lokasi map, dan grafik aktivitas selama satu jam terakhir. Klik salah satu baris untuk melihat log, riwayat, dan opsi script-nya. Bot yang butuh perhatian (misalnya karena script gagal atau tidak bisa login) otomatis ditaruh di urutan paling atas.
+Halaman **Bots** menampilkan semua tab aktif, klien Army, dan mesin jarak jauh dalam satu tempat, lengkap dengan status, map, durasi berjalan, dan grafik aktivitas 1 jam terakhir. Buka **Machines** untuk melihat pemakaian CPU, RAM tersisa, dan beban tiap proses.
 
-Dari sini kamu bisa menjalankan, menghentikan, dan menjeda script, login ulang, atau memindahkan bot ke map lain. Kalau hanya ingin memantau tanpa tombol kontrol, matikan **Allow Control**.
+- **Needs you:** Bot yang butuh perhatian otomatis ditaruh di urutan paling atas, termasuk script yang gagal, koneksi putus, script macet (20 menit tanpa progres), dan peringatan RAM/CPU mesin.
+- **Streamer Mode:** Klik ikon mata di bar atas untuk memburamkan nama karakter, gold, dan nomor room.
+- **Aksi massal:** Gunakan **Select** untuk memilih beberapa bot sekaligus (per mesin, per grup, atau semua), lalu jalankan Start, Stop, ganti script, pindah map, pakai loadout, atau aktifkan Headless dan Lag Killer secara bersamaan.
 
-## Jaga kerahasiaan link-nya
+## Mengendalikan satu bot
 
-Link monitor sudah membawa access key di dalamnya. Siapa pun yang punya link itu bisa mengendalikan bot-mu. Kalau link terlanjur bocor, klik **Regenerate Key** agar link lama langsung tidak berlaku.
+Klik salah satu bot untuk membuka halaman kontrolnya:
+
+- **Overview:** Statistik karakter, HP/MP, target, serta grafik progres 1 jam dan 6 jam terakhir.
+- **Scripts:** Cari, unduh, muat, dan jalankan script langsung dari browser. Jika script punya pengaturan khusus, dialog **Script Options** akan terbuka otomatis sebelum berjalan. Di dalam **Scripts**, buka **Playlist** untuk mengatur dan menjalankan antrean Scheduler.
+- **Control:** Pindah lokasi (join map, lompat ke cell dan pad, Go to Player, House, Rest), bertarung (pilih monster, tekan skill 1–5, jalankan Auto Attack atau Auto Hunt, Cancel Target, Leave Combat), serta ubah 15 pengaturan **Options > Game** secara langsung. Pengaturan game yang diubah di sini berlaku sampai Turu ditutup.
+- **Vault:** Kelola **Bag**, **Bank** (dengan **Load Bank**, equip, deposit, withdraw, dan **Deposit AC Misc**), **Loadouts** (pakai atau simpan loadout akun dan army), **Drops** (pickup, reject, serta Temp Inventory), dan **Quests** (accept, abandon, dan turn in lengkap dengan pilihan reward). Jika ada script yang sedang berjalan, Turu akan bertanya dulu sebelum menghentikannya untuk ganti gear atau memuat bank.
+- **Chat:** Baca chat game secara langsung dan balas lewat Zone, Party (`/p`), Guild (`/g`), atau Whisper (`/w`).
+- **Log:** Log script secara langsung dan riwayat kejadian terbaru.
+
+## Kelola banyak akun, diagnostik, dan update
+
+Selain kontrol per bot, bar navigasi menyediakan fitur untuk seluruh akunmu:
+
+- **Launch:** Jalankan akun atau grup tersimpan di PC. Password tetap tersimpan aman di keychain sistem dan tidak pernah dikirim ke browser.
+- **Army Queue:** Lihat daftar squad, pilih script tiap langkah, lalu mulai, jeda, atau hentikan antrean di PC.
+- **Butler:** Panggil (**Summon**), lepaskan (**Release**), atau ikuti akun yang sedang online.
+- **Aksi tab:** Buka menu bot (`⋯`) untuk **Show on PC**, **Restart client**, atau **Close tab**.
+- **Diagnostik & update:** Buka **Recent commands** dari menu kanan atas untuk melihat status koneksi SSE, riwayat perintah, dan menyalin laporan bug sekali ketuk. Saat versi baru tersedia di host yang mendukung, tombol **Install update** akan muncul di bar atas.
+
+## Notifikasi browser
+
+Klik ikon lonceng di bar atas untuk mengaktifkan notifikasi browser per bot: saat script berhenti atau error, koneksi putus, progres macet, karakter mati, drop incaran masuk, atau ada peringatan mesin. Kamu bisa membisukan notifikasi untuk bot tertentu dari header atau menunya.
+
+Notifikasi browser bekerja lewat `localhost` atau HTTPS selama halaman tetap terbuka. Kalau tab ditutup atau HP lama terkunci, gunakan webhook Discord di bawah agar notifikasi tetap masuk di latar belakang.
+
+## Izin dan keamanan
+
+- **Jaga kerahasiaan link-nya:** URL monitor membawa access key di bagian `#key=`, jadi siapa pun yang punya link itu bisa mengendalikan bot-mu. Kalau link terlanjur bocor, klik **Regenerate Key** agar link lama langsung tidak berlaku.
+- **Allow Control:** Aktif secara default dan mencakup semua aksi kontrol (script, playlist, gerak, combat, Vault, chat, Butler, menjalankan akun tersimpan, Army Queue, aksi tab, opsi game, dan update). Matikan jika kamu hanya ingin dashboard baca saja.
+- **Allow Raw Packets:** Mati secara default di bawah tombol terpisah di **Options > Application > Monitor & Control**. Aktifkan hanya jika kamu butuh pengirim **Raw Packet** di tab **Control** (memerlukan **Allow Control** di host dan **Accept Commands** di mesin pelapor).
 
 ## Mengakses dari luar rumah
 
-Jangan buka port monitor langsung ke internet publik. Gunakan jaringan privat seperti Tailscale, atau buat SSH tunnel ke mesin tempat Turu berjalan:
+Jangan buka port `9021` langsung ke internet publik. Gunakan Tailscale Serve:
+
+```bash
+tailscale serve --bg 9021
+```
+
+Atau buat SSH tunnel ke mesin tempat Turu berjalan:
 
 ```bash
 ssh -L 9021:127.0.0.1:9021 kamu@mesinmu
@@ -31,10 +70,10 @@ Lalu buka `http://localhost:9021` di browser.
 
 ## Memantau beberapa perangkat sekaligus
 
-Satu perangkat bertugas menampilkan halaman monitor, sementara perangkat lain mengirim laporan ke sana.
+Satu perangkat bisa menjadi dashboard utama, sementara PC, server, atau container lain mengirim laporan ke sana.
 
-1. Di perangkat utama, aktifkan monitor dan **Allow Other Devices**, lalu klik **Copy Report Settings**.
-2. Di perangkat lainnya, isi **Report To** dan **Push Key** di bagian Report.
+1. Di perangkat utama, aktifkan **Monitor & Control** dan **Allow Other Devices**, lalu klik **Copy Report Settings**.
+2. Di perangkat lainnya, buka **Options > Application > Report to Another Monitor**, lalu tempel **Report To** dan **Push Key**. Biarkan **Accept Commands** aktif kalau kamu ingin mengendalikan bot dari jarak jauh, atau matikan jika hanya ingin memantau (log dan chat tetap bisa dibaca).
 
 Di server headless, cukup pakai flag dan environment variable:
 
@@ -46,4 +85,4 @@ turu --headless --user Moonpetal --server Yorumi --run-script farm/GoldFarm \
 
 ## Notifikasi ke Discord
 
-Di **Options > Application**, bagian Webhooks, tempel URL webhook Discord lalu pilih notifikasi yang ingin diterima: saat script mulai atau selesai, drop yang sedang ditunggu, atau laporan berkala bahwa bot masih aktif. Klik **Test** untuk langsung mencoba.
+Di **Options > Application**, bagian **Webhooks & Alerts**, tempel URL webhook Discord lalu pilih notifikasi yang ingin diterima: saat script mulai atau selesai, drop yang sedang ditunggu, atau laporan berkala bahwa bot masih aktif. Klik **Test** untuk langsung mencoba.

@@ -98,8 +98,8 @@ export const id: Strings = {
       },
       monitor: {
         title: "Pantau dari kasur",
-        text: "Turu Monitor membuka dashboard web langsung dari Turu. Cek status tiap bot, lalu mulai atau hentikan langsung dari HP.",
-        link: "Tentang Turu Monitor",
+        text: "Turu Monitor & Control membuka dashboard web sekaligus aplikasi HP langsung dari Turu. Cek semua bot, ganti script, atur gear dan quest, kirim chat, sampai jalankan akun dari browser.",
+        link: "Tentang Turu Monitor & Control",
       },
       lite: {
         title: "Tanpa layar. Tanpa Flash.",
@@ -138,7 +138,7 @@ export const id: Strings = {
     },
     ios: {
       name: "iPhone",
-      text: "Tidak ada aplikasi iOS. Jalankan Turu di PC, lalu pantau dari HP lewat Turu Monitor.",
+      text: "Tidak ada aplikasi iOS. Jalankan Turu di PC, lalu pantau dan kendalikan dari HP lewat Turu Monitor & Control.",
     },
   },
   download: {
@@ -150,7 +150,7 @@ export const id: Strings = {
     sums: "Verifikasi file: SHA256SUMS.txt",
     nightly: "Build nightly (untuk uji coba)",
     source: "Build dari source code",
-    watch: "Tentang Turu Monitor",
+    watch: "Tentang Turu Monitor & Control",
   },
   tutorials: {
     title: "Pasang Turu",

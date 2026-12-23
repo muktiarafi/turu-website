@@ -97,8 +97,8 @@ export const en = {
       },
       monitor: {
         title: "Check in from bed",
-        text: "Turu Monitor hosts a local web dashboard right from Turu. See what every bot is doing and start or stop them from your phone.",
-        link: "About Turu Monitor",
+        text: "Turu Monitor & Control hosts a web dashboard and installable phone app right from Turu. Check every bot, switch scripts, manage gear and quests, chat, or launch accounts from your browser.",
+        link: "About Turu Monitor & Control",
       },
       lite: {
         title: "No window. No Flash.",
@@ -138,7 +138,7 @@ export const en = {
     },
     ios: {
       name: "iPhone",
-      text: "No iOS app. Run Turu on your PC and keep an eye on it from your phone using Turu Monitor.",
+      text: "No iOS app. Run Turu on your PC and monitor or control it from your phone using Turu Monitor & Control.",
     },
   },
   download: {
@@ -150,7 +150,7 @@ export const en = {
     sums: "Verify checksums: SHA256SUMS.txt",
     nightly: "Nightly builds (for testing)",
     source: "Build from source",
-    watch: "About Turu Monitor",
+    watch: "About Turu Monitor & Control",
   },
   tutorials: {
     title: "Set up Turu",

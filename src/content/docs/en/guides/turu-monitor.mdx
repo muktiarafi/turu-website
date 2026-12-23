@@ -1,27 +1,66 @@
 ---
-title: Turu Monitor
-description: A built-in web dashboard for all your bots. Open it on your phone to check in, start, or stop them remotely.
+title: Turu Monitor & Control
+description: A built-in web dashboard and installable phone app for all your bots. Monitor progress, switch scripts, manage gear and quests, chat, and run your fleet from a browser.
 order: 6
 art: monitor
 ---
 
-In **Options > Application**, under Monitor, turn on **Enable Web Monitor** and **Allow Other Devices**. Click **Show** next to **Phone QR Code** and scan it with your phone. Make sure both devices are on the same network.
+In **Options > Application**, under **Monitor & Control**, turn on **Enable Monitor & Control**. To open it on your phone or another device on the same network, turn on **Allow Other Devices**, click **Show** next to **Phone QR Code**, and scan it with your phone. You can also use **Open**, **Copy Link**, or **Copy Key** next to **Monitor Link**.
+
+On iOS or Android, open the link in your browser and choose **Add to Home Screen** to install it as an app with thumb-friendly bottom navigation and light or dark themes.
 
 <div style="max-width:26rem"><DemoMonitor lang={props.lang} /></div>
 
-## What you’ll see
+## Fleet overview and alerts
 
-Each bot gets its own row showing what it’s doing, how long it’s been running, which map it’s in, and a sparkline of the last hour. Tap any row to view its log, run history, and script options. Bots that need attention (like a failed script or login issue) are pinned to the top.
+The **Bots** view lists every active tab, Army client, and remote machine in one place, showing each bot’s status, map, runtime, and a 1-hour activity trace. Check **Machines** for host CPU, free RAM, and per-process usage.
 
-From here, you can start, stop, or pause scripts, trigger a relogin, and send bots to a map. If you want a read-only view, turn off **Allow Control**.
+- **Needs you:** Bots that need attention are pinned to the top, including failed scripts, disconnects, stalled scripts (20 minutes with no gains), and machine resource warnings.
+- **Streamer Mode:** Toggle the eye icon in the top bar to blur character names, gold, and room numbers.
+- **Bulk actions:** Use **Select** to pick multiple bots (by machine, group, or all) and start, stop, load a script, join a map, equip a loadout, or toggle Headless and Lag Killer across all of them at once.
 
-## Keep the link private
+## Controlling a bot
 
-The monitor URL contains an access key, so anyone with the link can control your bots. If you accidentally share it, click **Regenerate Key** to invalidate the old link immediately.
+Tap any bot to open its workspace:
+
+- **Overview:** Current stats, HP/MP, target, and 1-hour / 6-hour gain history.
+- **Scripts:** Search, download, load, and start scripts directly from the browser. Starting a script with configurable options opens the **Script Options** dialog automatically. Switch to **Playlist** inside **Scripts** to edit and run the bot’s Scheduler queue.
+- **Control:** Move (join map, jump to a cell and pad, Go to Player, House, Rest), fight (pick a monster, cast skills 1–5, run Auto Attack or Auto Hunt, Cancel Target, Leave Combat), and toggle 15 live **Options > Game** settings. Game options changed here last until that Turu closes.
+- **Vault:** Manage **Bag**, **Bank** (with **Load Bank**, equip, deposit, withdraw, and **Deposit AC Misc**), **Loadouts** (equip or save account and army loadouts), **Drops** (pickup, reject, and Temp Inventory), and **Quests** (accept, abandon, and turn in with reward selection). If a script is running, Turu asks before stopping it to equip or load the bank.
+- **Chat:** Read live in-game chat and reply across Zone, Party (`/p`), Guild (`/g`), and Whisper (`/w`).
+- **Log:** Live script log and recent event history.
+
+## Fleet orchestration, diagnostics, and updates
+
+Beyond individual bots, the navigation bar includes fleet-wide tools:
+
+- **Launch:** Start saved accounts or groups on desktop hosts. Passwords stay in your OS keychain and are never sent to the browser.
+- **Army Queue:** View squad steps, assign scripts, and start, pause, or stop queues on desktop hosts.
+- **Butler:** Summon, release, or follow online accounts.
+- **Tab actions:** Open a bot’s menu (`⋯`) to **Show on PC**, **Restart client**, or **Close tab**.
+- **Diagnostics & host updates:** Open **Recent commands** from the top-right menu to inspect live SSE status, command results, and copy a bug report in one tap. When a supported host has a new release, an **Install update** button appears in the top bar.
+
+## Browser notifications
+
+Click the bell icon in the top bar to enable per-bot browser notifications for script stops or errors, disconnects, stalled gains, deaths, watched drops, and machine warnings. You can mute individual bots from their header or menu.
+
+Browser notifications work over `localhost` or HTTPS while the page stays open. If you close the tab or lock your phone for a long time, use Discord webhooks below for background alerts.
+
+## Permissions and security
+
+- **Keep the link private:** The monitor URL carries your access key in `#key=`, so anyone with the link can control your bots. If it leaks, click **Regenerate Key** to invalidate the old link immediately.
+- **Allow Control:** On by default, this single toggle covers all control actions (scripts, playlists, movement, combat, Vault, chat, Butler, launching saved accounts, Army Queue, tab actions, game options, and host updates). Turn it off for a read-only dashboard.
+- **Allow Raw Packets:** Off by default behind its own toggle in **Options > Application > Monitor & Control**. Turn it on only if you want the **Raw Packet** sender under **Control** (requires **Allow Control** on the host, and **Accept Commands** on reporting machines).
 
 ## Accessing from outside your home network
 
-Never expose the monitor port directly to the public internet. Use a private VPN like Tailscale, or set up an SSH tunnel to the machine running Turu:
+Never expose port `9021` directly to the public internet. Use Tailscale Serve:
+
+```bash
+tailscale serve --bg 9021
+```
+
+Or open an SSH tunnel to the machine running Turu:
 
 ```bash
 ssh -L 9021:127.0.0.1:9021 you@your-machine
@@ -31,10 +70,10 @@ Then open `http://localhost:9021` in your browser.
 
 ## Monitoring multiple machines
 
-One machine can act as your main dashboard while your other devices report into it.
+One machine can act as your main dashboard while your other desktops, servers, or containers report into it.
 
-1. On the main machine, enable the monitor and **Allow Other Devices**, then click **Copy Report Settings**.
-2. On each of the other machines, paste **Report To** and **Push Key** under Report.
+1. On the main machine, enable **Monitor & Control** and **Allow Other Devices**, then click **Copy Report Settings**.
+2. On each reporting machine, open **Options > Application > Report to Another Monitor** and paste **Report To** and **Push Key**. Keep **Accept Commands** on if you want to control those bots remotely, or turn it off for view-only access (logs and chat still come through).
 
 On a headless server, pass the push key and report URL like this:
 
@@ -46,4 +85,4 @@ turu --headless --user Moonpetal --server Yorumi --run-script farm/GoldFarm \
 
 ## Discord notifications
 
-In **Options > Application**, under Webhooks, paste a Discord webhook URL and pick what you want updates on: script starts and stops, rare drops you’re waiting for, or periodic heartbeats. Click **Test** to send a sample message right away.
+In **Options > Application**, under **Webhooks & Alerts**, paste a Discord webhook URL and pick what you want updates on: script starts and stops, rare drops you’re waiting for, or periodic heartbeats. Click **Test** to send a sample message right away.

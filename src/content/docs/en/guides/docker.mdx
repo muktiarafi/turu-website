@@ -34,7 +34,7 @@ docker build --target protocol -t turu-headless .
 
 This image needs far fewer dependencies. If a script gets stuck on a map, switch back to the full image.
 
-## Opening Turu Monitor
+## Opening Turu Monitor & Control
 
 Set `TURU_MONITOR` in your env file, then grab the generated access key:
 
@@ -46,7 +46,7 @@ Open `http://localhost:9021/#key=` with your key appended after the `=`. By defa
 
 ## Running more accounts
 
-Add a service for each additional account in `compose.yaml` (there’s already a commented-out example in the file). Give each container its own env file and port, and keep them all on the shared `turu-data` volume so Butler and Turu Monitor can discover each other.
+Add a service for each additional account in `compose.yaml` (there’s already a commented-out example in the file). Give each container its own env file and port, and keep them all on the shared `turu-data` volume so Butler and [Turu Monitor & Control](../turu-monitor/) can discover each other.
 
 ## Updating
 
