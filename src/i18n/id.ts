@@ -31,7 +31,6 @@ export const id: Strings = {
     macos: "Unduh untuk macOS",
     linux: "Unduh untuk Linux",
     android: "Unduh untuk Android",
-    mas: "Unduh Turu Mas",
     ios: "Kirim link ke PC",
     copied: "Link disalin",
     failed: "Buka halaman ini di PC",
@@ -132,10 +131,6 @@ export const id: Strings = {
     macos: { name: "macOS", text: "Apple Silicon dan Intel. Izinkan sekali di Privacy & Security." },
     linux: { name: "Linux", text: "64-bit (x86_64), untuk desktop maupun server." },
     android: { name: "Android", text: "Android 8 atau lebih baru, perangkat 64-bit." },
-    mas: {
-      name: "Turu Mas",
-      text: "Khusus Android juga. Menggunakan Adobe® AIR®, cocok kalau tampilan game bermasalah di Turu.",
-    },
     ios: {
       name: "iPhone",
       text: "Tidak ada aplikasi iOS. Jalankan Turu di PC, lalu pantau dan kendalikan dari HP lewat Turu Monitor & Control.",
@@ -211,7 +206,7 @@ export const id: Strings = {
     credits:
       "Dibangun di atas karya Skua dan para pembuat script-nya, VibeSkua, Ruffle, serta Mugetsu. Software gratis berlisensi GPL 3.0 atau yang lebih baru.",
     legal:
-      "Turu tidak berafiliasi dengan Artix Entertainment maupun proyek-proyek di atas. AdventureQuest Worlds milik Artix Entertainment. Adobe dan AIR adalah merek dagang Adobe.",
+      "Turu tidak berafiliasi dengan Artix Entertainment maupun proyek-proyek di atas. AdventureQuest Worlds milik Artix Entertainment.",
   },
   missing: {
     title: "Halaman ini lagi turu",

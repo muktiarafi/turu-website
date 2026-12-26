@@ -30,7 +30,6 @@ export const en = {
     macos: "Download for macOS",
     linux: "Download for Linux",
     android: "Download for Android",
-    mas: "Download Turu Mas",
     ios: "Send link to your PC",
     copied: "Link copied",
     failed: "Open this page on your PC",
@@ -132,10 +131,6 @@ export const en = {
     macos: { name: "macOS", text: "Apple Silicon and Intel. Allow it once in Privacy & Security." },
     linux: { name: "Linux", text: "64-bit (x86_64), for desktop or headless servers." },
     android: { name: "Android", text: "Android 8 or newer, 64-bit device." },
-    mas: {
-      name: "Turu Mas",
-      text: "Also for Android. Runs on Adobe® AIR® if the game doesn’t render properly in Turu.",
-    },
     ios: {
       name: "iPhone",
       text: "No iOS app. Run Turu on your PC and monitor or control it from your phone using Turu Monitor & Control.",
@@ -204,7 +199,7 @@ export const en = {
     credits:
       "Built on the work of Skua and its script authors, VibeSkua, Ruffle, and Mugetsu. Free software under GPL 3.0 or later.",
     legal:
-      "Turu is not affiliated with Artix Entertainment or any of the projects above. AdventureQuest Worlds belongs to Artix Entertainment. Adobe and AIR are trademarks of Adobe.",
+      "Turu is not affiliated with Artix Entertainment or any of the projects above. AdventureQuest Worlds belongs to Artix Entertainment.",
   },
   missing: {
     title: "This page is asleep",

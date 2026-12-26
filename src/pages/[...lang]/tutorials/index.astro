@@ -101,6 +101,12 @@ const pages = (await pagesOf(lang)).filter((p) => p.group === "tutorials");
     li:nth-child(even) {
       border-left: var(--rule) solid var(--line);
     }
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    li:last-child:nth-child(odd) a {
+      grid-template-columns: minmax(110px, 240px) minmax(0, 56ch);
+    }
     a {
       grid-template-columns: minmax(110px, 0.7fr) 1fr;
       gap: 36px;

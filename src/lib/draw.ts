@@ -207,17 +207,6 @@ const ART = {
   // Page openers and step marks
   desktop: [320, 200, laptop(20, 14, 0.9, tile(114, 34, 84))],
   android: [320, 200, phone(112, 10, 96, 180, tile(130, 58, 60)) + waves(228, 60, 0.6)],
-  mas: [
-    320,
-    200,
-    phone(
-      112,
-      10,
-      96,
-      180,
-      `${tile(130, 46, 60)}${path("M142 136 l6 -16 h24 l6 16z", 4, GROUND)}${line("M150 111 l-4 -7 M160 109 v-8 M170 111 l4 -7", 3.5)}`,
-    ),
-  ],
   server: [320, 200, server(70, 60, 180, 3) + tile(112, 10, 44)],
   library: [320, 200, lens(144, 84, 0.95)],
   scheduler: [

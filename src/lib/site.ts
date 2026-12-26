@@ -15,5 +15,4 @@ export const tutorialOf: Record<Package, string> = {
   macos: "/tutorials/desktop/",
   linux: "/tutorials/desktop/",
   android: "/tutorials/android/",
-  mas: "/tutorials/turu-mas/",
 };

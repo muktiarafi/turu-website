@@ -9,7 +9,7 @@ const packages = Object.keys(release.assets) as Package[];
 
 <ul class="downloads">
   {packages.map((key) => (
-    <li data-device={key === "mas" ? "android" : key} data-first={key !== "mas" ? "" : undefined}>
+    <li data-device={key}>
       <div>
         <Name class="name">{t.platforms[key].name}</Name>
         <p>{t.platforms[key].text}</p>

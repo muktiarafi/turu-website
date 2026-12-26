@@ -13,8 +13,10 @@ const PACKAGES = {
   macos: ["turu-", "-macos-universal.zip"],
   linux: ["turu-", "-linux-x86_64.tar.gz"],
   android: ["turu-", "-android-arm64.apk"],
-  mas: ["turumas-", "-android-arm64.apk"],
 };
+
+/** Discontinued packages that still count toward historical download totals. */
+const LEGACY_PACKAGES = [["turumas-", "-android-arm64.apk"]];
 
 async function get(url, headers = {}) {
   const answer = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
@@ -67,7 +69,8 @@ async function downloads() {
     for (const { tag_name, draft, assets } of some) {
       if (draft || !/^v\d/.test(tag_name)) continue;
       for (const { name, download_count } of assets)
-        if (Object.values(PACKAGES).some((p) => isPackage(name, p))) total += download_count;
+        if ([...Object.values(PACKAGES), ...LEGACY_PACKAGES].some((p) => isPackage(name, p)))
+          total += download_count;
     }
     if (some.length < size) break;
   }
